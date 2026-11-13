@@ -1,10 +1,11 @@
-# One command: `make all` -> tests, model run (tables + figures), memo PDF.
+# One command: `make all` -> tests, then model run (tables + figures).
+# `make pdf` rebuilds the memo PDF (needs pandoc and Node.js with Playwright).
 PY ?= python3
 export PYTHONPATH := src
 
 .PHONY: all test run pdf clean
 
-all: test run pdf
+all: test run
 
 test:
 	$(PY) -m pytest -q

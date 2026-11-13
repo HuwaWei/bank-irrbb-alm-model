@@ -201,7 +201,7 @@ def figures(pos, legs) -> None:
     ax.set_ylim(-17, 1); ax.set_ylabel("ΔEVE, % of Tier 1")
     ax.yaxis.grid(True, color=grid, lw=0.6); ax.set_axisbelow(True)
     ax.legend(frameon=False, loc="center right", fontsize=8)
-    ax.set_title("EVE loss by MAS Notice 637 scenario (losses only, aggregated across SGD and MYR)", loc="left", color=ink)
+    ax.set_title("ΔEVE by MAS Notice 637 scenario (losses only, SGD + MYR)", loc="left", color=ink)
     fig.tight_layout(); fig.savefig(FIG / "eve_before_after.png", dpi=200); plt.close(fig)
 
 

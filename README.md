@@ -1,33 +1,10 @@
 # Interest Rate Risk in the Banking Book: A Stylised Singapore Bank
 
-IRRBB analysis of an illustrative Singapore bank with a Malaysian subsidiary: repricing gap, NII and EVE under the six MAS Notice 637 (BCBS) shocks, CASA behaviour, and a sized SORA OIS hedge for ALCO. Market data as of 3 November 2026; the bank is illustrative only, not any real institution.
+**Problem.** How much value and income does a deposit-funded Singapore bank with a Malaysian subsidiary lose under the six MAS Notice 637 (BCBS) interest rate shocks, and what size of SORA OIS hedge brings it back inside its limits?
 
-## Summary
+**Answer.** The unhedged book loses 14.4% of Tier 1 under parallel down, against a 12% limit; S$6bn of receive-fixed swaps cuts that to 5.6%. Market data as of 3 November 2026; the bank is illustrative, not any real institution.
 
-1. **EVE limit breached.** Worst-case ΔEVE is **−S$749m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
-2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
-3. **NII has the same exposure, and it is asymmetric.** NII falls 30.6% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
-4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.6%** and NII under −200bp improves to −22.9%. Carry is small (about +S$9m over 12 months; the curve is nearly flat): this is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.0% in the shortest-life corner (2-year life, core −20pp).
-5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$137m mark-to-market on the swaps, PV01 about S$2.8m per bp), CASA behaviour assumptions, and a −200bp NII excess (22.9% vs 20%) left to pricing actions: the S$9bn that would close it breaches the EVE limit if CASA is less sticky.
-
-| Metric | Unhedged | After S$6bn ladder | Limit |
-|---|---|---|---|
-| Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.6 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
-| ΔNII −200bp / +200bp, % of base NII (S$1,384m) | −30.6 / +23.3 | −22.9 / +15.6 | 20.0 |
-| ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp), % | −26.1 / +21.1 | — | — |
-| SGD PV01 (EVE change per +1bp), S$m | +4.05 | +1.56 | — |
-| MYR PV01, S$m | −0.76 | −0.76 | — |
-
-## Report
-
-- **ALCO memo (2 pages):** [PDF](report/alco_memo.pdf) · [Markdown source](report/alco_memo.md)
-- **All output tables:** [`outputs/results.md`](outputs/results.md) (CSV files and `headline.json` in [`outputs/`](outputs/))
-
-## Key chart
-
-![ΔEVE by MAS/BCBS scenario, before and after the S$6bn receive-fixed ladder](report/figures/eve_before_after.png)
-
-## Method
+## Methodology
 
 **Balance sheet.** An SGD book of S$53.5bn and a Malaysian subsidiary of RM58bn, translated at SGD/MYR 3.18. The positions are fixed- and floating-rate loans, SORA- and SBR-linked mortgages, hire purchase, CASA and savings, fixed deposits, interbank, and an SGS or MGS/GII HQLA portfolio. Balances, client rates and repricing profiles are in `src/irrbb/balance_sheet.py`, all marked as assumptions.
 
@@ -66,6 +43,12 @@ $$\text{EVE risk}=\max_{i\in\{1..6\}}\;\Big|\sum_{c:\,\Delta\mathrm{EVE}_{i,c}<0
 
 and reported as a percentage of Tier 1. MAS treats a bank as an outlier above 15% of Tier 1 (Annex 10 ¶5.33).
 
+**Duration and convexity.** Computed on the same bucketed cash flows, separately for rate-sensitive assets and liabilities. Rates are continuously compounded, so Macaulay and modified duration coincide:
+
+$$D=\frac{1}{PV}\sum_{k} t_k\,CF(k)\,e^{-R(t_k)\,t_k},\qquad C=\frac{1}{PV}\sum_{k} t_k^{2}\,CF(k)\,e^{-R(t_k)\,t_k},\qquad D_{\text{gap}}=D_A-\frac{PV_L}{PV_A}\,D_L .$$
+
+For a parallel shift $\Delta r$, $\Delta\mathrm{EVE}\approx-(PV_A D_A-PV_L D_L)\,\Delta r+\tfrac12\,(PV_A C_A-PV_L C_L)\,\Delta r^{2}$, and PV01 is the first term at $\Delta r=1$bp. The tests check this expansion against the full revaluation.
+
 **Behavioural assumptions.** Each NMD category is split into a core share $\phi$ and a non-core share $1-\phi$. The non-core share reprices overnight. The core share is spread evenly over $(0,2L]$, giving an average life of $L$, and is capped at $(\phi,L)\le$ (90%, 5y) for retail transactional, (70%, 4.5y) for retail non-transactional and (50%, 4y) for wholesale. The analysis flexes $\phi$, $L$ and $\beta$ and re-runs EVE and NII (see `outputs/results.md`).
 
 **Hedge sizing.** An OIS swap is modelled as a fixed leg (quarterly coupons at the par rate $K=\frac{1-DF(T)}{\frac14\sum_j DF(t_j)}$) plus a floating leg that reprices at the next quarterly reset. The floating leg pays the 3M point of the curve and, as a market-rate instrument, is not floored at zero in NII. The notional $N^{\ast}$ is the smallest multiple of S$250m (S$750m for the ladder) such that
@@ -73,6 +56,62 @@ and reported as a percentage of Tier 1. MAS treats a bank as an outlier above 15
 $$\max_i\ \text{EVE loss}_i(N^{\ast})\ \le\ 10\%\ \text{of Tier 1}\quad(\text{2pp headroom to the 12\% limit}).$$
 
 Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. The recommended S$6bn ladder is read from a notional scan (`outputs/hedge_notional_scan.csv`). The scan weighs the base-case limits against the adverse CASA case (core −20pp, 3-year life) and the 20-case behaviour grid.
+
+## Key results
+
+1. **EVE limit breached.** Worst-case ΔEVE is **−S$749m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
+2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
+3. **NII has the same exposure, and it is asymmetric.** NII falls 30.6% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
+4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.6%** and NII under −200bp improves to −22.9%. Carry is small (about +S$9m over 12 months; the curve is nearly flat): this is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.0% in the shortest-life corner (2-year life, core −20pp).
+5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$137m mark-to-market on the swaps, PV01 about S$2.8m per bp), CASA behaviour assumptions, and a −200bp NII excess (22.9% vs 20%) left to pricing actions: the S$9bn that would close it breaches the EVE limit if CASA is less sticky.
+
+| Metric | Unhedged | After S$6bn ladder | Limit |
+|---|---|---|---|
+| Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.6 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
+| ΔNII −200bp / +200bp, % of base NII (S$1,384m) | −30.6 / +23.3 | −22.9 / +15.6 | 20.0 |
+| ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp), % | −26.1 / +21.1 | — | — |
+| SGD PV01 (EVE change per +1bp), S$m | +4.05 | +1.56 | — |
+| MYR PV01, S$m | −0.76 | −0.76 | — |
+
+| Duration (years, rate-sensitive cash flows) | Assets | Liabilities | Duration gap |
+|---|---|---|---|
+| SGD book | 1.14 | 2.04 | −0.82 |
+| MYR book | 1.63 | 1.27 | +0.46 |
+
+The negative SGD duration gap is the liability-long position behind the parallel-down loss; the MYR book is asset-long and loses when rates rise.
+
+![ΔEVE by MAS/BCBS scenario, before and after the S$6bn receive-fixed ladder](report/figures/eve_before_after.png)
+
+![Behavioural repricing gap, SGD and MYR books in S$ equivalent](report/figures/repricing_gap.png)
+
+- **ALCO memo (2 pages):** [PDF](report/alco_memo.pdf) · [Markdown source](report/alco_memo.md)
+- **All output tables:** [`outputs/results.md`](outputs/results.md) (CSV files and `headline.json` in [`outputs/`](outputs/))
+
+## Assumptions and limitations
+
+### Assumptions
+
+- **Capital and limits:** Tier 1 of S$5.2bn; EVE limit of 12% of Tier 1; hedge target of 10%; NII limit of 20% of base NII under ±200bp.
+- **SGD discount curve:** the government curve (MAS bills / T-bills to 1Y, SGS beyond) stands in for a risk-free zero curve, ignoring the SGS–SORA OIS spread. The bank's own T-bill holdings are priced on it (1.87%).
+- **Floors:** MAS −100bp post-shock floor on all market rates (EVE and NII); administered client rates floored at zero in NII.
+- **Cash flows include contractual coupons, discounted at risk-free rates** (permitted by MAS Annex 10 ¶5.34(c)(i) and BNM ED §19.7(a)). The direction of the resulting bias in ΔEVE is not established.
+- **Conventions:** market quotes are used directly as continuously compounded zero rates (no bootstrapping); fixed positions pay annual coupons; swap fixed legs pay quarterly; NII uses simple annual rates over a 12-month horizon.
+- **No commercial-margin stripping, prepayment (CPR) model, early FD redemption or option (AIRO) add-on.** These are disclosed gaps, not modelled.
+- **Rate pass-through:** MYR floating mortgages reprice within 1 month of an OPR move (SBR); FD pass-through is 0.85 on rollover.
+- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$9bn). Only S$4.5bn passes all 20 behaviour cases, but it leaves a larger NII excess. The memo gives the trade-off.
+
+### Limitations
+
+- **Single-date snapshot.** Market data is as of 2–3 November 2026, except the 12-week MAS bill (13 Oct) and the 3M KLIBOR anchor (15 Aug, the latest fixing found; later quotes are about 10bp higher).
+- **Curves are proxies built from quoted anchors.** The SGD curve is a government curve, not a SORA OIS curve, and MAS asks for a risk-free zero rate (e.g. a secured swap curve). Quotes are yields, not bootstrapped zeros. The MYR curve uses MYOR overnight but KLIBOR, which carries a credit premium, at 3M because no MYOR term rate exists. Swap rates and carry are therefore indicative.
+- **The S$NEER slope is an analyst estimate**; MAS does not publish it. It is context only and does not enter the calculations.
+- **The balance sheet is stylised.** The headline percentages depend on its assumed composition and mainly show how the method behaves.
+- **The behavioural assumptions dominate the result.** Worst-case EVE ranges from 4.8% to 18.2% of Tier 1 across plausible CASA settings, and the core shares are not estimated from 10 years of deposit history, as MAS (Annex 10B) and the BNM draft expect.
+- **Slotting to bucket midpoints moves cash flows** (a 5Y bullet is discounted at 4.5Y). This understates the 5Y swap's ΔEVE by about 10% compared with exact discounting (`engine.pv_exact`).
+- **The MAS −100bp post-shock floor does not bind** at current rate levels; even a 0% floor would leave the worst case at 14.4% of Tier 1 (`outputs/headline.json`).
+- **NII uses a static balance sheet and an instantaneous parallel shock.** There are no ramped or forward-curve scenarios, no margin compression from competition, and the hedge's floating leg is held at today's 3M rate.
+- **MYR shocks are a proxy.** MAS requires a bank to derive shocks for currencies outside Table 10C-1 (Annex 10C ¶4). The BNM exposure-draft calibration is used instead of a bank-derived series, and the BNM rules themselves may change.
+- **No credit-spread risk in the banking book (CSRBB), basis risk model or optionality valuation.**
 
 ### Market data and sources
 
@@ -94,20 +133,9 @@ Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. 
 | IRRBB rules (shocks, floor, NMD caps, aggregation) | see Method | [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) Annex 10/10B/10C (governing); cross-checks: [BCBS d578](https://www.bis.org/bcbs/publ/d578.htm), [BNM IRRBB exposure draft](https://www.bnm.gov.my/-/ed-irrbb-25) | amended 9 Oct 2025 |
 | Intermediate curve nodes | see `src/irrbb/market.py` | SGD 3Y and 7Y: linear interpolation of SGS points; MYR 1M–7Y and 15Y+: author's shape between anchors | — |
 
-### Assumptions
+## How to run
 
-- **Capital and limits:** Tier 1 of S$5.2bn; EVE limit of 12% of Tier 1; hedge target of 10%; NII limit of 20% of base NII under ±200bp.
-- **SGD discount curve:** the government curve (MAS bills / T-bills to 1Y, SGS beyond) stands in for a risk-free zero curve, ignoring the SGS–SORA OIS spread. The bank's own T-bill holdings are priced on it (1.87%).
-- **Floors:** MAS −100bp post-shock floor on all market rates (EVE and NII); administered client rates floored at zero in NII.
-- **Cash flows include contractual coupons, discounted at risk-free rates** (permitted by MAS Annex 10 ¶5.34(c)(i) and BNM ED §19.7(a)). The direction of the resulting bias in ΔEVE is not established.
-- **Conventions:** market quotes are used directly as continuously compounded zero rates (no bootstrapping); fixed positions pay annual coupons; swap fixed legs pay quarterly; NII uses simple annual rates over a 12-month horizon.
-- **No commercial-margin stripping, prepayment (CPR) model, early FD redemption or option (AIRO) add-on.** These are disclosed gaps, not modelled.
-- **Rate pass-through:** MYR floating mortgages reprice within 1 month of an OPR move (SBR); FD pass-through is 0.85 on rollover.
-- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$9bn). Only S$4.5bn passes all 20 behaviour cases, but it leaves a larger NII excess. The memo gives the trade-off.
-
-## Reproduce
-
-Tested with Python 3.13. The PDF step also needs `pandoc` and Node.js with Playwright (Chromium).
+Tested with Python 3.13; package versions are pinned in `requirements.txt`.
 
 ```bash
 pip install -r requirements.txt
@@ -117,7 +145,7 @@ pip install -r requirements.txt
 make all
 ```
 
-`make all` runs the 47 tests, writes every table to `outputs/` and the figures to `report/figures/`, and rebuilds `report/alco_memo.pdf`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `tests/test_headline.py` fails if any number quoted in this README or the memo drifts from the code output.
+`make all` runs the 56 tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc` and Node.js with Playwright (Chromium). `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values.
 
 ```
 src/irrbb/market.py         curves, shock sizes, capital and limits (sources and as-of dates)
@@ -127,21 +155,8 @@ src/irrbb/curves.py         zero curves, six shock scenarios, par swap rates
 src/irrbb/engine.py         gap, NII, EVE, PV01, mark-to-market
 src/irrbb/hedge.py          swap legs, sizing, before/after
 src/irrbb/run.py            produces outputs/, figures, headline.json
-tests/                      shock tables vs BNM ED, engine checks, headline regression
+tests/                      shock tables vs BNM ED, hand-computed engine checks, headline regression
 ```
-
-## Limitations
-
-- **Single-date snapshot.** Market data is as of 2–3 November 2026, except the 12-week MAS bill (13 Oct) and the 3M KLIBOR anchor (15 Aug, the latest fixing found; later quotes are about 10bp higher).
-- **Curves are proxies built from quoted anchors.** The SGD curve is a government curve, not a SORA OIS curve, and MAS asks for a risk-free zero rate (e.g. a secured swap curve). Quotes are yields, not bootstrapped zeros. The MYR curve uses MYOR overnight but KLIBOR, which carries a credit premium, at 3M because no MYOR term rate exists. Swap rates and carry are therefore indicative.
-- **The S$NEER slope is an analyst estimate**; MAS does not publish it. It is context only and does not enter the calculations.
-- **The balance sheet is stylised.** The headline percentages depend on its assumed composition and mainly show how the method behaves.
-- **The behavioural assumptions dominate the result.** Worst-case EVE ranges from 4.8% to 18.2% of Tier 1 across plausible CASA settings, and the core shares are not estimated from 10 years of deposit history, as MAS (Annex 10B) and the BNM draft expect.
-- **Slotting to bucket midpoints moves cash flows** (a 5Y bullet is discounted at 4.5Y). This understates the 5Y swap's ΔEVE by about 10% compared with exact discounting (`engine.pv_exact`).
-- **The MAS −100bp post-shock floor does not bind** at current rate levels; even a 0% floor would leave the worst case at 14.4% of Tier 1 (`outputs/headline.json`).
-- **NII uses a static balance sheet and an instantaneous parallel shock.** There are no ramped or forward-curve scenarios, no margin compression from competition, and the hedge's floating leg is held at today's 3M rate.
-- **MYR shocks are a proxy.** MAS requires a bank to derive shocks for currencies outside Table 10C-1 (Annex 10C ¶4). The BNM exposure-draft calibration is used instead of a bank-derived series, and the BNM rules themselves may change.
-- **No credit-spread risk in the banking book (CSRBB), basis risk model or optionality valuation.**
 
 ## Author
 
