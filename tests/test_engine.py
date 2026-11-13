@@ -85,3 +85,40 @@ def test_market_rate_floor_is_mas_minus_100bp_not_zero():
 
 def test_swap_legs_flagged_as_market_rate():
     assert all(p.market_rate for p in hd.swap_legs("SGD", 1000, 5, "receive"))
+
+
+# --- Hand-computed checks (literal numbers, independent of the model's curve code) ---
+# SGD zero rates at the two bucket midpoints used, by linear interpolation of the curve:
+#   1.25y: 1.90% + 0.25 x (1.85% - 1.90%) = 1.8875%     4.5y: 1.90% + 0.75 x (2.00% - 1.90%) = 1.975%
+# Discount factors e^{-rt}:  e^{-0.018875 x 1.25} = 0.976682     e^{-0.01975 x 4.5} = 0.914960
+# After +175bp parallel:     e^{-0.036375 x 1.25} = 0.955549     e^{-0.03725 x 4.5} = 0.845671
+TWO_FLOWS = Position("two zero-coupon flows", "SGD", "A", 100, 0.0, "fixed", [(1.25, 0.5), (4.5, 0.5)])
+
+
+def test_eve_hand_computed():
+    # PV  = 50 x 0.976682 + 50 x 0.914960 = 94.5821
+    # dEVE = 50 x (0.955549 - 0.976682) + 50 x (0.845671 - 0.914960) = -4.5211
+    assert e.eve([TWO_FLOWS], "SGD") == pytest.approx(94.5821, abs=1e-4)
+    assert e.eve([TWO_FLOWS], "SGD", "parallel_up") - e.eve([TWO_FLOWS], "SGD") == pytest.approx(-4.5211, abs=1e-4)
+
+
+def test_duration_convexity_hand_computed():
+    # D = (1.25 x 48.8341 + 4.5 x 45.7480) / 94.5821 = 2.8220 years
+    # C = (1.25^2 x 48.8341 + 4.5^2 x 45.7480) / 94.5821 = 10.6014 years^2
+    pv, d, c = e.pv_duration_convexity([TWO_FLOWS], "SGD", "A")
+    assert pv == pytest.approx(94.5821, abs=1e-4)
+    assert d == pytest.approx(2.8220, abs=1e-4)
+    assert c == pytest.approx(10.6014, abs=1e-4)
+    # A single zero-coupon flow at t has D = t and C = t^2 exactly.
+    zc = Position("zc", "SGD", "A", 100, 0.0, "fixed", [(4.5, 1.0)])
+    assert e.pv_duration_convexity([zc], "SGD", "A")[1:] == pytest.approx((4.5, 20.25))
+
+
+def test_dollar_duration_reproduces_pv01_and_parallel_shock():
+    dt = e.duration_table(BOOK)
+    for c in ("SGD", "MYR"):
+        dd, dc = dt.loc[c, "Dollar duration (SGD m)"], dt.loc[c, "Dollar convexity (SGD m)"]
+        assert -dd * 1e-4 == pytest.approx(e.pv01(BOOK, c), rel=1e-3)
+        dr = mk.SHOCKS[c]["parallel"] / 1e4
+        full = e.delta_eve_table(BOOK).loc["parallel_up", c]
+        assert -dd * dr + 0.5 * dc * dr ** 2 == pytest.approx(full, rel=0.02)  # second-order expansion; third-order term is ~1%

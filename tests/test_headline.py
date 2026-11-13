@@ -37,6 +37,12 @@ EXPECTED = {
     "nii_reg_parallel_down_pct": -26.1,
     "option_c_grid_cells_above_limit": 5,
     "post_worst_eve_scenario": "parallel_down",
+    "sgd_duration_assets_y": 1.14,
+    "sgd_duration_liabilities_y": 2.04,
+    "sgd_duration_gap_y": -0.82,
+    "myr_duration_assets_y": 1.63,
+    "myr_duration_liabilities_y": 1.27,
+    "myr_duration_gap_y": 0.46,
 }
 
 _HL = None

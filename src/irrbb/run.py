@@ -268,7 +268,17 @@ def headline() -> dict:
             e.worst_eve(g + hd.ladder_legs("SGD", hd.size_programme(pos, tenors=PROGRAMME_TENORS), PROGRAMME_TENORS))[1]
             > mk.EVE_LIMIT_PCT_T1 for g in grids)),
         "worst_eve_pct_t1_zero_floor": round(worst_zero_floor, 1),
+        **{f"{c.lower()}_{k}": round(float(e.duration_table(pos).loc[c, col]), 2)
+           for c in ("SGD", "MYR")
+           for k, col in (("duration_assets_y", "Duration assets (y)"),
+                          ("duration_liabilities_y", "Duration liabilities (y)"),
+                          ("duration_gap_y", "Duration gap (y)"))},
     }
+
+
+def csv(df: pd.DataFrame, name: str, **kw) -> None:
+    """Write a table to outputs/ with floats rounded, so reruns are byte-identical."""
+    df.to_csv(OUT / name, float_format="%.6f", **kw)
 
 
 def md(df: pd.DataFrame, fmt: str = "{:,.1f}") -> str:
@@ -285,37 +295,40 @@ def main() -> None:
 
     sections: list[tuple[str, str]] = []
     bst = balance_sheet_table()
-    bst.to_csv(OUT / "balance_sheet.csv", index=False)
+    csv(bst, "balance_sheet.csv", index=False)
     sections.append(("Balance sheet (local ccy m, illustrative)", bst.to_markdown(index=False)))
     for c in ("SGD", "MYR"):
         g = e.gap_table(pos, c)
-        g.to_csv(OUT / f"gap_{c}.csv")
+        csv(g, f"gap_{c}.csv")
         sections.append((f"Repricing gap, {c} book ({c} m, behavioural)", md(g, "{:,.0f}")))
-    nt = nii_table(pos); nt.to_csv(OUT / "nii_sensitivity.csv")
+    nt = nii_table(pos); csv(nt, "nii_sensitivity.csv")
     sections.append((f"12M NII sensitivity (S$m; base NII S${e.base_nii(pos):,.0f}m)", md(nt)))
     hv = house_view(pos)
     sections.append(("House-view scenario", "\n".join(f"- {k}: {v}" for k, v in hv.items())))
-    et = e.delta_eve_table(pos); et.to_csv(OUT / "eve_sensitivity.csv")
+    et = e.delta_eve_table(pos); csv(et, "eve_sensitivity.csv")
     sections.append((f"dEVE by scenario (S$m; Tier 1 S${mk.TIER1_SGD_M:,.0f}m)", md(et)))
     et16 = e.delta_eve_table(pos, shocks={**mk.SHOCKS, **mk.SHOCKS_2016})
     sections.append(("dEVE with 2016 SGD calibration (150/200/100) for comparison", md(et16)))
+    dt = e.duration_table(pos); csv(dt, "duration.csv")
+    sections.append(("Duration and convexity of rate-sensitive cash flows (regulatory bucket basis, "
+                     "continuous compounding)", md(dt, "{:,.2f}")))
     g1, g2 = behavioural_grid(pos)
-    g1.to_csv(OUT / "behavioural_eve_grid.csv"); g2.to_csv(OUT / "behavioural_nii_beta.csv")
+    csv(g1, "behavioural_eve_grid.csv"); csv(g2, "behavioural_nii_beta.csv")
     sections.append(("Behavioural: worst dEVE % T1 by retail core share shift (pp) and retail CASA core life (base: +0pp, 4.5y)", md(g1)))
     sections.append(("Behavioural: NII by SGD retail transactional CASA beta (S$m; base 0.15)", md(g2)))
-    gh = hedged_behavioural_grid(pos, legs); gh.to_csv(OUT / "behavioural_eve_grid_hedged.csv")
+    gh = hedged_behavioural_grid(pos, legs); csv(gh, "behavioural_eve_grid_hedged.csv")
     sections.append(("Behavioural: worst dEVE % T1 AFTER the S$6bn ladder, same grid (limit 12%)", gh.to_markdown()))
-    menu = hd.hedge_menu(pos); menu.to_csv(OUT / "hedge_menu.csv", index=False)
+    menu = hd.hedge_menu(pos); csv(menu, "hedge_menu.csv", index=False)
     sections.append(("Single-tenor receive-fixed SGD OIS needed for dEVE <= 10% T1", menu.to_markdown(index=False)))
-    ho = hedge_options(pos); ho.to_csv(OUT / "hedge_options.csv")
+    ho = hedge_options(pos); csv(ho, "hedge_options.csv")
     sections.append(("Hedge options", md(ho, "{:,.2f}")))
-    sc = notional_scan(pos); sc.to_csv(OUT / "hedge_notional_scan.csv", index=False)
+    sc = notional_scan(pos); csv(sc, "hedge_notional_scan.csv", index=False)
     sections.append(("Ladder notional scan (base-case limits: EVE 12% / target 10%, NII 20%; "
                      "adverse CASA = core -20pp, life 3y)", sc.to_markdown(index=False)))
-    hr = hedge_robustness(pos, legs); hr.to_csv(OUT / "hedge_robustness.csv")
+    hr = hedge_robustness(pos, legs); csv(hr, "hedge_robustness.csv")
     sections.append(("Recommended hedge under alternative CASA behaviour", md(hr)))
     ba = hd.before_after(pos, legs)
-    ba["eve"].to_csv(OUT / "hedge_before_after_eve.csv"); ba["nii"].to_csv(OUT / "hedge_before_after_nii.csv")
+    csv(ba["eve"], "hedge_before_after_eve.csv"); csv(ba["nii"], "hedge_before_after_nii.csv")
     sections.append(("Recommended hedge: dEVE before / after", md(ba["eve"])))
     sections.append(("Recommended hedge: dNII before / after", md(ba["nii"])))
 

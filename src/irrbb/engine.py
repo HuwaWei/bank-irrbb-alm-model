@@ -152,6 +152,43 @@ def pv01(positions: list[Position], ccy: str) -> float:
     return float(base @ (df1 - df0)) * fx(ccy)
 
 
+def pv_duration_convexity(positions: list[Position], ccy: str, side: str | None = None
+                            ) -> tuple[float, float, float]:
+    """(PV, duration, convexity) of the slotted cash flows of one side ("A"/"L") or of
+    the net book (side=None), local ccy m / years / years^2.
+
+    Continuous compounding, so Macaulay and modified duration coincide:
+    D = sum(t CF DF) / PV,  C = sum(t^2 CF DF) / PV.  Liability PV is returned
+    positive. For the net book D and C are relative to net PV (EVE)."""
+    sel = [p for p in positions if side is None or p.side == side]
+    pv_k = slotted(sel, ccy) * discount_factor(ccy, BUCKET_MID)
+    if side == "L":
+        pv_k = -pv_k
+    pv = float(pv_k.sum())
+    return pv, float(pv_k @ BUCKET_MID) / pv, float(pv_k @ BUCKET_MID ** 2) / pv
+
+
+def duration_table(positions: list[Position]) -> pd.DataFrame:
+    """Duration and convexity of rate-sensitive assets and liabilities by currency.
+
+    Duration gap = D_A - (PV_L / PV_A) D_L. Dollar duration and dollar convexity of
+    the net position are in SGD m, so that for a parallel shift dr
+    dEVE ~ -DD dr + 0.5 DC dr^2, and PV01 = -DD x 1bp."""
+    rows = {}
+    for c in ("SGD", "MYR"):
+        pa, da, ca = pv_duration_convexity(positions, c, "A")
+        pl, dl, cl = pv_duration_convexity(positions, c, "L")
+        rows[c] = {
+            "PV assets (local m)": pa, "PV liabilities (local m)": pl,
+            "Duration assets (y)": da, "Duration liabilities (y)": dl,
+            "Convexity assets (y2)": ca, "Convexity liabilities (y2)": cl,
+            "Duration gap (y)": da - pl / pa * dl,
+            "Dollar duration (SGD m)": (pa * da - pl * dl) * fx(c),
+            "Dollar convexity (SGD m)": (pa * ca - pl * cl) * fx(c),
+        }
+    return pd.DataFrame(rows).T
+
+
 def parallel_mtm(positions: list[Position], ccy: str, bp: float, exact: bool = True) -> float:
     """Value change (SGD m) for a parallel shift of `bp`; exact cash-flow dates by
     default (mark-to-market view), bucket midpoints if exact=False."""

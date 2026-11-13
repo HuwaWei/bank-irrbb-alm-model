@@ -116,6 +116,13 @@ Illustrative bank; not any real institution.
 | short_up      |  175.7 |   21.9 |                       0   |        0   |
 | short_down    | -180.8 |  -22.1 |                    -202.8 |       -3.9 |
 
+## Duration and convexity of rate-sensitive cash flows (regulatory bucket basis, continuous compounding)
+
+|     |   PV assets (local m) |   PV liabilities (local m) |   Duration assets (y) |   Duration liabilities (y) |   Convexity assets (y2) |   Convexity liabilities (y2) |   Duration gap (y) |   Dollar duration (SGD m) |   Dollar convexity (SGD m) |
+|:----|----------------------:|---------------------------:|----------------------:|---------------------------:|------------------------:|-----------------------------:|-------------------:|--------------------------:|---------------------------:|
+| SGD |               49311.4 |                    47484.6 |                  1.14 |                       2.04 |                    4.62 |                        10.05 |              -0.82 |                 -40508.3  |                    -249536 |
+| MYR |               53250.6 |                    49162.9 |                  1.63 |                       1.27 |                   10.91 |                         4.95 |               0.46 |                   7628.63 |                     106276 |
+
 ## Behavioural: worst dEVE % T1 by retail core share shift (pp) and retail CASA core life (base: +0pp, 4.5y)
 
 |                            |   core -20pp |   core -10pp |   core +0pp |   core +5pp |
