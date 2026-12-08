@@ -15,7 +15,7 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 |---|---|---|
 | Worst ΔEVE (parallel down) | −S$749m, **14.4% of Tier 1** | 12% ALCO limit (**breached**), 15% outlier test |
 | ΔNII, 12M, −200bp / +200bp | −30.6% / +23.3% of S$1,384m | 20% limit (**breached on −200bp**) |
-| ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp) | −26.1% / +21.1% | MAS Annex 10 ¶5.37 basis |
+| ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp) | −26.1% / +21.1% | MAS Annex 10A ¶5.37 basis |
 | PV01 (EVE change per +1bp) | SGD +S$4.05m, MYR −S$0.76m | — |
 
 - **SGD book: liability-long.** S$31bn of CASA and savings, of which ~S$22bn is modelled as core with a 4.5-year life for transactional CASA. This core funding is longer than the assets it funds: floating SORA mortgages and corporate loans reprice within 3 months, and the SGS portfolio has an average maturity of about 4.8 years. When rates fall, the value of these low-rate deposits rises, and EVE falls.

@@ -14,7 +14,7 @@
 
 $$\Delta \mathrm{NII}=\sum_i s_i\,N_i\,\max\!\big(\beta_i\,\Delta r,\;-r_i\big)\,(1-t_i),$$
 
-where $s_i=\pm1$ for assets and liabilities and $\beta_i$ is the pass-through. The term $-r_i$ floors administered client rates (deposits, client loans) at zero, a Board-approved floor that MAS Annex 10 ¶5.38(b) permits. Market-rate instruments (interbank, HQLA, bonds, swap legs) take only the MAS −100bp post-shock floor, so $-r_i$ becomes $-1\%-r_i$ (¶5.38(c)). NMD rates move with a one-month administered lag. MAS's regulatory ΔNII (¶5.37) uses the Annex 10C parallel shocks and is reported alongside the internal ±200bp measure.
+where $s_i=\pm1$ for assets and liabilities and $\beta_i$ is the pass-through. The term $-r_i$ floors administered client rates (deposits, client loans) at zero, a Board-approved floor that MAS Annex 10A ¶5.38(b)(i) permits. Market-rate instruments (interbank, HQLA, bonds, swap legs) take only the MAS −100bp post-shock floor, so $-r_i$ becomes $-1\%-r_i$ (¶5.38(c)). NMD rates move with a one-month administered lag. MAS's regulatory ΔNII (¶5.37) uses the Annex 10C parallel shocks and is reported alongside the internal ±200bp measure.
 
 **EVE sensitivity** follows the standardised framework of [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) (Annex 10B SA(IR) and Annex 10C, as amended 9 Oct 2025), which implements BCBS SRP31, for shocks, 19-bucket slotting, NMD caps, the −100bp post-shock floor and aggregation. BNM's IRRBB exposure draft is used as a cross-check. It does not apply the prescribed prepayment (CPR) and term-deposit redemption (TDRR) scalars or the automatic-option (AIRO) add-on. Notional repricing cash flows $CF_{c}(k)$ are netted in 19 time buckets and discounted at bucket midpoints $t_k$ on a risk-free curve:
 
@@ -41,7 +41,7 @@ After the shock, all rates are floored at −100bp (Annex 10C ¶8; non-binding a
 
 $$\text{EVE risk}=\max_{i\in\{1..6\}}\;\Big|\sum_{c:\,\Delta\mathrm{EVE}_{i,c}<0}\Delta\mathrm{EVE}_{i,c}\Big|,$$
 
-and reported as a percentage of Tier 1. MAS treats a bank as an outlier above 15% of Tier 1 (Annex 10 ¶5.33).
+and reported as a percentage of Tier 1. MAS treats a bank as an outlier above 15% of Tier 1 (Annex 10A ¶5.33).
 
 **Duration and convexity.** Computed on the same bucketed cash flows, separately for rate-sensitive assets and liabilities. Rates are continuously compounded, so Macaulay and modified duration coincide:
 
@@ -94,7 +94,7 @@ The negative SGD duration gap is the liability-long position behind the parallel
 - **Capital and limits:** Tier 1 of S$5.2bn; EVE limit of 12% of Tier 1; hedge target of 10%; NII limit of 20% of base NII under ±200bp.
 - **SGD discount curve:** the government curve (MAS bills / T-bills to 1Y, SGS beyond) stands in for a risk-free zero curve, ignoring the SGS–SORA OIS spread. The bank's own T-bill holdings are priced on it (1.87%).
 - **Floors:** MAS −100bp post-shock floor on all market rates (EVE and NII); administered client rates floored at zero in NII.
-- **Cash flows include contractual coupons, discounted at risk-free rates** (permitted by MAS Annex 10 ¶5.34(c)(i) and BNM ED §19.7(a)). The direction of the resulting bias in ΔEVE is not established.
+- **Cash flows include contractual coupons, discounted at risk-free rates** (permitted by MAS Annex 10A ¶5.34(c)(i) and BNM ED §19.7(a)). The direction of the resulting bias in ΔEVE is not established.
 - **Conventions:** market quotes are used directly as continuously compounded zero rates (no bootstrapping); fixed positions pay annual coupons; swap fixed legs pay quarterly; NII uses simple annual rates over a 12-month horizon.
 - **No commercial-margin stripping, prepayment (CPR) model, early FD redemption or option (AIRO) add-on.** These are disclosed gaps, not modelled.
 - **Rate pass-through:** MYR floating mortgages reprice within 1 month of an OPR move (SBR); FD pass-through is 0.85 on rollover.
@@ -130,7 +130,7 @@ The negative SGD duration gap is the liability-long position behind the parallel
 | 3M KLIBOR (MYR 3M node) | ~3.46% | KLIBOR fixing reported by [BusinessToday](https://www.businesstoday.com.my/2026/08/15/three-month-klibor-futures-expected-to-hold-steady-next-week/); no MYOR term rate exists | 15 Aug 2026 |
 | 3M compounded SORA (context only) | ~1.2% | [MAS parliamentary reply](https://www.mas.gov.sg/news/parliamentary-replies/2026/oral-reply-to-parliamentary-question-on-the-impact-of-sustained-increases-in-us-treasury-yields) | 7 Oct 2026 |
 | SGD/MYR | 3.18 | Twelve Data spot (3.1815) | 3 Nov 2026 |
-| IRRBB rules (shocks, floor, NMD caps, aggregation) | see Method | [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) Annex 10/10B/10C (governing); cross-checks: [BCBS d578](https://www.bis.org/bcbs/publ/d578.htm), [BNM IRRBB exposure draft](https://www.bnm.gov.my/-/ed-irrbb-25) | amended 9 Oct 2025 |
+| IRRBB rules (shocks, floor, NMD caps, aggregation) | see Method | [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) Annex 10A/10B/10C (governing); cross-checks: [BCBS d578](https://www.bis.org/bcbs/publ/d578.htm), [BNM IRRBB exposure draft](https://www.bnm.gov.my/-/ed-irrbb-25) | amended 9 Oct 2025 |
 | Intermediate curve nodes | see `src/irrbb/market.py` | SGD 3Y and 7Y: linear interpolation of SGS points; MYR 1M–7Y and 15Y+: author's shape between anchors | — |
 
 ## How to run

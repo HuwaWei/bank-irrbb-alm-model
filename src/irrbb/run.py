@@ -261,7 +261,7 @@ def headline() -> dict:
         "nii_p200_sgd_beta050_sgd_m": round(e.delta_nii(
             bh.scale_nmds(pos, beta=0.50, categories=("retail_tx",), ccys=("SGD",)), 200), 1),
         "house_view_dnii_sgd_m": round(e.delta_nii(pos, {"SGD": 25, "MYR": 25}), 1),
-        # MAS Annex 10 para 5.37: regulatory dNII under Annex 10C parallel shocks
+        # MAS Annex 10A para 5.37: regulatory dNII under Annex 10C parallel shocks
         "nii_reg_parallel_up_pct": round(100 * e.delta_nii(pos, reg_up) / nii0, 1),
         "nii_reg_parallel_down_pct": round(100 * e.delta_nii(pos, reg_dn) / nii0, 1),
         "option_c_grid_cells_above_limit": int(sum(
@@ -278,6 +278,9 @@ def headline() -> dict:
 
 def csv(df: pd.DataFrame, name: str, **kw) -> None:
     """Write a table to outputs/ with floats rounded, so reruns are byte-identical."""
+    # float_format only reaches float-dtype columns; mixed (object) columns are rounded here.
+    df = df.apply(lambda s: s.map(lambda v: round(v, 6) if isinstance(v, float) else v)
+                  if s.dtype == object else s)
     df.to_csv(OUT / name, float_format="%.6f", **kw)
 
 

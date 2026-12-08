@@ -65,7 +65,7 @@ SHORT_DECAY_X = 4.0  # MAS Annex 10C para 7 / BCBS SRP31.91, x = 4
 
 # Post-shock floor: MAS Notice 637 Annex 10C para 8 floors all post-shock rates
 # (excluding commercial margins) at -100bp. Applied to EVE discounting and to
-# market-rate instruments in NII (Annex 10 para 5.38(c): no other floor allowed).
+# market-rate instruments in NII (Annex 10A para 5.38(c): no other floor allowed).
 # Administered client rates (deposits, client loans) are floored at 0% in NII,
 # as permitted for Board-approved floors under para 5.38(b) [A].
 EVE_POST_SHOCK_FLOOR = -0.01
@@ -88,6 +88,6 @@ BUCKETS = [
 # --- Capital and limits ------------------------------------------------------
 TIER1_SGD_M = 5_200.0           # [A] Tier 1 capital, SGD m (book equity ~S$5.6bn less deductions)
 EVE_LIMIT_PCT_T1 = 12.0         # [A] internal ALCO limit on worst-case dEVE / Tier 1
-EVE_OUTLIER_PCT_T1 = 15.0       # MAS Notice 637 Annex 10 para 5.33 outlier test (15% of Tier 1)
+EVE_OUTLIER_PCT_T1 = 15.0       # MAS Notice 637 Annex 10A para 5.33 outlier test (15% of Tier 1)
 EVE_HEDGE_TARGET_PCT_T1 = 10.0  # [A] hedge to 10% to leave 2pp headroom to limit
 NII_LIMIT_PCT = 20.0            # [A] max 12M NII decline vs base NII under +/-200bp
