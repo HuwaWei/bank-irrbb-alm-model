@@ -26,10 +26,12 @@
   "hedge_mtm_p50bp_exact_sgd_m": -136.6,
   "hedge_mtm_p50bp_slotted_sgd_m": -123.1,
   "hedge_carry_12m_fwd_sgd_m": 4.7,
+  "hedge_carry_12m_sora_float_sgd_m": 40.2,
+  "sgd_3m_node_pct": 1.84,
   "option_c_notional_sgd_m": 9000.0,
   "option_a_notional_sgd_m": 3000.0,
-  "hedged_adverse_core_m20_life3_pct_t1": 10.2,
-  "hedged_adverse_option_c_pct_t1": 14.2,
+  "hedged_adverse_core_m20_life3_pct_t1": 10.1,
+  "hedged_adverse_option_c_pct_t1": 14.1,
   "hedged_grid_max_pct_t1": 14.0,
   "hedged_grid_cells_above_limit": 1,
   "unhedged_grid_min_pct_t1": 4.8,
@@ -46,5 +48,5 @@
   "sgd_duration_gap_y": -0.82,
   "myr_duration_assets_y": 1.63,
   "myr_duration_liabilities_y": 1.27,
-  "myr_duration_gap_y": 0.46
+  "myr_duration_gap_y": 0.45
 }

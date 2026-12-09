@@ -23,8 +23,8 @@ EXPECTED = {
     "hedge_carry_12m_fwd_sgd_m": 4.7,
     "option_a_notional_sgd_m": 3000.0,
     "option_c_notional_sgd_m": 9000.0,
-    "hedged_adverse_core_m20_life3_pct_t1": 10.2,
-    "hedged_adverse_option_c_pct_t1": 14.2,
+    "hedged_adverse_core_m20_life3_pct_t1": 10.1,
+    "hedged_adverse_option_c_pct_t1": 14.1,
     "hedged_grid_max_pct_t1": 14.0,
     "hedged_grid_cells_above_limit": 1,
     "unhedged_grid_min_pct_t1": 4.8,
@@ -42,7 +42,9 @@ EXPECTED = {
     "sgd_duration_gap_y": -0.82,
     "myr_duration_assets_y": 1.63,
     "myr_duration_liabilities_y": 1.27,
-    "myr_duration_gap_y": 0.46,
+    "myr_duration_gap_y": 0.45,
+    "hedge_carry_12m_sora_float_sgd_m": 40.2,
+    "sgd_3m_node_pct": 1.84,
 }
 
 _HL = None
@@ -58,3 +60,27 @@ def _headline():
 @pytest.mark.parametrize("key", EXPECTED)
 def test_headline(key):
     assert _headline()[key] == EXPECTED[key]
+
+
+def test_myr_curve_is_the_fmip_government_curve():
+    """Changed 9 Dec 2026: MYR nodes are MYOR, MY T-bills and the BNM FMIP MGS YTM matrix (end of day,
+    3 Nov 2026), the same government-curve treatment as SGD. 1M is interpolated between O/N and 3M."""
+    import numpy as np
+    from irrbb import market as mk
+    expected = {0.25: 2.98, 0.5: 3.03, 1: 3.10, 2: 3.30, 3: 3.41, 5: 3.67, 7: 3.87, 10: 3.89, 15: 4.16, 20: 4.26, 30: 4.35}
+    for t, y in expected.items():
+        i = int(np.argmin(np.abs(mk.TENORS - t)))
+        assert mk.CURVES["MYR"][i] * 100 == pytest.approx(y, abs=1e-9)
+    assert mk.CURVES["MYR"][0] * 100 == pytest.approx(2.75)              # MYOR
+    w = (0.083 - 0.0028) / (0.25 - 0.0028)                               # 1M: linear between O/N and 3M
+    assert mk.CURVES["MYR"][1] * 100 == pytest.approx(2.75 + w * (2.98 - 2.75), abs=1e-3)
+
+
+def test_sora_float_carry_hand_computed():
+    """S$2bn each at the 3Y / 5Y / 7Y par rates, float at the 20-day SORA average (1.325825%)."""
+    from irrbb.curves import par_swap_rate
+    from irrbb import market as mk
+    k = [par_swap_rate("SGD", t) for t in (3, 5, 7)]
+    carry = sum(2000 * (r - mk.SORA_20D) for r in k)
+    assert carry == pytest.approx(40.2, abs=0.05)
+    assert _headline()["hedge_carry_12m_sora_float_sgd_m"] == pytest.approx(round(carry, 1))

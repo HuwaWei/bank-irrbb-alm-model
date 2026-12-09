@@ -98,30 +98,30 @@ Illustrative bank; not any real institution.
 
 |               |    SGD |    MYR |   Aggregate (losses only) |   % Tier 1 |
 |:--------------|-------:|-------:|--------------------------:|-----------:|
-| parallel_up   |  672.1 | -132.8 |                    -132.8 |       -2.6 |
-| parallel_down | -748.6 |  175.5 |                    -748.6 |      -14.4 |
-| steepener     |  475.6 | -178   |                    -178   |       -3.4 |
-| flattener     | -254.2 |  145   |                    -254.2 |       -4.9 |
-| short_up      |  218.8 |   21.9 |                       0   |        0   |
-| short_down    | -226.8 |  -22.1 |                    -248.8 |       -4.8 |
+| parallel_up   |  672.1 | -131.8 |                    -131.8 |       -2.5 |
+| parallel_down | -748.6 |  174.3 |                    -748.6 |      -14.4 |
+| steepener     |  475.6 | -177.3 |                    -177.3 |       -3.4 |
+| flattener     | -254.2 |  144.5 |                    -254.2 |       -4.9 |
+| short_up      |  218.8 |   22.1 |                       0   |        0   |
+| short_down    | -226.8 |  -22.3 |                    -249   |       -4.8 |
 
 ## dEVE with 2016 SGD calibration (150/200/100) for comparison
 
 |               |    SGD |    MYR |   Aggregate (losses only) |   % Tier 1 |
 |:--------------|-------:|-------:|--------------------------:|-----------:|
-| parallel_up   |  580.4 | -132.8 |                    -132.8 |       -2.6 |
-| parallel_down | -636.6 |  175.5 |                    -636.6 |      -12.2 |
-| steepener     |  166   | -178   |                    -178   |       -3.4 |
-| flattener     |  -47.6 |  145   |                     -47.6 |       -0.9 |
-| short_up      |  175.7 |   21.9 |                       0   |        0   |
-| short_down    | -180.8 |  -22.1 |                    -202.8 |       -3.9 |
+| parallel_up   |  580.4 | -131.8 |                    -131.8 |       -2.5 |
+| parallel_down | -636.6 |  174.3 |                    -636.6 |      -12.2 |
+| steepener     |  166   | -177.3 |                    -177.3 |       -3.4 |
+| flattener     |  -47.6 |  144.5 |                     -47.6 |       -0.9 |
+| short_up      |  175.7 |   22.1 |                       0   |        0   |
+| short_down    | -180.8 |  -22.3 |                    -203   |       -3.9 |
 
 ## Duration and convexity of rate-sensitive cash flows (regulatory bucket basis, continuous compounding)
 
 |     |   PV assets (local m) |   PV liabilities (local m) |   Duration assets (y) |   Duration liabilities (y) |   Convexity assets (y2) |   Convexity liabilities (y2) |   Duration gap (y) |   Dollar duration (SGD m) |   Dollar convexity (SGD m) |
 |:----|----------------------:|---------------------------:|----------------------:|---------------------------:|------------------------:|-----------------------------:|-------------------:|--------------------------:|---------------------------:|
 | SGD |               49311.4 |                    47484.6 |                  1.14 |                       2.04 |                    4.62 |                        10.05 |              -0.82 |                 -40508.3  |                    -249536 |
-| MYR |               53250.6 |                    49162.9 |                  1.63 |                       1.27 |                   10.91 |                         4.95 |               0.46 |                   7628.63 |                     106276 |
+| MYR |               53285.2 |                    49249.7 |                  1.63 |                       1.27 |                   10.87 |                         4.94 |               0.45 |                   7573.62 |                     105720 |
 
 ## Behavioural: worst dEVE % T1 by retail core share shift (pp) and retail CASA core life (base: +0pp, 4.5y)
 
@@ -146,8 +146,8 @@ Illustrative bank; not any real institution.
 
 |                            | core -20pp         | core -10pp          | core +0pp           | core +5pp           |
 |:---------------------------|:-------------------|:--------------------|:--------------------|:--------------------|
-| retail CASA core life 2y   | 14.0 (parallel_up) | 11.9 (steepener)    | 11.3 (steepener)    | 11.0 (steepener)    |
-| retail CASA core life 3y   | 10.2 (parallel_up) | 7.7 (steepener)     | 6.6 (steepener)     | 6.0 (steepener)     |
+| retail CASA core life 2y   | 14.0 (parallel_up) | 11.9 (steepener)    | 11.3 (steepener)    | 10.9 (steepener)    |
+| retail CASA core life 3y   | 10.1 (parallel_up) | 7.7 (steepener)     | 6.6 (steepener)     | 6.0 (steepener)     |
 | retail CASA core life 4y   | 6.8 (parallel_up)  | 3.8 (steepener)     | 3.4 (steepener)     | 5.0 (parallel_down) |
 | retail CASA core life 4.5y | 5.1 (parallel_up)  | 3.4 (steepener)     | 5.6 (parallel_down) | 7.3 (parallel_down) |
 | retail CASA core life 5y   | 3.7 (parallel_up)  | 3.9 (parallel_down) | 7.6 (parallel_down) | 9.4 (parallel_down) |
@@ -168,7 +168,7 @@ Illustrative bank; not any real institution.
 | Unhedged                     |                0 |             14.4  | parallel_down    |              0    |              -30.63 |               23.26 |                4.05 |
 | A: EVE minimum (5Y only)     |             3000 |              9.99 | parallel_down    |              4.84 |              -26.75 |               19.39 |                2.79 |
 | B: Recommended ladder 3/5/7Y |             6000 |              5.61 | parallel_down    |              9.35 |              -22.89 |               15.56 |                1.56 |
-| C: Meets EVE and NII limits  |             9000 |              3.42 | steepener        |             14.02 |              -19.06 |               11.76 |                0.31 |
+| C: Meets EVE and NII limits  |             9000 |              3.41 | steepener        |             14.02 |              -19.06 |               11.76 |                0.31 |
 
 ## Ladder notional scan (base-case limits: EVE 12% / target 10%, NII 20%; adverse CASA = core -20pp, life 3y)
 
@@ -178,13 +178,13 @@ Illustrative bank; not any real institution.
 |             3750 |               8.9 |               -25.8 |                18.4 |                      7.2 |                  1 |               5.8 |
 |             4500 |               7.8 |               -24.8 |                17.5 |                      8.1 |                  0 |               7   |
 |             5250 |               6.7 |               -23.9 |                16.5 |                      9.1 |                  1 |               8.2 |
-|             6000 |               5.6 |               -22.9 |                15.6 |                     10.2 |                  1 |               9.3 |
-|             6750 |               4.5 |               -21.9 |                14.6 |                     11.2 |                  2 |              10.5 |
-|             7500 |               3.4 |               -21   |                13.7 |                     12.2 |                  5 |              11.7 |
-|             8250 |               3.4 |               -20   |                12.7 |                     13.2 |                  5 |              12.9 |
-|             9000 |               3.4 |               -19.1 |                11.8 |                     14.2 |                  5 |              14   |
-|             9750 |               3.4 |               -18.1 |                10.8 |                     15.2 |                  6 |              15.2 |
-|            10500 |               3.7 |               -17.2 |                 9.9 |                     16.2 |                  7 |              16.4 |
+|             6000 |               5.6 |               -22.9 |                15.6 |                     10.1 |                  1 |               9.3 |
+|             6750 |               4.5 |               -21.9 |                14.6 |                     11.1 |                  2 |              10.5 |
+|             7500 |               3.4 |               -21   |                13.7 |                     12.1 |                  5 |              11.7 |
+|             8250 |               3.4 |               -20   |                12.7 |                     13.1 |                  5 |              12.9 |
+|             9000 |               3.4 |               -19.1 |                11.8 |                     14.1 |                  5 |              14   |
+|             9750 |               3.4 |               -18.1 |                10.8 |                     15.1 |                  6 |              15.2 |
+|            10500 |               3.7 |               -17.2 |                 9.9 |                     16.1 |                  7 |              16.4 |
 |            11250 |               4.7 |               -16.2 |                 8.9 |                     17.2 |                  8 |              17.5 |
 |            12000 |               5.7 |               -15.3 |                 8   |                     18.2 |                  8 |              18.7 |
 
@@ -194,19 +194,19 @@ Illustrative bank; not any real institution.
 |:---------------------------------|----------------------:|:--------------------|--------------------:|:------------------|
 | Base (core +0pp, CASA life 4.5y) |                  14.4 | parallel_down       |                 5.6 | parallel_down     |
 | Less sticky: CASA life 3y        |                   7.9 | parallel_down       |                 6.6 | steepener         |
-| Less sticky: core -20pp, life 3y |                   4.8 | steepener           |                10.2 | parallel_up       |
+| Less sticky: core -20pp, life 3y |                   4.8 | steepener           |                10.1 | parallel_up       |
 | Stickier: CASA life 5y (cap)     |                  16.4 | parallel_down       |                 7.6 | parallel_down     |
 
 ## Recommended hedge: dEVE before / after
 
 |               |   Before (SGD m) |   After (SGD m) |   Before % T1 |   After % T1 |
 |:--------------|-----------------:|----------------:|--------------:|-------------:|
-| parallel_up   |           -132.8 |          -132.8 |          -2.6 |         -2.6 |
+| parallel_up   |           -131.8 |          -131.8 |          -2.5 |         -2.5 |
 | parallel_down |           -748.6 |          -291.7 |         -14.4 |         -5.6 |
-| steepener     |           -178   |          -178   |          -3.4 |         -3.4 |
+| steepener     |           -177.3 |          -177.3 |          -3.4 |         -3.4 |
 | flattener     |           -254.2 |          -154.9 |          -4.9 |         -3   |
 | short_up      |              0   |             0   |           0   |          0   |
-| short_down    |           -248.8 |           -66.7 |          -4.8 |         -1.3 |
+| short_down    |           -249   |           -66.9 |          -4.8 |         -1.3 |
 
 ## Recommended hedge: dNII before / after
 

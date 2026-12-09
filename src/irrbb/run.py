@@ -14,7 +14,7 @@ from . import behavioural as bh
 from . import engine as e
 from . import hedge as hd
 from . import market as mk
-from .curves import SCENARIOS, discount_factor, par_swap_rate
+from .curves import SCENARIOS, discount_factor, par_swap_rate, zero_rate
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
@@ -249,6 +249,10 @@ def headline() -> dict:
         "hedge_carry_12m_fwd_sgd_m": round(sum(
             l.balance * (l.rate - (1 / float(discount_factor("SGD", 1.0)) - 1))
             for l in legs if l.kind == "fixed"), 1),
+        # carry if the float leg pays SORA (20-day average) instead of the 3M curve node, fixed rates unchanged
+        "hedge_carry_12m_sora_float_sgd_m": round(sum(
+            l.balance * (l.rate - mk.SORA_20D) for l in legs if l.kind == "fixed"), 1),
+        "sgd_3m_node_pct": round(100 * float(zero_rate("SGD", 0.25)), 3),
         "option_c_notional_sgd_m": hd.size_programme(pos, tenors=PROGRAMME_TENORS),
         "option_a_notional_sgd_m": hd.size_hedge(pos, "SGD", 5, "receive"),
         "hedged_adverse_core_m20_life3_pct_t1": round(e.worst_eve(adverse + legs)[1], 1),

@@ -21,11 +21,18 @@ ENVIRONMENT = {
     "SGS 2Y / 5Y / 10Y": ("1.85% / 2.00% / 2.21%", "MAS SGS benchmark closing yields", "2026-11-03"),
     "SGS 15Y / 20Y / 30Y": ("2.25% / 2.22% / 2.25%", "MAS SGS benchmark closing yields", "2026-11-03"),
     "MYOR": ("2.75%", "BNM Malaysia Overnight Rate", "2026-11-02"),
-    "MGS 10Y": ("3.90%", "AsianBondsOnline (ADB), 3.897% close", "2026-11-02"),
-    "3M compounded SORA": ("~1.2%", "MAS parliamentary reply ('around 1.2%'); context only, not a curve input", "2026-10-07"),
-    "3M KLIBOR": ("3.46%", "KLIBOR fixing reported by BusinessToday", "2026-08-15"),
+    "MY T-bills 3M / 6M": ("2.98% / 3.03%", "BNM FMIP short-term bills, last traded", "2026-11-03"),
+    "MGS 1Y / 2Y / 3Y / 5Y / 7Y": ("3.10% / 3.30% / 3.41% / 3.67% / 3.87%", "BNM FMIP YTM matrix, end of day", "2026-11-03"),
+    "MGS 10Y / 15Y / 20Y / 30Y": ("3.89% / 4.16% / 4.26% / 4.35%", "BNM FMIP YTM matrix, end of day", "2026-11-03"),
+    "SORA, 20-day average": ("1.33%", "MAS daily SORA, the 20 prints published by 3 Nov (value dates 6 Oct-2 Nov); hedge-carry sensitivity only", "2026-11-03"),
+    "3M KLIBOR": ("3.46%", "KLIBOR fixing reported by BusinessToday; context only, not a curve input (bank credit premium)", "2026-08-15"),
     "SGD/MYR": ("3.18", "Twelve Data spot (3.1815)", "2026-11-03"),
 }
+
+# SGD money-market rate for the hedge-carry sensitivity: mean of the 20 daily SORA prints published by
+# 3 Nov 2026 (MAS; value dates 6 Oct - 2 Nov). The SGD curve's 3M node (1.84%, 12-week MAS bill) sits
+# about 51bp above it, so carry quoted against the 3M node understates what a SORA float leg would cost.
+SORA_20D = 0.01325825
 
 SGDMYR = 3.18  # MYR per 1 SGD (Twelve Data, 3 Nov 2026); translates the MYR book to SGD
 
@@ -35,15 +42,18 @@ SGDMYR = 3.18  # MYR per 1 SGD (Twelve Data, 3 Nov 2026); translates the MYR boo
 #      1Y 1.90% (T-bill closing yields, MAS, 3 Nov 2026). 2Y+ from SGS benchmark
 #      closing yields (MAS, 3 Nov 2026): 2Y 1.85, 5Y 2.00, 10Y 2.21, 15Y 2.25,
 #      20Y 2.22, 30Y 2.25. 3Y and 7Y are linear interpolations of the SGS points.
-# MYR: O/N 2.75% (MYOR, BNM, 2 Nov 2026). 3M ~3.46% (KLIBOR, 15 Aug 2026): no
-#      MYOR term rate exists, so KLIBOR is kept at 3M. 10Y 3.90% (MGS,
-#      AsianBondsOnline, 2 Nov 2026). Other MYR nodes [A].
+# MYR: government curve as the risk-free proxy, the same treatment as SGD (changed 9 Dec 2026:
+#      the first version used 3M KLIBOR, which carries a bank credit premium, and author-shaped
+#      nodes). O/N 2.75% (MYOR, BNM, 2 Nov 2026); 1M linearly interpolated between O/N and 3M [A];
+#      3M 2.98% and 6M 3.03% (MY T-bills, last traded, BNM FMIP, 3 Nov 2026); 1Y-30Y from the
+#      BNM FMIP MGS YTM matrix, end of day 3 Nov 2026: 1Y 3.10, 2Y 3.30, 3Y 3.41, 5Y 3.67,
+#      7Y 3.87, 10Y 3.89, 15Y 4.16, 20Y 4.26, 30Y 4.35.
 # Market quotes are used directly as continuously compounded zero rates (no
 # bootstrapping or day-count conversion; error of a few bp) [A].
 TENORS = np.array([0.0028, 0.083, 0.25, 0.5, 1, 2, 3, 5, 7, 10, 15, 20, 30])
 CURVES = {
     "SGD": np.array([1.84, 1.84, 1.84, 1.90, 1.90, 1.85, 1.90, 2.00, 2.084, 2.21, 2.25, 2.22, 2.25]) / 100,
-    "MYR": np.array([2.75, 3.20, 3.45, 3.48, 3.50, 3.54, 3.58, 3.68, 3.80, 3.90, 4.04, 4.10, 4.18]) / 100,
+    "MYR": np.array([2.75, 2.8246, 2.98, 3.03, 3.10, 3.30, 3.41, 3.67, 3.87, 3.89, 4.16, 4.26, 4.35]) / 100,
 }
 
 # --- Specified shocks (bp): parallel, short, long ---------------------------
