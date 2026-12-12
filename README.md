@@ -64,13 +64,13 @@ Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. 
 1. **EVE limit breached.** Worst-case ΔEVE is **−S$749m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
 2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
 3. **NII has the same exposure, and it is asymmetric.** NII falls 30.6% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
-4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.6%** and NII under −200bp improves to −22.9%. Carry is about +S$9m over 12 months against the curve's 3M node (the 12-week MAS bill, 1.84%). A SORA float leg (20-day average 1.33%) would earn about +S$40m at the same fixed rates; a SORA OIS curve would also have lower fixed rates, so the true figure lies between, and needs dealer OIS quotes to pin down. Either way this is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.0% in the shortest-life corner (2-year life, core −20pp).
-5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$137m mark-to-market on the swaps, PV01 about S$2.8m per bp), CASA behaviour assumptions, and a −200bp NII excess (22.9% vs 20%) left to pricing actions: the S$9bn that would close it breaches the EVE limit if CASA is less sticky.
+4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.6%** and NII under −200bp improves to −22.4%. Carry is about +S$40m over 12 months: the swaps receive 1.90–2.08% fixed and pay SORA (20-day average 1.33%). The fixed rates come from the SGS curve; a SORA OIS curve would have lower fixed rates, so S$40m is an upper bound (each 1bp lower costs about S$0.6m a year) until dealer OIS quotes pin it down. Either way this is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.0% in the shortest-life corner (2-year life, core −20pp).
+5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$137m mark-to-market on the swaps, PV01 about S$2.8m per bp), CASA behaviour assumptions, and a −200bp NII excess (22.4% vs 20%) left to pricing actions: the S$8.25bn that would close it breaches the EVE limit if CASA is less sticky.
 
 | Metric | Unhedged | After S$6bn ladder | Limit |
 |---|---|---|---|
 | Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.6 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
-| ΔNII −200bp / +200bp, % of base NII (S$1,384m) | −30.6 / +23.3 | −22.9 / +15.6 | 20.0 |
+| ΔNII −200bp / +200bp, % of base NII (S$1,384m) | −30.6 / +23.3 | −22.4 / +15.2 | 20.0 |
 | ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp), % | −26.1 / +21.1 | — | — |
 | SGD PV01 (EVE change per +1bp), S$m | +4.05 | +1.56 | — |
 | MYR PV01, S$m | −0.76 | −0.76 | — |
@@ -100,12 +100,12 @@ The negative SGD duration gap is the liability-long position behind the parallel
 - **Conventions:** market quotes are used directly as continuously compounded zero rates (no bootstrapping); fixed positions pay annual coupons; swap fixed legs pay quarterly; NII uses simple annual rates over a 12-month horizon.
 - **No commercial-margin stripping, prepayment (CPR) model, early FD redemption or option (AIRO) add-on.** These are disclosed gaps, not modelled.
 - **Rate pass-through:** MYR floating mortgages reprice within 1 month of an OPR move (SBR); FD pass-through is 0.85 on rollover.
-- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$9bn). Only S$4.5bn passes all 20 behaviour cases, but it leaves a larger NII excess. The memo gives the trade-off.
+- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$8.25bn). Only S$4.5bn passes all 20 behaviour cases, but it leaves a larger NII excess. The memo gives the trade-off.
 
 ### Limitations
 
 - **Single-date snapshot.** Market data is as of 2–3 November 2026, except the 12-week MAS bill (13 Oct).
-- **Curves are proxies built from quoted anchors.** The SGD curve is a government curve, not a SORA OIS curve, and MAS asks for a risk-free zero rate (e.g. a secured swap curve). Quotes are yields, not bootstrapped zeros. The MYR curve is the government curve too (MYOR, MY T-bills, then the BNM FMIP MGS matrix); until 9 Dec 2026 it used 3M KLIBOR, which carries a bank credit premium, and author-shaped nodes. Swap rates and carry are therefore indicative: the SGD 3M node (MAS bill, 1.84%) sits about 51bp above SORA, which is why the carry is shown both ways.
+- **Curves are proxies built from quoted anchors.** The SGD curve is a government curve, not a SORA OIS curve, and MAS asks for a risk-free zero rate (e.g. a secured swap curve). Quotes are yields, not bootstrapped zeros. The MYR curve is the government curve too (MYOR, MY T-bills, then the BNM FMIP MGS matrix); until 9 Dec 2026 it used 3M KLIBOR, which carries a bank credit premium, and author-shaped nodes. Swap fixed rates and carry are therefore indicative. Until 12 Dec 2026 the swap float leg paid the curve's 3M node (a 12-week MAS bill, 1.84%, about 51bp above SORA) and the O/N and 1M nodes were set flat to it, which understated carry at about S$9m; the float leg now pays SORA and the O/N node is O/N SORA.
 - **The S$NEER slope is an analyst estimate**; MAS does not publish it. It is context only and does not enter the calculations.
 - **The balance sheet is stylised.** The headline percentages depend on its assumed composition and mainly show how the method behaves.
 - **The behavioural assumptions dominate the result.** Worst-case EVE ranges from 4.8% to 18.2% of Tier 1 across plausible CASA settings, and the core shares are not estimated from 10 years of deposit history, as MAS (Annex 10B) and the BNM draft expect.
@@ -123,7 +123,7 @@ The negative SGD duration gap is the liability-long position behind the parallel
 | MAS policy band | rate of appreciation unchanged | [MAS Monetary Policy Statement](https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26) | 14 Oct 2026 |
 | S$NEER slope | ~1.25% p.a. | Analyst estimates (MAS does not publish the slope) | 14 Oct 2026 |
 | BNM OPR | 2.75% (unchanged since 9 Jul 2025) | [BNM MPC 2026](https://www.bnm.gov.my/monetary-stability/mpc-meetings/-/tag/mpc-2026); outlook: [The Star](https://www.thestar.com.my/business/business-news/2026/09/04/bank-negara-seen-holding-opr-at-275-in-november-hike-possible-in-2027) | 3 Sep 2026 (next MPC 5 Nov) |
-| 12-week MAS bill (SGD 3M node; flat to O/N and 1M) | 1.84% | MAS auction cut-off, via [Growbeansprout](https://growbeansprout.com/t-bill-auction-22-oct-2026) | 13 Oct 2026 |
+| 12-week MAS bill (SGD 3M node) | 1.84% | MAS auction cut-off, via [Growbeansprout](https://growbeansprout.com/t-bill-auction-22-oct-2026) | 13 Oct 2026 |
 | 6M / 1Y T-bill | 1.90% / 1.90% | [MAS SGS benchmark closing yields](https://eservices.mas.gov.sg/statistics/fdanet/SgsBenchmarkIssuePrices.aspx) | 3 Nov 2026 |
 | SGS 2Y / 5Y / 10Y | 1.85% / 2.00% / 2.21% | [MAS SGS benchmark closing yields](https://eservices.mas.gov.sg/statistics/fdanet/SgsBenchmarkIssuePrices.aspx) | 3 Nov 2026 |
 | SGS 15Y / 20Y / 30Y | 2.25% / 2.22% / 2.25% | [MAS SGS benchmark closing yields](https://eservices.mas.gov.sg/statistics/fdanet/SgsBenchmarkIssuePrices.aspx) | 3 Nov 2026 |
@@ -131,10 +131,11 @@ The negative SGD duration gap is the liability-long position behind the parallel
 | MY T-bills (MYR 3M / 6M nodes) | 2.98% / 3.03% | [BNM FMIP benchmark yields](https://financialmarkets.bnm.gov.my/benchmark-yields), short-term bills, last traded | 3 Nov 2026 |
 | MYOR (MYR O/N node) | 2.75% | [BNM Malaysia Overnight Rate](https://www.bnm.gov.my/myor) | 2 Nov 2026 |
 | 3M KLIBOR (context only since 9 Dec 2026; not a curve input) | ~3.46% | KLIBOR fixing reported by [BusinessToday](https://www.businesstoday.com.my/2026/08/15/three-month-klibor-futures-expected-to-hold-steady-next-week/) | 15 Aug 2026 |
-| SORA, 20-day average (hedge-carry sensitivity) | 1.33% | [MAS daily SORA](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx): mean of the 20 prints published by 3 Nov (value dates 6 Oct–2 Nov) | 3 Nov 2026 |
+| SORA, O/N (SGD O/N node) | 1.416% | [MAS daily SORA](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx): print published 3 Nov (value date 2 Nov) | 3 Nov 2026 |
+| SORA, 20-day average (SGD swap float leg) | 1.33% | [MAS daily SORA](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx): mean of the 20 prints published by 3 Nov (value dates 6 Oct–2 Nov) | 3 Nov 2026 |
 | SGD/MYR | 3.18 | Twelve Data spot (3.1815) | 3 Nov 2026 |
 | IRRBB rules (shocks, floor, NMD caps, aggregation) | see Method | [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) Annex 10A/10B/10C (governing); cross-checks: [BCBS d578](https://www.bis.org/bcbs/publ/d578.htm), [BNM IRRBB exposure draft](https://www.bnm.gov.my/-/ed-irrbb-25) | amended 9 Oct 2025 |
-| Intermediate curve nodes | see `src/irrbb/market.py` | SGD 3Y and 7Y: linear interpolation of SGS points; MYR 1M: linear between MYOR and the 3M bill | — |
+| Intermediate curve nodes | see `src/irrbb/market.py` | SGD 1M: linear between O/N SORA and the 3M bill; SGD 3Y and 7Y: linear interpolation of SGS points; MYR 1M: linear between MYOR and the 3M bill | — |
 
 ## How to run
 

@@ -1,5 +1,5 @@
 ,Unhedged worst % T1,Unhedged scenario,Hedged worst % T1,Hedged scenario
-"Base (core +0pp, CASA life 4.5y)",14.395333,parallel_down,5.610038,parallel_down
-Less sticky: CASA life 3y,7.889826,parallel_down,6.560791,steepener
-"Less sticky: core -20pp, life 3y",4.805757,steepener,10.127611,parallel_up
-Stickier: CASA life 5y (cap),16.356979,parallel_down,7.571684,parallel_down
+"Base (core +0pp, CASA life 4.5y)",14.395109,parallel_down,5.609677,parallel_down
+Less sticky: CASA life 3y,7.889602,parallel_down,6.560487,steepener
+"Less sticky: core -20pp, life 3y",4.805757,steepener,10.127973,parallel_up
+Stickier: CASA life 5y (cap),16.356755,parallel_down,7.571324,parallel_down

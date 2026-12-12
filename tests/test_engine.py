@@ -74,7 +74,7 @@ def test_hedge_sizing_meets_target():
 
 
 def test_market_rate_floor_is_mas_minus_100bp_not_zero():
-    # Pay-SORA swap leg at 1.84%: -200bp passes through in full (post-shock -0.16% > -1%).
+    # Floating swap leg at 1.84%: -200bp passes through in full (post-shock -0.16% > -1%).
     leg = Position("IRS float", "SGD", "L", 1000, 0.0184, "floating", [(0.125, 1.0)],
                    off_bs=True, market_rate=True)
     assert e.delta_nii([leg], -200) == pytest.approx(-1000 * -0.02 * 0.875)

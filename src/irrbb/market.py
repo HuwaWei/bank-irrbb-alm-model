@@ -24,21 +24,23 @@ ENVIRONMENT = {
     "MY T-bills 3M / 6M": ("2.98% / 3.03%", "BNM FMIP short-term bills, last traded", "2026-11-03"),
     "MGS 1Y / 2Y / 3Y / 5Y / 7Y": ("3.10% / 3.30% / 3.41% / 3.67% / 3.87%", "BNM FMIP YTM matrix, end of day", "2026-11-03"),
     "MGS 10Y / 15Y / 20Y / 30Y": ("3.89% / 4.16% / 4.26% / 4.35%", "BNM FMIP YTM matrix, end of day", "2026-11-03"),
-    "SORA, 20-day average": ("1.33%", "MAS daily SORA, the 20 prints published by 3 Nov (value dates 6 Oct-2 Nov); hedge-carry sensitivity only", "2026-11-03"),
+    "SORA (O/N)": ("1.416%", "MAS daily SORA, published 3 Nov (value date 2 Nov); SGD O/N curve node", "2026-11-03"),
+    "SORA, 20-day average": ("1.33%", "MAS daily SORA, the 20 prints published by 3 Nov (value dates 6 Oct-2 Nov); SGD swap float leg", "2026-11-03"),
     "3M KLIBOR": ("3.46%", "KLIBOR fixing reported by BusinessToday; context only, not a curve input (bank credit premium)", "2026-08-15"),
     "SGD/MYR": ("3.18", "Twelve Data spot (3.1815)", "2026-11-03"),
 }
 
-# SGD money-market rate for the hedge-carry sensitivity: mean of the 20 daily SORA prints published by
+# SGD money-market rate paid on the swap float leg (hedge.swap_legs): mean of the 20 daily SORA prints published by
 # 3 Nov 2026 (MAS; value dates 6 Oct - 2 Nov). The SGD curve's 3M node (1.84%, 12-week MAS bill) sits
-# about 51bp above it, so carry quoted against the 3M node understates what a SORA float leg would cost.
+# about 51bp above it, so a float leg on the 3M node would overstate the swap's funding cost and understate carry.
 SORA_20D = 0.01325825
 
 SGDMYR = 3.18  # MYR per 1 SGD (Twelve Data, 3 Nov 2026); translates the MYR book to SGD
 
 # --- Base zero curves (continuously compounded, decimal) --------------------
 # SGD: government curve as the risk-free proxy. Up to 1Y from MAS bills / T-bills:
-#      3M 1.84% (12-week MAS bill cut-off, 13 Oct 2026), flat to O/N and 1M; 6M and
+#      O/N 1.416% (SORA, MAS, value date 2 Nov 2026); 1M linearly interpolated between O/N
+#      and 3M [A]; 3M 1.84% (12-week MAS bill cut-off, 13 Oct 2026); 6M and
 #      1Y 1.90% (T-bill closing yields, MAS, 3 Nov 2026). 2Y+ from SGS benchmark
 #      closing yields (MAS, 3 Nov 2026): 2Y 1.85, 5Y 2.00, 10Y 2.21, 15Y 2.25,
 #      20Y 2.22, 30Y 2.25. 3Y and 7Y are linear interpolations of the SGS points.
@@ -52,7 +54,7 @@ SGDMYR = 3.18  # MYR per 1 SGD (Twelve Data, 3 Nov 2026); translates the MYR boo
 # bootstrapping or day-count conversion; error of a few bp) [A].
 TENORS = np.array([0.0028, 0.083, 0.25, 0.5, 1, 2, 3, 5, 7, 10, 15, 20, 30])
 CURVES = {
-    "SGD": np.array([1.84, 1.84, 1.84, 1.90, 1.90, 1.85, 1.90, 2.00, 2.084, 2.21, 2.25, 2.22, 2.25]) / 100,
+    "SGD": np.array([1.416, 1.554, 1.84, 1.90, 1.90, 1.85, 1.90, 2.00, 2.084, 2.21, 2.25, 2.22, 2.25]) / 100,
     "MYR": np.array([2.75, 2.8246, 2.98, 3.03, 3.10, 3.30, 3.41, 3.67, 3.87, 3.89, 4.16, 4.26, 4.35]) / 100,
 }
 

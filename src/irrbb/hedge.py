@@ -18,7 +18,9 @@ def swap_legs(ccy: str, notional: float, tenor: float, direction: str) -> list[P
     pay-fixed     = the reverse.
     """
     k = par_swap_rate(ccy, tenor)
-    flt = float(zero_rate(ccy, 0.25))  # current 3M compounded fixing proxy
+    # Float leg: an SGD SORA OIS pays compounded SORA, so use SORA (20-day average to the as-of date),
+    # not the curve's 3M node (a MAS bill). MYR keeps the 3M node.
+    flt = mk.SORA_20D if ccy == "SGD" else float(zero_rate(ccy, 0.25))
     fixed_side, float_side = ("A", "L") if direction == "receive" else ("L", "A")
     return [
         Position(f"IRS {direction}-fixed {tenor:g}Y fixed leg", ccy, fixed_side, notional, k,
