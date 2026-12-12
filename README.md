@@ -4,6 +4,8 @@
 
 **Answer.** The unhedged book loses 14.4% of Tier 1 under parallel down, against a 12% limit; S$6bn of receive-fixed swaps cuts that to 5.6%. Market data as of 3 November 2026; the bank is illustrative, not any real institution.
 
+> **Disclaimer.** An illustrative exercise for information only. It is not investment, risk-management or regulatory advice, and the bank, its balance sheet and its limits are hypothetical. Figures are as of the dates shown.
+
 ## Methodology
 
 **Balance sheet.** An SGD book of S$53.5bn and a Malaysian subsidiary of RM58bn, translated at SGD/MYR 3.18. The positions are fixed- and floating-rate loans, SORA- and SBR-linked mortgages, hire purchase, CASA and savings, fixed deposits, interbank, and an SGS or MGS/GII HQLA portfolio. Balances, client rates and repricing profiles are in `src/irrbb/balance_sheet.py`, all marked as assumptions.
