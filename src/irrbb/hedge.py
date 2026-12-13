@@ -6,7 +6,7 @@ import pandas as pd
 
 from . import market as mk
 from .balance_sheet import Position
-from .curves import par_swap_rate, zero_rate
+from .curves import par_swap_rate, sora_ois_rate, zero_rate
 from .engine import base_nii, delta_eve_table, delta_nii, worst_eve
 
 
@@ -17,10 +17,12 @@ def swap_legs(ccy: str, notional: float, tenor: float, direction: str) -> list[P
                     + short a floating liability resetting quarterly.
     pay-fixed     = the reverse.
     """
-    k = par_swap_rate(ccy, tenor)
-    # Float leg: an SGD SORA OIS pays compounded SORA, so use SORA (20-day average to the as-of date),
-    # not the curve's 3M node (a MAS bill). MYR keeps the 3M node.
-    flt = mk.SORA_20D if ccy == "SGD" else float(zero_rate(ccy, 0.25))
+    # SGD: priced as a SORA OIS executed on 10 Dec 2026, fixed at the quoted OIS rate, float at 1M compounded
+    # SORA (market.SORA_OIS, SORA_1M_COMPOUNDED). MYR keeps the government curve and its 3M node.
+    if ccy == "SGD":
+        k, flt = sora_ois_rate(tenor), mk.SORA_1M_COMPOUNDED
+    else:
+        k, flt = par_swap_rate(ccy, tenor), float(zero_rate(ccy, 0.25))
     fixed_side, float_side = ("A", "L") if direction == "receive" else ("L", "A")
     return [
         Position(f"IRS {direction}-fixed {tenor:g}Y fixed leg", ccy, fixed_side, notional, k,

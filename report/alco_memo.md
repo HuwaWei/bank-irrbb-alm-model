@@ -3,11 +3,11 @@
 **Date:** 3 November 2026\
 **Subject:** IRRBB position and a proposed SGD structural hedge (decision required)
 
-*Illustrative bank (S$71.7bn total assets: SGD book plus a Malaysian subsidiary). Not any real institution. All balances are assumptions; market data is as of 3 Nov 2026 (sources in the README); † marks indicative figures. Measured under MAS Notice 637 (Annex 10B/10C, as amended 9 Oct 2025); BNM's IRRBB exposure draft used as a cross-check.*
+*Illustrative bank (S$71.7bn total assets: SGD book plus a Malaysian subsidiary). Not any real institution. All balances are assumptions; market data is as of 3 Nov 2026 except the swap quotes, which are 10 Dec 2026 (sources in the README); † marks indicative figures. Measured under MAS Notice 637 (Annex 10B/10C, as amended 9 Oct 2025); BNM's IRRBB exposure draft used as a cross-check.*
 
 ### 1. Recommendation
 
-Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 7Y (S$2bn each), executed in three tranches by end-January 2027. This brings the worst-case EVE loss from **14.4% to 5.6% of Tier 1**, against the 12% ALCO limit and the 15% MAS outlier test. It cuts the NII loss under −200bp from 30.6% to 22.4% of base NII. Carry is about **+S$40m** over 12 months, receiving fixed against SORA (about S$5m if fixings follow the forward curve). True OIS fixed rates are lower than the government-curve rates used here, so S$40m is an upper bound. This is a risk-reduction trade, not a carry trade. The NII limit (20%) would remain exceeded under −200bp. Section 5 sets out the trade-off and a remediation plan.
+Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 7Y (S$2bn each), executed in three tranches by end-January 2027. This brings the worst-case EVE loss from **14.4% to 5.6% of Tier 1**, against the 12% ALCO limit and the 15% MAS outlier test. It cuts the NII loss under −200bp from 30.6% to 22.6% of base NII. At SORA OIS quotes on 10 Dec, carry is about **+S$28m** over 12 months, receiving fixed against SORA (about S$12m if fixings follow the 1Y OIS rate). This is a risk-reduction trade, not a carry trade. The NII limit (20%) would remain exceeded under −200bp. Section 5 sets out the trade-off and a remediation plan.
 
 ### 2. Current position
 
@@ -37,7 +37,7 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 - **Fed:** hiked 25bp to 3.75–4.00% on 16 Sep, then held on 28 Oct with two dissents in favour of a further hike. Markets price a December hike.
 - **MAS:** kept the S$NEER band's rate of appreciation unchanged on 14 Oct (slope about 1.25%†). SGD rates largely follow USD rates. The SGD curve is built from O/N SORA (1.42%), MAS bills / T-bills to 1Y (1.84–1.90%) and SGS beyond (2Y 1.85%, 5Y 2.00%, 10Y 2.21% on 3 Nov).
 - **BNM:** OPR and MYOR at 2.75%, with the MPC deciding on 5 Nov. A hold is expected; houses see a 2027 hike to 3.00%. MGS 10Y closed at 3.89% on 3 Nov (BNM FMIP).
-- **Carry:** the curve is flat to 2Y and rises only about 35bp to 10Y. Receiving 3Y / 5Y / 7Y at 1.90% / 2.00% / 2.08%† against SORA (20-day average 1.33%) earns about 67bp a year on average; fixed rates would be lower on a true OIS curve, so that is an upper bound.
+- **Carry:** the curve is flat to 2Y and rises only about 35bp to 10Y. Receiving 3Y / 5Y / 7Y SORA OIS at 1.93% / 2.03% / 2.11% (mid quotes, 10 Dec) against SORA (1M compounded 1.56%, 10 Dec) earns about 46bp a year on average. SORA has risen since early November (O/N 1.76% on 10 Dec), and the 1Y OIS at 1.83% prices more of that in, which would cut the pick-up to about 19bp.
 - **Timing:** the hedge reduces an exposure to *falling* SGD rates; it is not a rate view. The house view and market pricing lean towards higher rates, so execution is split into three tranches to average the entry level.
 - **Under the house view** (SGD +25bp, MYR +25bp), unhedged NII rises by S$40m.
 
@@ -45,14 +45,14 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 
 | Option | Notional | Worst ΔEVE | ΔNII −200 / +200 | Carry | SGD PV01 |
 |---|---|---|---|---|---|
-| A: 5Y only, EVE target | S$3bn | 10.0% | −26.5% / +19.2% | +S$20m | +2.8m |
-| **B: 3/5/7Y ladder (recommended)** | **S$6bn** | **5.6%** | **−22.4% / +15.2%** | **+S$40m** | **+1.6m** |
-| C: meets both limits | S$8.25bn | 3.4% (steepener) | −19.4% / +12.3% | +S$55m | +0.6m |
+| A: 5Y only, EVE target | S$3bn | 10.0% | −26.6% / +19.3% | +S$14m | +2.8m |
+| **B: 3/5/7Y ladder (recommended)** | **S$6bn** | **5.6%** | **−22.6% / +15.4%** | **+S$28m** | **+1.6m** |
+| C: meets both limits | S$8.25bn | 3.4% (steepener) | −19.7% / +12.5% | +S$38m | +0.6m |
 
-- **The trade-off is between the NII limit and robustness to CASA behaviour.** Only a ladder of S$8.25bn or more meets the 20% NII limit. But from S$7.5bn upwards the hedged book breaches the 12% EVE limit if deposits prove less sticky (core −20pp, 3-year life). Only S$4.5bn passes all 20 behaviour cases tested, and it leaves a 4.4pp NII excess.
+- **The trade-off is between the NII limit and robustness to CASA behaviour.** Only a ladder of S$8.25bn or more meets the 20% NII limit. But from S$7.5bn upwards the hedged book breaches the 12% EVE limit if deposits prove less sticky (core −20pp, 3-year life). Only S$4.5bn passes all 20 behaviour cases tested, and it leaves a 4.6pp NII excess.
 - **Option A** only just meets the 10% EVE target, leaving 2.0pp of headroom to the limit, and depends on the 4.5-year CASA-life assumption.
 - **Option C** meets both base-case limits. If CASA is less sticky it breaches the EVE limit (13.1% at core −20pp / 3-year life; 5 of 20 cases above 12%). It also gives up more of the NII upside and needs about 38% more collateral than B.
-- **Option B** keeps the adverse case inside the limit (10.1%). It leaves a −200bp NII excess of 2.4pp (22.4% vs 20%) to non-derivative actions:
+- **Option B** keeps the adverse case inside the limit (10.1%). It leaves a −200bp NII excess of 2.6pp (22.6% vs 20%) to non-derivative actions:
   - introduce SORA floors on new floating-rate mortgage pricing;
   - tilt new origination towards 2–3Y fixed-rate packages;
   - review FD tenor pricing.
@@ -70,4 +70,4 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 
 **Decision requested:** approve Option B (S$6bn) with a tranche schedule, delegated to the Treasurer, and note the temporary NII excess and the remediation plan.
 
-<sub>† = indicative. MAS does not publish the S$NEER slope (1.25% is an analyst estimate). Swap rates are implied from the government curve (MAS bills / T-bills to 1Y, SGS beyond), not dealer quotes; the O/N point is O/N SORA and the 3M point the 13 Oct 12-week MAS bill cut-off; the swaps' float leg pays SORA. MYR curve: MYOR, MY T-bills and the BNM FMIP MGS matrix (3 Nov), revised 9 Dec 2026 from a KLIBOR-anchored curve. Sources and method: see README.</sub>
+<sub>† = indicative. MAS does not publish the S$NEER slope (1.25% is an analyst estimate). Swap fixed rates are SGD SORA OIS mid quotes (Cbonds, 10 Dec 2026) and the float leg pays 1M compounded SORA (MAS, 10 Dec); the balance sheet and discount curve are at 3 Nov. The discount curve is the government curve (MAS bills / T-bills to 1Y, SGS beyond); its O/N point is O/N SORA and the 3M point the 13 Oct 12-week MAS bill cut-off; MYR curve: MYOR, MY T-bills and the BNM FMIP MGS matrix (3 Nov), revised 9 Dec 2026 from a KLIBOR-anchored curve. Sources and method: see README.</sub>

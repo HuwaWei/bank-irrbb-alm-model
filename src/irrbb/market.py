@@ -25,7 +25,9 @@ ENVIRONMENT = {
     "MGS 1Y / 2Y / 3Y / 5Y / 7Y": ("3.10% / 3.30% / 3.41% / 3.67% / 3.87%", "BNM FMIP YTM matrix, end of day", "2026-11-03"),
     "MGS 10Y / 15Y / 20Y / 30Y": ("3.89% / 4.16% / 4.26% / 4.35%", "BNM FMIP YTM matrix, end of day", "2026-11-03"),
     "SORA (O/N)": ("1.416%", "MAS daily SORA, published 3 Nov (value date 2 Nov); SGD O/N curve node", "2026-11-03"),
-    "SORA, 20-day average": ("1.33%", "MAS daily SORA, the 20 prints published by 3 Nov (value dates 6 Oct-2 Nov); SGD swap float leg", "2026-11-03"),
+    "SORA, 20-day average": ("1.33%", "MAS daily SORA, the 20 prints published by 3 Nov (value dates 6 Oct-2 Nov); reference only", "2026-11-03"),
+    "SGD SORA OIS 3Y / 5Y / 7Y": ("1.932% / 2.028% / 2.113%", "Cbonds, OIS SGD (annual money vs SORA) mid; SGD swap fixed rates", "2026-12-10"),
+    "SORA, 1M compounded": ("1.5596%", "MAS compounded SORA, value date 10 Dec; SGD swap float leg", "2026-12-10"),
     "3M KLIBOR": ("3.46%", "KLIBOR fixing reported by BusinessToday; context only, not a curve input (bank credit premium)", "2026-08-15"),
     "SGD/MYR": ("3.18", "Twelve Data spot (3.1815)", "2026-11-03"),
 }
@@ -33,7 +35,19 @@ ENVIRONMENT = {
 # SGD money-market rate paid on the swap float leg (hedge.swap_legs): mean of the 20 daily SORA prints published by
 # 3 Nov 2026 (MAS; value dates 6 Oct - 2 Nov). The SGD curve's 3M node (1.84%, 12-week MAS bill) sits
 # about 51bp above it, so a float leg on the 3M node would overstate the swap's funding cost and understate carry.
-SORA_20D = 0.01325825
+SORA_20D = 0.01325825  # kept for reference; the hedge now prices off 10 Dec 2026 quotes below
+
+# --- Hedge pricing: SGD SORA OIS curve, 10 Dec 2026 (added 13 Dec 2026) ---------------------
+# The swaps are priced as if executed on 10 Dec 2026, not off the government curve: fixed rates are SGD OIS
+# (annual money vs SORA) mid quotes from Cbonds, 10 Dec 2026, 3M-30Y; the float leg pays 1M compounded SORA
+# (MAS, value date 10 Dec 2026: 1.5596%). The balance sheet, shocks and EVE/NII engine stay at 3 Nov 2026.
+# Annual-money quotes are used as the quarterly fixed coupon without conversion (under 1bp) [A].
+HEDGE_PRICED_AS_OF = "2026-12-10"
+SORA_OIS = {  # tenor (years) -> rate (decimal)
+    0.25: 0.0178125, 0.5: 0.018, 0.75: 0.0182, 1: 0.0183167, 2: 0.01885, 3: 0.0193183, 4: 0.0198928,
+    5: 0.020275, 6: 0.02076, 7: 0.021125, 10: 0.022075, 12: 0.022425, 15: 0.022625, 20: 0.022225, 30: 0.0221852,
+}
+SORA_1M_COMPOUNDED = 0.015596  # MAS 1M compounded SORA, value date 10 Dec 2026; SGD swap float leg
 
 SGDMYR = 3.18  # MYR per 1 SGD (Twelve Data, 3 Nov 2026); translates the MYR book to SGD
 

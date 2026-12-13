@@ -61,9 +61,10 @@ def test_losses_only_aggregation():
 
 def test_receive_fixed_swap_reduces_sgd_pv01_and_is_par():
     legs = hd.swap_legs("SGD", 1000, 5, "receive")
-    # At par: ~zero value when cash flows are discounted at their own dates.
-    # (Standardised slotting to bucket midpoints leaves a small artefact.)
-    assert e.pv_exact(legs, "SGD") == pytest.approx(0.0, abs=0.5)
+    # Near par: the fixed rate is the 10 Dec 2026 OIS quote, but the engine discounts on the 3 Nov 2026
+    # government curve with the float leg at 1M compounded SORA, so the legs net to a small value
+    # (about S$1.3m per S$1bn, 0.13%), not exactly zero.
+    assert abs(e.pv_exact(legs, "SGD")) < 2.0
     assert e.pv01(BOOK + legs, "SGD") < e.pv01(BOOK, "SGD")
 
 
@@ -122,3 +123,14 @@ def test_dollar_duration_reproduces_pv01_and_parallel_shock():
         dr = mk.SHOCKS[c]["parallel"] / 1e4
         full = e.delta_eve_table(BOOK).loc["parallel_up", c]
         assert -dd * dr + 0.5 * dc * dr ** 2 == pytest.approx(full, rel=0.02)  # second-order expansion; third-order term is ~1%
+
+
+def test_sora_ois_interpolation_and_hedge_legs():
+    """SGD swaps price off the 10 Dec 2026 OIS quotes: quoted tenors exact, 8Y linear between 7Y and 10Y."""
+    from irrbb import market as mk
+    from irrbb.curves import sora_ois_rate
+    from irrbb.hedge import swap_legs
+    assert sora_ois_rate(5) == pytest.approx(0.020275)
+    assert sora_ois_rate(8) == pytest.approx(0.021125 + (0.022075 - 0.021125) / 3)
+    fixed, flt = swap_legs("SGD", 1000, 5, "receive")
+    assert fixed.rate == pytest.approx(0.020275) and flt.rate == pytest.approx(mk.SORA_1M_COMPOUNDED)

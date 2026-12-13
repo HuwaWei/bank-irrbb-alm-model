@@ -14,7 +14,7 @@ from . import behavioural as bh
 from . import engine as e
 from . import hedge as hd
 from . import market as mk
-from .curves import SCENARIOS, discount_factor, par_swap_rate, zero_rate
+from .curves import SCENARIOS, discount_factor, par_swap_rate, sora_ois_rate, zero_rate
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
@@ -233,7 +233,7 @@ def headline() -> dict:
         "nii_p200_pct": round(100 * e.delta_nii(pos, 200) / nii0, 1),
         "nii_m100_pct": round(100 * e.delta_nii(pos, -100) / nii0, 1),
         "hedge_notional_sgd_m": RECOMMENDED_NOTIONAL,
-        "hedge_par_rates_pct": {t: round(100 * par_swap_rate("SGD", t), 3) for t in PROGRAMME_TENORS},
+        "hedge_par_rates_pct": {t: round(100 * sora_ois_rate(t), 3) for t in PROGRAMME_TENORS},
         "post_worst_eve_scenario": sc1, "post_worst_eve_pct_t1": round(w1, 1),
         "post_nii_m200_pct": round(100 * e.delta_nii(h, -200) / nii1, 1),
         "post_nii_p200_pct": round(100 * e.delta_nii(h, 200) / nii1, 1),
@@ -245,13 +245,12 @@ def headline() -> dict:
         "hedge_pv01_exact_sgd_m": round(-e.parallel_mtm(legs, "SGD", 1.0), 2),
         "hedge_mtm_p50bp_exact_sgd_m": round(e.parallel_mtm(legs, "SGD", 50.0), 1),
         "hedge_mtm_p50bp_slotted_sgd_m": round(e.parallel_mtm(legs, "SGD", 50.0, exact=False), 1),
-        # carry if floating fixings follow today's forward curve (not today's 3M rate)
+        # carry if SORA fixings over the next 12 months follow the 1Y OIS rate (the market's expected SORA path)
         "hedge_carry_12m_fwd_sgd_m": round(sum(
-            l.balance * (l.rate - (1 / float(discount_factor("SGD", 1.0)) - 1))
-            for l in legs if l.kind == "fixed"), 1),
-        # carry if the float leg pays SORA (20-day average) instead of the 3M curve node, fixed rates unchanged
+            l.balance * (l.rate - sora_ois_rate(1.0)) for l in legs if l.kind == "fixed"), 1),
+        # carry with the float leg held at today's 1M compounded SORA
         "hedge_carry_12m_sora_float_sgd_m": round(sum(
-            l.balance * (l.rate - mk.SORA_20D) for l in legs if l.kind == "fixed"), 1),
+            l.balance * (l.rate - mk.SORA_1M_COMPOUNDED) for l in legs if l.kind == "fixed"), 1),
         "sgd_3m_node_pct": round(100 * float(zero_rate("SGD", 0.25)), 3),
         "option_c_notional_sgd_m": hd.size_programme(pos, tenors=PROGRAMME_TENORS),
         "option_a_notional_sgd_m": hd.size_hedge(pos, "SGD", 5, "receive"),

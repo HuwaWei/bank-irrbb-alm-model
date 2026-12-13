@@ -51,3 +51,9 @@ def par_swap_rate(ccy: str, tenor: float, freq: int = 4) -> float:
     times = np.arange(1, int(round(tenor * freq)) + 1) / freq
     df = discount_factor(ccy, times)
     return float((1 - df[-1]) / (df.sum() / freq))
+
+
+def sora_ois_rate(tenor: float) -> float:
+    """SGD SORA OIS fixed rate at `tenor` years, linear between quoted tenors (10 Dec 2026 quotes)."""
+    t = np.array(sorted(mk.SORA_OIS)); r = np.array([mk.SORA_OIS[x] for x in t])
+    return float(np.interp(tenor, t, r))
