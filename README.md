@@ -12,19 +12,23 @@
 
 **Repricing gap.** Each position's principal is placed in the bucket where it reprices: fixed-rate at maturity, floating-rate at the next reset, and NMDs by behavioural profile. The period gap in bucket $k$ is $G_k=\sum A_k-\sum L_k$, and the cumulative gap is $\sum_{j\le k}G_j$.
 
-**NII sensitivity.** 12-month horizon, constant balance sheet, instantaneous parallel shock $\Delta r$. A slice of balance $N$ that reprices at time $t<1$ contributes
+**NII sensitivity.** 12-month horizon, constant balance sheet, instantaneous parallel shock $\Delta r$. A slice of balance $N$ that reprices at time $`t\lt 1`$ contributes
 
-$$\Delta \mathrm{NII}=\sum_i s_i\,N_i\,\max\!\big(\beta_i\,\Delta r,\;-r_i\big)\,(1-t_i),$$
+```math
+\Delta \mathrm{NII}=\sum_i s_i\,N_i\,\max\!\big(\beta_i\,\Delta r,\;-r_i\big)\,(1-t_i),
+```
 
-where $s_i=\pm1$ for assets and liabilities and $\beta_i$ is the pass-through. The term $-r_i$ floors administered client rates (deposits, client loans) at zero, a Board-approved floor that MAS Annex 10A ¶5.38(b)(i) permits. Market-rate instruments (interbank, HQLA, bonds, swap legs) take only the MAS −100bp post-shock floor, so $-r_i$ becomes $-1\%-r_i$ (¶5.38(c)). NMD rates move with a one-month administered lag. MAS's regulatory ΔNII (¶5.37) uses the Annex 10C parallel shocks and is reported alongside the internal ±200bp measure.
+where $s_i=\pm1$ for assets and liabilities and $\beta_i$ is the pass-through. The term $-r_i$ floors administered client rates (deposits, client loans) at zero, a Board-approved floor that MAS Annex 10A ¶5.38(b)(i) permits. Market-rate instruments (interbank, HQLA, bonds, swap legs) take only the MAS −100bp post-shock floor, so $-r_i$ becomes $`-1\%-r_i`$ (¶5.38(c)). NMD rates move with a one-month administered lag. MAS's regulatory ΔNII (¶5.37) uses the Annex 10C parallel shocks and is reported alongside the internal ±200bp measure.
 
 **EVE sensitivity** follows the standardised framework of [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) (Annex 10B SA(IR) and Annex 10C, as amended 9 Oct 2025), which implements BCBS SRP31, for shocks, 19-bucket slotting, NMD caps, the −100bp post-shock floor and aggregation. BNM's IRRBB exposure draft is used as a cross-check. It does not apply the prescribed prepayment (CPR) and term-deposit redemption (TDRR) scalars or the automatic-option (AIRO) add-on. Notional repricing cash flows $CF_{c}(k)$ are netted in 19 time buckets and discounted at bucket midpoints $t_k$ on a risk-free curve:
 
-$$\mathrm{EVE}_{i,c}=\sum_{k=1}^{19} CF_{c}(k)\,e^{-R_{i,c}(t_k)\,t_k},\qquad \Delta\mathrm{EVE}_{i,c}=\mathrm{EVE}_{i,c}-\mathrm{EVE}_{0,c}.$$
+```math
+\mathrm{EVE}_{i,c}=\sum_{k=1}^{19} CF_{c}(k)\,e^{-R_{i,c}(t_k)\,t_k},\qquad \Delta\mathrm{EVE}_{i,c}=\mathrm{EVE}_{i,c}-\mathrm{EVE}_{0,c}.
+```
 
 The shocked curve is $R_{i,c}(t)=R_{0,c}(t)+\Delta R_{i,c}(t)$, with the six scenarios defined as
 
-$$
+```math
 \begin{aligned}
 \Delta R_{\text{parallel}}(t) &= \pm\bar R_{\text{parallel},c}\\
 \Delta R_{\text{short}}(t) &= \pm\bar R_{\text{short},c}\,e^{-t/4}\\
@@ -32,7 +36,7 @@ $$
 \Delta R_{\text{steepener}}(t) &= -0.65\,|\Delta R_{\text{short}}(t)| + 0.9\,|\Delta R_{\text{long}}(t)|\\
 \Delta R_{\text{flattener}}(t) &= +0.8\,|\Delta R_{\text{short}}(t)| - 0.6\,|\Delta R_{\text{long}}(t)|
 \end{aligned}
-$$
+```
 
 | Shock sizes, bp | Parallel | Short | Long | Source |
 |---|---|---|---|---|
@@ -41,21 +45,27 @@ $$
 
 After the shock, all rates are floored at −100bp (Annex 10C ¶8; non-binding at current levels). Currency results are aggregated with gains set to zero (MAS Annex 10B ¶6.3; the same rule is in BNM ED §21.2):
 
-$$\text{EVE risk}=\max_{i\in\{1..6\}}\;\Big|\sum_{c:\,\Delta\mathrm{EVE}_{i,c}<0}\Delta\mathrm{EVE}_{i,c}\Big|,$$
+```math
+\text{EVE risk}=\max_{i\in\{1..6\}}\;\Big|\sum_{c:\,\Delta\mathrm{EVE}_{i,c}\lt 0}\Delta\mathrm{EVE}_{i,c}\Big|,
+```
 
 and reported as a percentage of Tier 1. MAS treats a bank as an outlier above 15% of Tier 1 (Annex 10A ¶5.33).
 
 **Duration and convexity.** Computed on the same bucketed cash flows, separately for rate-sensitive assets and liabilities. Rates are continuously compounded, so Macaulay and modified duration coincide:
 
-$$D=\frac{1}{PV}\sum_{k} t_k\,CF(k)\,e^{-R(t_k)\,t_k},\qquad C=\frac{1}{PV}\sum_{k} t_k^{2}\,CF(k)\,e^{-R(t_k)\,t_k},\qquad D_{\text{gap}}=D_A-\frac{PV_L}{PV_A}\,D_L .$$
+```math
+D=\frac{1}{PV}\sum_{k} t_k\,CF(k)\,e^{-R(t_k)\,t_k},\qquad C=\frac{1}{PV}\sum_{k} t_k^{2}\,CF(k)\,e^{-R(t_k)\,t_k},\qquad D_{\text{gap}}=D_A-\frac{PV_L}{PV_A}\,D_L .
+```
 
-For a parallel shift $\Delta r$, $\Delta\mathrm{EVE}\approx-(PV_A D_A-PV_L D_L)\,\Delta r+\tfrac12\,(PV_A C_A-PV_L C_L)\,\Delta r^{2}$, and PV01 is the first term at $\Delta r=1$bp. The tests check this expansion against the full revaluation.
+For a parallel shift $\Delta r$, $`\Delta\mathrm{EVE}\approx-(PV_A D_A-PV_L D_L)\,\Delta r+\tfrac12\,(PV_A C_A-PV_L C_L)\,\Delta r^{2}`$, and PV01 is the first term at $\Delta r=1$bp. The tests check this expansion against the full revaluation.
 
 **Behavioural assumptions.** Each NMD category is split into a core share $\phi$ and a non-core share $1-\phi$. The non-core share reprices overnight. The core share is spread evenly over $(0,2L]$, giving an average life of $L$, and is capped at $(\phi,L)\le$ (90%, 5y) for retail transactional, (70%, 4.5y) for retail non-transactional and (50%, 4y) for wholesale. The analysis flexes $\phi$, $L$ and $\beta$ and re-runs EVE and NII (see `outputs/results.md`).
 
 **Hedge sizing.** An OIS swap is modelled as a fixed leg (quarterly coupons at the par rate $K=\frac{1-DF(T)}{\frac14\sum_j DF(t_j)}$) plus a floating leg that reprices at the next quarterly reset. The floating leg pays the 3M point of the curve and, as a market-rate instrument, is not floored at zero in NII. The notional $N^{\ast}$ is the smallest multiple of S$250m (S$750m for the ladder) such that
 
-$$\max_i\ \text{EVE loss}_i(N^{\ast})\ \le\ 10\%\ \text{of Tier 1}\quad(\text{2pp headroom to the 12\% limit}).$$
+```math
+\max_i\ \text{EVE loss}_i(N^{\ast})\ \le\ 10\%\ \text{of Tier 1}\quad(\text{2pp headroom to the 12\% limit}).
+```
 
 Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. The recommended S$6bn ladder is read from a notional scan (`outputs/hedge_notional_scan.csv`). The scan weighs the base-case limits against the adverse CASA case (core −20pp, 3-year life) and the 20-case behaviour grid.
 
