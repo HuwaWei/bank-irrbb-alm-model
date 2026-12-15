@@ -131,10 +131,10 @@ The negative SGD duration gap is the liability-long position behind the parallel
 
 | Item | Value used | Source | As of |
 |---|---|---|---|
-| Fed funds target | 4.00–4.25% | FOMC statement, +25bp | 9 Dec 2026 |
+| Fed funds target | 4.00–4.25% | [FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), +25bp, 12–0 | 9 Dec 2026 |
 | MAS policy band | rate of appreciation unchanged | [MAS Monetary Policy Statement](https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26) | 14 Oct 2026 |
 | S$NEER slope | ~1.25% p.a. | Analyst estimates (MAS does not publish the slope) | 14 Oct 2026 |
-| BNM OPR | 2.75% (held 5 Nov 2026; next MPC January 2027) | [BNM MPC 2026](https://www.bnm.gov.my/monetary-stability/mpc-meetings/-/tag/mpc-2026) | 5 Nov 2026 |
+| BNM OPR | 2.75% (held 5 Nov 2026; next MPC 21 Jan 2027) | [BNM Monetary Policy Statement, 5 Nov 2026](https://www.bnm.gov.my/-/monetary-policy-statement-05112026) | 5 Nov 2026 |
 | SORA, O/N (SGD O/N node) | 1.76% | [MAS daily SORA](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx), value date 10 Dec, read via Numbers.sg | 10 Dec 2026 |
 | SGD SORA OIS, 3M–30Y (SGD curve nodes and swap fixed rates) | 3M 1.781%, 6M 1.800%, 1Y 1.832%, 2Y 1.885%, 3Y 1.932%, 4Y 1.989%, 5Y 2.028%, 6Y 2.076%, 7Y 2.113%, 10Y 2.208%, 12Y 2.243%, 15Y 2.263%, 20Y 2.223%, 30Y 2.219% | [Cbonds, OIS SGD (annual money vs SORA)](https://cbonds.com/indexes/217861/), mid quotes | 10 Dec 2026 |
 | SORA, 1M compounded (SGD swap float leg) | 1.5596% | MAS compounded SORA, value date 10 Dec ([MAS domestic interest rates](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx); read from a site that republishes the MAS series, as the MAS page was not reachable) | 10 Dec 2026 |
