@@ -1,5 +1,7 @@
 # Interest Rate Risk in the Banking Book: A Stylised Singapore Bank
 
+[![tests](https://github.com/HuwaWei/bank-irrbb-alm-model/actions/workflows/tests.yml/badge.svg)](https://github.com/HuwaWei/bank-irrbb-alm-model/actions/workflows/tests.yml)
+
 **Problem.** How much value and income does a deposit-funded Singapore bank with a Malaysian subsidiary lose under the six MAS Notice 637 (BCBS) interest rate shocks, and what size of SORA OIS hedge brings it back inside its limits?
 
 **Answer.** The unhedged book loses 14.4% of Tier 1 under parallel down, against a 12% limit; S$6bn of receive-fixed swaps cuts that to 5.6%. Market data as of 3 November 2026; the bank is illustrative, not any real institution.
