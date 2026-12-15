@@ -62,8 +62,8 @@ def test_losses_only_aggregation():
 def test_receive_fixed_swap_reduces_sgd_pv01_and_is_par():
     legs = hd.swap_legs("SGD", 1000, 5, "receive")
     # Near par: the fixed rate is the 10 Dec 2026 OIS quote and the engine discounts on the same SORA OIS
-    # quotes (used as zeros), so the legs net to about S$0.2m per S$1bn. The residual is the float leg paying
-    # 1M compounded SORA rather than the forward rate, and quotes used as zeros without a bootstrap.
+    # quotes (used as zeros), so the legs net to under S$0.2m per S$1bn (3Y -0.10, 5Y -0.05, 7Y +0.14). The
+    # residual comes from using annual-money quotes as zero rates without a bootstrap.
     assert abs(e.pv_exact(legs, "SGD")) < 0.5
     assert e.pv01(BOOK + legs, "SGD") < e.pv01(BOOK, "SGD")
 

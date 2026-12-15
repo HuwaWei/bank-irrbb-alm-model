@@ -22,7 +22,7 @@ ENVIRONMENT = {
     "SGD SORA OIS 3M / 6M / 1Y / 2Y": ("1.781% / 1.800% / 1.832% / 1.885%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
     "SGD SORA OIS 3Y / 5Y / 7Y": ("1.932% / 2.028% / 2.113%", "Cbonds, OIS SGD (annual money vs SORA) mid; SGD curve and swap fixed rates", "2026-12-10"),
     "SGD SORA OIS 10Y / 15Y / 20Y / 30Y": ("2.208% / 2.263% / 2.223% / 2.219%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
-    "SORA, 1M compounded": ("1.5596%", "MAS compounded SORA, value date 10 Dec; SGD swap float leg", "2026-12-10"),
+    "SORA, 1M compounded": ("1.5596%", "MAS compounded SORA, value date 10 Dec; carry sensitivity only", "2026-12-10"),
     "SGS 2Y / 5Y / 10Y": ("2.04% / 2.04% / 2.20%", "MAS SGS benchmark closing yields (context; not a curve input)", "2026-12-10"),
     "MYOR": ("2.75%", "BNM Malaysia Overnight Rate, reference date 10 Dec (BNM FMIP)", "2026-12-10"),
     "MY T-bills 3M / 6M": ("2.96% / 3.01%", "BNM FMIP YTM matrix, MTB bands 4 and 7", "2026-12-10"),
@@ -33,8 +33,8 @@ ENVIRONMENT = {
 
 # --- Hedge pricing: SGD SORA OIS, 10 Dec 2026 ---------------------------------------------------------
 # Fixed rates are SGD OIS (annual money vs SORA) mid quotes from Cbonds, 10 Dec 2026, 3M-30Y; the float leg pays
-# 1M compounded SORA (MAS, value date 10 Dec 2026: 1.5596%). Annual-money quotes are used as the quarterly fixed
-# coupon without conversion (under 1bp) [A].
+# daily SORA compounded in arrears (see SGD_OIS_FLOAT_RESET_Y below). Annual-money quotes are used as the quarterly
+# fixed coupon without conversion (under 1bp) [A].
 HEDGE_PRICED_AS_OF = "2026-12-10"
 SORA_OIS = {  # tenor (years) -> rate (decimal)
     0.25: 0.0178125, 0.5: 0.018, 0.75: 0.0182, 1: 0.0183167, 2: 0.01885, 3: 0.0193183, 4: 0.0198928,
