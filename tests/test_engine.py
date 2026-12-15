@@ -61,10 +61,10 @@ def test_losses_only_aggregation():
 
 def test_receive_fixed_swap_reduces_sgd_pv01_and_is_par():
     legs = hd.swap_legs("SGD", 1000, 5, "receive")
-    # Near par: the fixed rate is the 10 Dec 2026 OIS quote, but the engine discounts on the 3 Nov 2026
-    # government curve with the float leg at 1M compounded SORA, so the legs net to a small value
-    # (about S$1.3m per S$1bn, 0.13%), not exactly zero.
-    assert abs(e.pv_exact(legs, "SGD")) < 2.0
+    # Near par: the fixed rate is the 10 Dec 2026 OIS quote and the engine discounts on the same SORA OIS
+    # quotes (used as zeros), so the legs net to about S$0.2m per S$1bn. The residual is the float leg paying
+    # 1M compounded SORA rather than the forward rate, and quotes used as zeros without a bootstrap.
+    assert abs(e.pv_exact(legs, "SGD")) < 0.5
     assert e.pv01(BOOK + legs, "SGD") < e.pv01(BOOK, "SGD")
 
 
@@ -75,7 +75,7 @@ def test_hedge_sizing_meets_target():
 
 
 def test_market_rate_floor_is_mas_minus_100bp_not_zero():
-    # Floating swap leg at 1.84%: -200bp passes through in full (post-shock -0.16% > -1%).
+    # A floating swap leg at 1.84%: -200bp passes through in full (post-shock -0.16% > -1%).
     leg = Position("IRS float", "SGD", "L", 1000, 0.0184, "floating", [(0.125, 1.0)],
                    off_bs=True, market_rate=True)
     assert e.delta_nii([leg], -200) == pytest.approx(-1000 * -0.02 * 0.875)
@@ -89,27 +89,27 @@ def test_swap_legs_flagged_as_market_rate():
 
 
 # --- Hand-computed checks (literal numbers, independent of the model's curve code) ---
-# SGD zero rates at the two bucket midpoints used, by linear interpolation of the curve:
-#   1.25y: 1.90% + 0.25 x (1.85% - 1.90%) = 1.8875%     4.5y: 1.90% + 0.75 x (2.00% - 1.90%) = 1.975%
-# Discount factors e^{-rt}:  e^{-0.018875 x 1.25} = 0.976682     e^{-0.01975 x 4.5} = 0.914960
-# After +175bp parallel:     e^{-0.036375 x 1.25} = 0.955549     e^{-0.03725 x 4.5} = 0.845671
+# SGD zero rates at the two bucket midpoints used, by linear interpolation of the 10 Dec 2026 SORA OIS curve:
+#   1.25y: 1.83167% + 0.25 x (1.885% - 1.83167%) = 1.845003%     4.5y: 1.93183% + 0.75 x (2.0275% - 1.93183%) = 2.003583%
+# Discount factors e^{-rt}:  e^{-0.01845003 x 1.25} = 0.977201     e^{-0.02003583 x 4.5} = 0.913784
+# After +175bp parallel:     e^{-0.03595003 x 1.25} = 0.956057     e^{-0.03753583 x 4.5} = 0.844584
 TWO_FLOWS = Position("two zero-coupon flows", "SGD", "A", 100, 0.0, "fixed", [(1.25, 0.5), (4.5, 0.5)])
 
 
 def test_eve_hand_computed():
-    # PV  = 50 x 0.976682 + 50 x 0.914960 = 94.5821
-    # dEVE = 50 x (0.955549 - 0.976682) + 50 x (0.845671 - 0.914960) = -4.5211
-    assert e.eve([TWO_FLOWS], "SGD") == pytest.approx(94.5821, abs=1e-4)
-    assert e.eve([TWO_FLOWS], "SGD", "parallel_up") - e.eve([TWO_FLOWS], "SGD") == pytest.approx(-4.5211, abs=1e-4)
+    # PV  = 50 x 0.977201 + 50 x 0.913784 = 94.5493
+    # dEVE = 50 x (0.956057 - 0.977201) + 50 x (0.844584 - 0.913784) = -4.5172
+    assert e.eve([TWO_FLOWS], "SGD") == pytest.approx(94.5493, abs=1e-4)
+    assert e.eve([TWO_FLOWS], "SGD", "parallel_up") - e.eve([TWO_FLOWS], "SGD") == pytest.approx(-4.5172, abs=1e-4)
 
 
 def test_duration_convexity_hand_computed():
-    # D = (1.25 x 48.8341 + 4.5 x 45.7480) / 94.5821 = 2.8220 years
-    # C = (1.25^2 x 48.8341 + 4.5^2 x 45.7480) / 94.5821 = 10.6014 years^2
+    # D = (1.25 x 48.8601 + 4.5 x 45.6892) / 94.5493 = 2.8205 years
+    # C = (1.25^2 x 48.8601 + 4.5^2 x 45.6892) / 94.5493 = 10.5929 years^2
     pv, d, c = e.pv_duration_convexity([TWO_FLOWS], "SGD", "A")
-    assert pv == pytest.approx(94.5821, abs=1e-4)
-    assert d == pytest.approx(2.8220, abs=1e-4)
-    assert c == pytest.approx(10.6014, abs=1e-4)
+    assert pv == pytest.approx(94.5493, abs=1e-4)
+    assert d == pytest.approx(2.8205, abs=1e-4)
+    assert c == pytest.approx(10.5929, abs=1e-4)
     # A single zero-coupon flow at t has D = t and C = t^2 exactly.
     zc = Position("zc", "SGD", "A", 100, 0.0, "fixed", [(4.5, 1.0)])
     assert e.pv_duration_convexity([zc], "SGD", "A")[1:] == pytest.approx((4.5, 20.25))

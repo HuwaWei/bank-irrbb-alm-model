@@ -58,7 +58,7 @@ class Position:
 # --- Stylised positions -------------------------------------------------------
 # All rates and balances are [A] illustrative assumptions, sized to resemble a
 # mid-sized Singapore commercial bank (S$53.5bn SGD book) with a RM58bn Malaysian
-# subsidiary (S$71.7bn group assets). Client rates are set off the base curves in
+# subsidiary (S$71.5bn group assets). Client rates are set off the base curves in
 # market.py. Fixed cash flows pay annual coupons unless `freq` is set [A].
 
 SGD_BOOK = [
