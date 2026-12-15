@@ -4,7 +4,7 @@
 
 **Problem.** How much value and income does a deposit-funded Singapore bank with a Malaysian subsidiary lose under the six MAS Notice 637 (BCBS) interest rate shocks, and what size of SORA OIS hedge brings it back inside its limits?
 
-**Answer.** The unhedged book loses 14.4% of Tier 1 under parallel down, against a 12% limit; S$6bn of receive-fixed swaps cuts that to 5.6%. Market data as of 10 December 2026; the bank is illustrative, not any real institution.
+**Answer.** The unhedged book loses 14.4% of Tier 1 under parallel down, against a 12% limit; S$6bn of receive-fixed swaps cuts that to 5.3%. Market data as of 10 December 2026; the bank is illustrative, not any real institution.
 
 > **Disclaimer.** An illustrative exercise for information only. It is not investment, risk-management or regulatory advice, and the bank, its balance sheet and its limits are hypothetical. Figures are as of the dates shown.
 
@@ -63,7 +63,7 @@ For a parallel shift $\Delta r$, $`\Delta\mathrm{EVE}\approx-(PV_A D_A-PV_L D_L)
 
 **Behavioural assumptions.** Each NMD category is split into a core share $\phi$ and a non-core share $1-\phi$. The non-core share reprices overnight. The core share is spread evenly over $(0,2L]$, giving an average life of $L$, and is capped at $(\phi,L)\le$ (90%, 5y) for retail transactional, (70%, 4.5y) for retail non-transactional and (50%, 4y) for wholesale. The analysis flexes $\phi$, $L$ and $\beta$ and re-runs EVE and NII (see `outputs/results.md`).
 
-**Hedge sizing.** A SORA OIS swap is modelled as a fixed leg paying quarterly coupons at the quoted SORA OIS rate for its tenor (Cbonds mid, 10 Dec 2026; the annual-money quote is used as the quarterly coupon, under 1bp apart) plus a floating leg that pays 1M compounded SORA (1.56% on 10 Dec) and reprices at the next quarterly reset. Because the SGD discount curve is the same OIS curve, a new 5Y swap is worth about S$0.2m per S$1bn, close to zero. As a market-rate instrument the floating leg is not floored at zero in NII. The notional $N^{\ast}$ is the smallest multiple of S$250m (S$750m for the ladder) such that
+**Hedge sizing.** A SORA OIS swap is modelled as a fixed leg paying quarterly coupons at the quoted SORA OIS rate for its tenor (Cbonds mid, 10 Dec 2026; the annual-money quote is used as the quarterly coupon, under 1bp apart) plus a floating leg that pays daily SORA compounded in arrears. A rate change therefore reaches the floating leg from the next fixing (it reprices at one business day), and over the 12-month NII horizon its expected rate is the 1Y OIS rate (1.83%), the market's expected average SORA. Because the SGD discount curve is the same OIS curve, a new 5Y swap is worth about S$0.2m per S$1bn, close to zero. As a market-rate instrument the floating leg is not floored at zero in NII. The notional $N^{\ast}$ is the smallest multiple of S$250m (S$750m for the ladder) such that
 
 ```math
 \max_i\ \text{EVE loss}_i(N^{\ast})\ \le\ 10\%\ \text{of Tier 1}\quad(\text{2pp headroom to the 12\% limit}).
@@ -76,15 +76,15 @@ Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. 
 1. **EVE limit breached.** Worst-case ΔEVE is **−S$747m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
 2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
 3. **NII has the same exposure, and it is asymmetric.** NII falls 30.7% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
-4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.6%** and NII under −200bp improves to −22.6%. Priced at SORA OIS quotes on 10 Dec 2026, the swaps receive 1.93% / 2.03% / 2.11% fixed and pay SORA (1M compounded 1.56%), for carry of about +S$28m over 12 months. If SORA fixings follow the 1Y OIS rate (1.83%) instead, carry is about S$12m. Either way this is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 13.9% in the shortest-life corner (2-year life, core −20pp).
-5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$137m mark-to-market on the swaps, PV01 about S$2.8m per bp), CASA behaviour assumptions, and a −200bp NII excess (22.6% vs 20%) left to pricing actions: the S$8.25bn that would close it breaches the EVE limit if CASA is less sticky.
+4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.3%** and NII under −200bp improves to −21.8%. Priced at SORA OIS quotes on 10 Dec 2026, the swaps receive 1.93% / 2.03% / 2.11% fixed and pay SORA, expected at the 1Y OIS rate (1.83%): carry of about +S$12m over 12 months (S$28m only if SORA stayed at its 1M compounded print, 1.56%). This is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.3% in the shortest-life corner (2-year life, core −20pp). No ladder size passes all 20.
+5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$140m mark-to-market on the swaps; PV01 S$2.84m per bp on exact dates, S$2.59m on the regulatory bucket basis), CASA behaviour assumptions, and a −200bp NII excess (21.8% vs 20%, S$25.1m) left to pricing actions: the S$7.5bn that would close it breaches the EVE limit if CASA is less sticky, and tilting origination to fixed packages would close it only by lowering base NII and breaching the EVE limit in 2 of 20 behaviour cases.
 
 | Metric | Unhedged | After S$6bn ladder | Limit |
 |---|---|---|---|
-| Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.6 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
-| ΔNII −200bp / +200bp, % of base NII (S$1,379m) | −30.7 / +23.3 | −22.6 / +15.3 | 20.0 |
+| Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.3 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
+| ΔNII −200bp / +200bp, % of base NII (S$1,379m) | −30.7 / +23.3 | −21.8 / +14.5 | 20.0 |
 | ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp), % | −26.2 / +21.1 | — | — |
-| SGD PV01 (EVE change per +1bp), S$m | +4.04 | +1.55 | — |
+| SGD PV01 (EVE change per +1bp), S$m | +4.04 | +1.45 | — |
 | MYR PV01, S$m | −0.76 | −0.76 | — |
 
 | Duration (years, rate-sensitive cash flows) | Assets | Liabilities | Duration gap |
@@ -112,18 +112,18 @@ The negative SGD duration gap is the liability-long position behind the parallel
 - **Conventions:** market quotes are used directly as continuously compounded zero rates (no bootstrapping); fixed positions pay annual coupons; swap fixed legs pay quarterly; NII uses simple annual rates over a 12-month horizon.
 - **No commercial-margin stripping, prepayment (CPR) model, early FD redemption or option (AIRO) add-on.** These are disclosed gaps, not modelled.
 - **Rate pass-through:** MYR floating mortgages reprice within 1 month of an OPR move (SBR); FD pass-through is 0.85 on rollover.
-- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$8.25bn). Only S$4.5bn passes all 20 behaviour cases, but it leaves a larger NII excess. The memo gives the trade-off.
+- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$7.5bn). No ladder size passes all 20 behaviour cases: up to S$3.75bn the stickiest case breaches, from S$4.5bn the least sticky one does. The memo gives the trade-off.
 
 ### Limitations
 
 - **Single-date snapshot.** All market data is as of 10 December 2026 (SGD/MYR at 11 Dec), the date of the [liquidity and FTP model](https://github.com/HuwaWei/bank-liquidity-ftp-model), which uses the same bank.
-- **Curves are built from quoted anchors, not bootstrapped.** OIS and MGS quotes are used directly as zero rates (an error of a few bp). Earlier versions: until 15 Dec 2026 the model used 3 Nov 2026 data with the government curve for SGD, so the 10 Dec swaps were worth about S$1.3m per S$1bn at inception; until 13 Dec the swap fixed rates were par rates off that curve against a 20-day SORA average (carry about S$40m); until 12 Dec the float leg paid a 12-week MAS bill rate (carry about S$9m); until 9 Dec the MYR curve used 3M KLIBOR, which carries a bank credit premium.
+- **Curves are built from quoted anchors, not bootstrapped.** OIS and MGS quotes are used directly as zero rates (an error of a few bp). Earlier versions: until 16 Dec 2026 the SGD swap float leg repriced at the next quarterly reset and earned 1M compounded SORA (1.56%), an IBOR-style treatment that overstated carry (S$28m) and EVE relief (5.6%); until 15 Dec 2026 the model used 3 Nov 2026 data with the government curve for SGD, so the 10 Dec swaps were worth about S$1.3m per S$1bn at inception; until 13 Dec the swap fixed rates were par rates off that curve against a 20-day SORA average (carry about S$40m); until 12 Dec the float leg paid a 12-week MAS bill rate (carry about S$9m); until 9 Dec the MYR curve used 3M KLIBOR, which carries a bank credit premium.
 - **The S$NEER slope is an analyst estimate**; MAS does not publish it. It is context only and does not enter the calculations.
 - **The balance sheet is stylised.** The headline percentages depend on its assumed composition and mainly show how the method behaves.
 - **The behavioural assumptions dominate the result.** Worst-case EVE ranges from 4.8% to 18.2% of Tier 1 across plausible CASA settings, and the core shares are not estimated from 10 years of deposit history, as MAS (Annex 10B) and the BNM draft expect.
 - **Slotting to bucket midpoints moves cash flows** (a 5Y bullet is discounted at 4.5Y). This understates the 5Y swap's ΔEVE by about 10% compared with exact discounting (`engine.pv_exact`).
 - **The MAS −100bp post-shock floor does not bind** at current rate levels; even a 0% floor would leave the worst case at 14.4% of Tier 1 (`outputs/headline.json`).
-- **NII uses a static balance sheet and an instantaneous parallel shock.** There are no ramped or forward-curve scenarios, no margin compression from competition, and the hedge's floating leg is held at 1M compounded SORA (1.56%) for the 12 months. If fixings follow the 1Y OIS rate (1.83%) instead, carry falls from about S$28m to S$12m.
+- **NII uses a static balance sheet and an instantaneous parallel shock.** There are no ramped or forward-curve scenarios, no margin compression from competition, and the hedge's floating leg is held at the 1Y OIS rate (1.83%) for the 12 months. If SORA fixings stayed at the 1M compounded print (1.56%) carry would be about S$28m.
 - **MYR shocks are a proxy.** MAS requires a bank to derive shocks for currencies outside Table 10C-1 (Annex 10C ¶4). The BNM exposure-draft calibration is used instead of a bank-derived series, and the BNM rules themselves may change.
 - **No credit-spread risk in the banking book (CSRBB), basis risk model or optionality valuation.**
 
@@ -137,7 +137,7 @@ The negative SGD duration gap is the liability-long position behind the parallel
 | BNM OPR | 2.75% (held 5 Nov 2026; next MPC 21 Jan 2027) | [BNM Monetary Policy Statement, 5 Nov 2026](https://www.bnm.gov.my/-/monetary-policy-statement-05112026) | 5 Nov 2026 |
 | SORA, O/N (SGD O/N node) | 1.76% | [MAS daily SORA](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx), value date 10 Dec, read via Numbers.sg | 10 Dec 2026 |
 | SGD SORA OIS, 3M–30Y (SGD curve nodes and swap fixed rates) | 3M 1.781%, 6M 1.800%, 1Y 1.832%, 2Y 1.885%, 3Y 1.932%, 4Y 1.989%, 5Y 2.028%, 6Y 2.076%, 7Y 2.113%, 10Y 2.208%, 12Y 2.243%, 15Y 2.263%, 20Y 2.223%, 30Y 2.219% | [Cbonds, OIS SGD (annual money vs SORA)](https://cbonds.com/indexes/217861/), mid quotes | 10 Dec 2026 |
-| SORA, 1M compounded (SGD swap float leg) | 1.5596% | MAS compounded SORA, value date 10 Dec ([MAS domestic interest rates](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx); read from a site that republishes the MAS series, as the MAS page was not reachable) | 10 Dec 2026 |
+| SORA, 1M compounded (carry sensitivity only) | 1.5596% | MAS compounded SORA, value date 10 Dec ([MAS domestic interest rates](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx); read from a site that republishes the MAS series, as the MAS page was not reachable) | 10 Dec 2026 |
 | SGS 2Y / 5Y / 10Y (context only) | 2.04% / 2.04% / 2.20% | [MAS SGS benchmark closing yields](https://eservices.mas.gov.sg/statistics/fdanet/SgsBenchmarkIssuePrices.aspx), via Numbers.sg | 10 Dec 2026 |
 | MYOR (MYR O/N node) | 2.75% | [BNM FMIP, MYOR data](https://financialmarkets.bnm.gov.my/data-download-myor), reference date 10 Dec | 10 Dec 2026 |
 | MY T-bills (MYR 3M / 6M nodes) | 2.96% / 3.01% | [BNM FMIP YTM matrix](https://financialmarkets.bnm.gov.my/ytm-matrix), MTB | 10 Dec 2026 |
@@ -158,7 +158,7 @@ pip install -r requirements.txt
 make all
 ```
 
-`make all` runs the 62 tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc` and Node.js with Playwright (Chromium). `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values.
+`make all` runs the 65 tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc` and Node.js with Playwright (Chromium). `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values.
 
 ```
 src/irrbb/market.py         curves, shock sizes, capital and limits (sources and as-of dates)

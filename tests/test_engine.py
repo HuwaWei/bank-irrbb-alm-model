@@ -133,4 +133,13 @@ def test_sora_ois_interpolation_and_hedge_legs():
     assert sora_ois_rate(5) == pytest.approx(0.020275)
     assert sora_ois_rate(8) == pytest.approx(0.021125 + (0.022075 - 0.021125) / 3)
     fixed, flt = swap_legs("SGD", 1000, 5, "receive")
-    assert fixed.rate == pytest.approx(0.020275) and flt.rate == pytest.approx(mk.SORA_1M_COMPOUNDED)
+    assert fixed.rate == pytest.approx(0.020275) and flt.rate == pytest.approx(mk.SORA_OIS[1])
+    assert flt.profile == [(1 / 365, 1.0)]          # compounded in arrears: reprices from the next fixing
+
+
+def test_hedge_sizing_edge_cases():
+    """A book already inside the target needs no hedge; the search never goes above its cap."""
+    assert hd.size_hedge(BOOK, "SGD", 5, "receive", target_pct=100.0) == 0.0
+    assert hd.size_programme(BOOK, eve_target=100.0, nii_limit=100.0) == 0.0
+    n = hd.size_hedge(BOOK, "SGD", 5, "receive", step=750.0, max_notional=1000.0)
+    assert n != n or n <= 1000.0                    # nan (not reachable) or within the cap

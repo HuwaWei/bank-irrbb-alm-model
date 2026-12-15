@@ -205,6 +205,33 @@ def figures(pos, legs) -> None:
     fig.tight_layout(); fig.savefig(FIG / "eve_before_after.png", dpi=200); plt.close(fig)
 
 
+def package_tilt(pos, legs, rate: float, grid_cells) -> dict:
+    """Close the hedged book's -200bp NII excess by moving floating SORA mortgages into 2-3Y fixed packages
+    at client rate `rate` (same repricing profile as today's packages). Returns the shift needed and what
+    it costs: base NII change, worst dEVE and behaviour-grid breaches."""
+    pkg = next(p for p in bs.SGD_BOOK if p.name == "Mortgages: 2-3Y fixed packages")
+
+    def shifted(book, x):
+        out = [p.with_(balance=p.balance - x) if p.name == "Mortgages: floating (3M SORA)" else p for p in book]
+        return out + [pkg.with_(name="Mortgages: shifted to fixed packages", balance=x, rate=rate)]
+
+    def excess(x):
+        h = shifted(pos, x) + legs
+        return -e.delta_nii(h, -200) - mk.NII_LIMIT_PCT / 100 * e.base_nii(h)
+
+    lo, hi = 0.0, 14_000.0
+    for _ in range(50):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if excess(mid) > 0 else (lo, mid)
+    x = (lo + hi) / 2
+    cells = [e.worst_eve(shifted(g, x) + legs)[1] for g in grid_cells]
+    return {"client_rate_pct": round(100 * rate, 3), "shift_sgd_m": round(x, 0),
+            "base_nii_change_sgd_m": round(e.base_nii(shifted(pos, x) + legs) - e.base_nii(pos + legs), 1),
+            "worst_eve_pct_t1": round(e.worst_eve(shifted(pos, x) + legs)[1], 1),
+            "grid_max_pct_t1": round(max(cells), 1),
+            "grid_cells_above_limit": int(sum(w > mk.EVE_LIMIT_PCT_T1 for w in cells))}
+
+
 def headline() -> dict:
     pos = book()
     legs = hd.ladder_legs("SGD", RECOMMENDED_NOTIONAL, PROGRAMME_TENORS)
@@ -271,6 +298,11 @@ def headline() -> dict:
             e.worst_eve(g + hd.ladder_legs("SGD", hd.size_programme(pos, tenors=PROGRAMME_TENORS), PROGRAMME_TENORS))[1]
             > mk.EVE_LIMIT_PCT_T1 for g in grids)),
         "worst_eve_pct_t1_zero_floor": round(worst_zero_floor, 1),
+        # NII excess left by the recommended hedge, in S$: -dNII(-200bp) less 20% of hedged base NII
+        "post_nii_m200_excess_sgd_m": round(-e.delta_nii(h, -200) - mk.NII_LIMIT_PCT / 100 * nii1, 1),
+        # Closing that excess by tilting origination to fixed packages, at today's price and at its FTP
+        "package_tilt_at_client_rate": package_tilt(pos, legs, 0.0245, grids),
+        "package_tilt_at_ftp": package_tilt(pos, legs, mk.PACKAGE_FTP, grids),
         **{f"{c.lower()}_{k}": round(float(e.duration_table(pos).loc[c, col]), 2)
            for c in ("SGD", "MYR")
            for k, col in (("duration_assets_y", "Duration assets (y)"),

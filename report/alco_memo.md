@@ -7,7 +7,7 @@
 
 ### 1. Recommendation
 
-Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 7Y (S$2bn each), executed in three tranches by end-January 2027. This brings the worst-case EVE loss from **14.4% to 5.6% of Tier 1**, against the 12% ALCO limit and the 15% MAS outlier test. It cuts the NII loss under −200bp from 30.7% to 22.6% of base NII. At SORA OIS quotes on 10 Dec, carry is about **+S$28m** over 12 months, receiving fixed against SORA (about S$12m if fixings follow the 1Y OIS rate). This is a risk-reduction trade, not a carry trade. The NII limit (20%) would remain exceeded under −200bp. Section 5 sets out the trade-off and a remediation plan.
+Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 7Y (S$2bn each), executed in three tranches by end-January 2027. This brings the worst-case EVE loss from **14.4% to 5.3% of Tier 1**, against the 12% ALCO limit and the 15% MAS outlier test. It cuts the NII loss under −200bp from 30.7% to 21.8% of base NII. At SORA OIS quotes on 10 Dec, carry is about **+S$12m** over 12 months: the swaps receive 1.93–2.11% fixed and pay SORA, which the 1Y OIS rate (1.83%) prices at about 1.83% on average. This is a risk-reduction trade, not a carry trade. The NII limit (20%) would remain exceeded under −200bp by 1.8pp (S$25m). Section 5 sets out the trade-off and a remediation plan.
 
 ### 2. Current position
 
@@ -28,7 +28,7 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 | Scenario | Parallel up | Parallel down | Steepener | Flattener | Short up | Short down |
 |---|---|---|---|---|---|---|
 | Unhedged | −2.5 | **−14.4** | −3.4 | −4.9 | 0.0 | −4.8 |
-| After S$6bn ladder | −2.5 | −5.6 | −3.4 | −3.0 | 0.0 | −1.3 |
+| After S$6bn ladder | −2.5 | −5.3 | −3.4 | −3.3 | 0.0 | −0.8 |
 
 **Behavioural assumptions drive this result.** Worst-case EVE ranges from **4.8% to 18.2%** of Tier 1 across plausible combinations of core share (−20 to +5pp) and transactional-CASA life (2–5 years). Deposit beta matters only in rising rates: moving SGD retail CASA beta from 0.15 to 0.50 reduces the +200bp NII gain from S$321m to S$212m. Under −200bp the zero floor on deposit rates binds and beta stops mattering.
 
@@ -37,7 +37,7 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 - **Fed:** hiked 25bp to 4.00–4.25% on 9 Dec, after a hike on 16 Sep and a hold on 28 Oct.
 - **MAS:** kept the S$NEER band's rate of appreciation unchanged on 14 Oct (slope about 1.25%†); next statement by end-January. SGD rates largely follow USD rates. The SGD curve is O/N SORA (1.76%) and SORA OIS beyond (1Y 1.83%, 5Y 2.03%, 10Y 2.21% on 10 Dec).
 - **BNM:** held the OPR at 2.75% on 5 Nov; MYOR 2.75%. Houses are split on January 2027 between a hike to 3.00% and a hold. MGS 10Y at 3.82% on 10 Dec (BNM FMIP).
-- **Carry:** the OIS curve rises only about 43bp from 3M to 10Y. Receiving 3Y / 5Y / 7Y SORA OIS at 1.93% / 2.03% / 2.11% (mid quotes, 10 Dec) against SORA (1M compounded 1.56%, 10 Dec) earns about 46bp a year on average. SORA has risen since early November (O/N 1.76% on 10 Dec), and the 1Y OIS at 1.83% prices more of that in, which would cut the pick-up to about 19bp.
+- **Carry:** the OIS curve rises only about 43bp from 3M to 10Y. Receiving 3Y / 5Y / 7Y SORA OIS at 1.93% / 2.03% / 2.11% (mid quotes, 10 Dec) against expected SORA over the next year (the 1Y OIS rate, 1.83%) earns about 19bp a year on average, S$11.5m. Measured against the backward-looking 1M compounded SORA (1.56%) it would look like 46bp (S$28m), but SORA has already risen to 1.76% (O/N, 10 Dec), so that is not the expected carry.
 - **Timing:** the hedge reduces an exposure to *falling* SGD rates; it is not a rate view. The house view and market pricing lean towards higher rates, so execution is split into three tranches to average the entry level.
 - **Under the house view** (SGD +25bp, MYR +25bp), unhedged NII rises by S$40m.
 
@@ -45,29 +45,29 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 
 | Option | Notional | Worst ΔEVE | ΔNII −200 / +200 | Carry | SGD PV01 |
 |---|---|---|---|---|---|
-| A: 5Y only, EVE target | S$3bn | 10.0% | −26.6% / +19.3% | +S$14m | +2.8m |
-| **B: 3/5/7Y ladder (recommended)** | **S$6bn** | **5.6%** | **−22.6% / +15.4%** | **+S$28m** | **+1.6m** |
-| C: meets both limits | S$8.25bn | 3.4% (steepener) | −19.7% / +12.5% | +S$38m | +0.6m |
+| A: 5Y only, EVE target | S$3bn | 9.8% | −26.2% / +18.8% | +S$6m | +2.7m |
+| **B: 3/5/7Y ladder (recommended)** | **S$6bn** | **5.3%** | **−21.8% / +14.5%** | **+S$12m** | **+1.5m** |
+| C: meets both limits | S$7.5bn | 3.4% (steepener) | −19.6% / +12.3% | +S$14m | +0.8m |
 
-- **The trade-off is between the NII limit and robustness to CASA behaviour.** Only a ladder of S$8.25bn or more meets the 20% NII limit. But from S$7.5bn upwards the hedged book breaches the 12% EVE limit if deposits prove less sticky (core −20pp, 3-year life). Only S$4.5bn passes all 20 behaviour cases tested, and it leaves a 4.6pp NII excess.
-- **Option A** only just meets the 10% EVE target, leaving 2.0pp of headroom to the limit, and depends on the 4.5-year CASA-life assumption.
-- **Option C** meets both base-case limits. If CASA is less sticky it breaches the EVE limit (13.1% at core −20pp / 3-year life; 5 of 20 cases above 12%). It also gives up more of the NII upside and needs about 38% more collateral than B.
-- **Option B** keeps the adverse case inside the limit (10.1%). It leaves a −200bp NII excess of 2.6pp (22.6% vs 20%) to non-derivative actions:
+- **The trade-off is between the NII limit and robustness to CASA behaviour.** Only a ladder of S$7.5bn or more meets the 20% NII limit. But from S$7.5bn the hedged book breaches the 12% EVE limit if deposits prove less sticky (core −20pp, 3-year life). No ladder size passes all 20 behaviour cases: up to S$3.75bn the stickiest case (5-year CASA life, core +5pp) breaches, and from S$4.5bn the least sticky one (2-year life, core −20pp) does, because the hedge then over-hedges a shorter liability.
+- **Option A** only just meets the 10% EVE target (9.8%), leaving 2.2pp of headroom to the limit, and depends on the 4.5-year CASA-life assumption.
+- **Option C** meets both base-case limits. If CASA is less sticky it breaches the EVE limit (12.5% at core −20pp / 3-year life; 4 of 20 cases above 12%). It also gives up more of the NII upside and needs about 25% more collateral than B.
+- **Option B** keeps the adverse case inside the limit (10.5%). It leaves a −200bp NII excess of 1.8pp (21.8% vs 20%; S$25m) to non-derivative actions:
   - introduce SORA floors on new floating-rate mortgage pricing;
-  - tilt new origination towards 2–3Y fixed-rate packages;
   - review FD tenor pricing.
+  - *Not* a tilt of new origination towards 2–3Y fixed packages. Closing the excess that way needs about S$1.9bn moved out of floating mortgages. At today's 2.45% package rate that lowers base NII by S$7.5m (S$5.4m even at the 2.56% transfer price), and it breaches the EVE limit in 2 of 20 behaviour cases (worst 15.1%). Packages already price about 11bp below their transfer price; reprice them before growing them.
 - Proposed governance: ALCO notes the NII excess as temporary and reviews it at the Q1 2027 meeting, after MAS's January policy statement.
 
 ### 6. Risks of the recommendation
 
-1. **Rates keep rising.** The hedge has a PV01 of about S$2.8m per bp on actual cash-flow dates (S$2.5m on the regulatory bucket basis), so a further +50bp in SGD rates is roughly a −S$137m mark-to-market on the swaps. Economically the CASA franchise gains more, but in the accounts only the swap's loss is visible. **Mitigants:** execute in tranches (now, early January, after MAS's January MPS); designate as cash flow hedges of SORA-linked loan interest so mark-to-market goes to the CFH reserve, which Basel III excludes from CET1. The FVOCI bond portfolio, by contrast, does hit CET1.
-2. **CASA proves less sticky than modelled** (for example, migration to FDs if rates rise). With core −20pp and a 3-year CASA life, the hedged book's worst case becomes **10.1% in parallel up**: inside the 12% limit, where Option C would reach 13.1%. Across the full grid tested (core −20 to +5pp, life 2–5 years) the hedged book stays within 12% in 19 of 20 cases. The exception is a 2-year life with core −20pp, where it **breaches the limit at 13.9%**. Behavioural assumptions should be re-estimated each quarter.
+1. **Rates keep rising.** The hedge has a PV01 of about S$2.8m per bp on actual cash-flow dates (S$2.6m on the regulatory bucket basis), so a further +50bp in SGD rates is roughly a −S$140m mark-to-market on the swaps. Economically the CASA franchise gains more, but in the accounts only the swap's loss is visible. **Mitigants:** execute in tranches (now, early January, after MAS's January MPS); designate as cash flow hedges of SORA-linked loan interest so mark-to-market goes to the CFH reserve, which Basel III excludes from CET1. The FVOCI bond portfolio, by contrast, does hit CET1.
+2. **CASA proves less sticky than modelled** (for example, migration to FDs if rates rise). With core −20pp and a 3-year CASA life, the hedged book's worst case becomes **10.5% in parallel up**: inside the 12% limit, where Option C would reach 12.5%. Across the full grid tested (core −20 to +5pp, life 2–5 years) the hedged book stays within 12% in 19 of 20 cases. The exception is a 2-year life with core −20pp, where it **breaches the limit at 14.3%**. Behavioural assumptions should be re-estimated each quarter.
 3. **Basis and pricing risk.** Swaps reset on compounded SORA, while loan and deposit rates are set administratively and the bank's SGS and T-bill holdings price off the government curve. Repricing lags and the SGS–SORA basis will create NII noise that the hedge does not remove.
 4. **Model risk.** The standardised framework slots cash flows to bucket midpoints, which understates the hedge's true value sensitivity by about 10% for a 5Y swap, so the swaps' mark-to-market moves more than the regulatory measure shows. MAS's −100bp post-shock floor is applied and does not bind; even a 0% floor would leave the worst case at 14.4%. The analysis has no prepayment or term-deposit redemption model and no option risk add-on.
-5. **Counterparty and liquidity risk.** Trades will be cleared or under CSA. Variation margin on a 50bp adverse move (about S$137m) is covered several times over by HQLA.
+5. **Counterparty and liquidity risk.** Trades will be cleared or under CSA. Variation margin on a 50bp adverse move (about S$140m) is covered several times over by HQLA.
 
 ![Exhibit: ΔEVE by scenario, before and after the recommended hedge](figures/eve_before_after.png){width=80%}
 
 **Decision requested:** approve Option B (S$6bn) with a tranche schedule, delegated to the Treasurer, and note the temporary NII excess and the remediation plan.
 
-<sub>† = indicative. MAS does not publish the S$NEER slope (1.25% is an analyst estimate). All market data is as of 10 Dec 2026. SGD discount curve: O/N SORA and SORA OIS mid quotes (Cbonds); swap fixed rates are the same quotes and the float leg pays 1M compounded SORA (MAS). MYR curve: MYOR, MY T-bills and the BNM FMIP MGS matrix. SGD/MYR 3.214 (11 Dec). Moved from 3 Nov to 10 Dec data on 15 Dec 2026; the recommendation and headline percentages are unchanged. Sources and method: see README.</sub>
+<sub>† = indicative. MAS does not publish the S$NEER slope (1.25% is an analyst estimate). All market data is as of 10 Dec 2026. SGD discount curve: O/N SORA and SORA OIS mid quotes (Cbonds); swap fixed rates are the same quotes; the float leg compounds SORA in arrears, so it reprices from the next fixing and carries the 1Y OIS rate as its expected 12-month average. Corrected 16 Dec 2026 (previously a quarterly reset at 1M compounded SORA): EVE after the hedge 5.6% → 5.3%, carry S$28m → S$12m, Option C S$8.25bn → S$7.5bn; the recommendation is unchanged. MYR curve: MYOR, MY T-bills and the BNM FMIP MGS matrix. SGD/MYR 3.214 (11 Dec). On 15 Dec 2026 the data moved from 3 Nov to 10 Dec (recommendation and headline percentages unchanged by that move). Sources and method: see README.</sub>

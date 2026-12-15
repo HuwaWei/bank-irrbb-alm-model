@@ -40,7 +40,18 @@ SORA_OIS = {  # tenor (years) -> rate (decimal)
     0.25: 0.0178125, 0.5: 0.018, 0.75: 0.0182, 1: 0.0183167, 2: 0.01885, 3: 0.0193183, 4: 0.0198928,
     5: 0.020275, 6: 0.02076, 7: 0.021125, 10: 0.022075, 12: 0.022425, 15: 0.022625, 20: 0.022225, 30: 0.0221852,
 }
-SORA_1M_COMPOUNDED = 0.015596  # MAS 1M compounded SORA, value date 10 Dec 2026; SGD swap float leg
+SORA_1M_COMPOUNDED = 0.015596  # MAS 1M compounded SORA, value date 10 Dec 2026 (sensitivity only; see below)
+# SGD swap float leg. A SORA OIS pays daily SORA compounded IN ARREARS over each period, so:
+#  - a rate change reaches the float leg from the next day's fixing: it reprices at t = 1 business day,
+#    not at the next quarterly payment date (that was an IBOR habit: SOR was fixed in advance);
+#  - over the 12-month NII horizon the float leg's expected rate is the market's expected average SORA,
+#    which is the 1Y OIS rate, not today's backward-looking 1M compounded print.
+SGD_OIS_FLOAT_RESET_Y = 1 / 365
+
+# Transfer price of a 2-3Y fixed mortgage package from the companion liquidity model
+# (bank-liquidity-ftp-model, FTP rate card, 10 Dec 2026): 2.5Y OIS 1.9084% + 7Y term liquidity premium 65bp.
+# The package's client rate here is 2.45%, i.e. about 11bp below its transfer price.
+PACKAGE_FTP = 0.02558415
 SORA_ON = 0.0176               # MAS SORA, value date 10 Dec 2026
 
 SGDMYR = 3.21433  # MYR per 1 SGD (Twelve Data, 11 Dec 2026); translates the MYR book to SGD

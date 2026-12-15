@@ -6,26 +6,26 @@ from irrbb.run import headline
 EXPECTED = {
     "worst_eve_scenario": "parallel_down",
     "worst_eve_pct_t1": 14.4,
-    "post_worst_eve_pct_t1": 5.6,
+    "post_worst_eve_pct_t1": 5.3,
     "nii_m200_pct": -30.7,
     "nii_p200_pct": 23.3,
-    "post_nii_m200_pct": -22.6,
-    "hedge_carry_12m_sgd_m": 27.9,
+    "post_nii_m200_pct": -21.8,
+    "hedge_carry_12m_sgd_m": 11.5,
     "base_nii_sgd_m": 1379.1,
     "worst_eve_sgd_m": 747.4,
-    "post_nii_p200_pct": 15.3,
+    "post_nii_p200_pct": 14.5,
     "sgd_pv01_before": 4.04,
-    "sgd_pv01_after": 1.55,
+    "sgd_pv01_after": 1.45,
     "myr_pv01": -0.76,
-    "hedge_pv01_slotted_sgd_m": 2.49,
-    "hedge_pv01_exact_sgd_m": 2.77,
-    "hedge_mtm_p50bp_exact_sgd_m": -136.5,
+    "hedge_pv01_slotted_sgd_m": 2.59,
+    "hedge_pv01_exact_sgd_m": 2.84,
+    "hedge_mtm_p50bp_exact_sgd_m": -140.2,
     "hedge_carry_12m_fwd_sgd_m": 11.5,
     "option_a_notional_sgd_m": 3000.0,
-    "option_c_notional_sgd_m": 8250.0,
-    "hedged_adverse_core_m20_life3_pct_t1": 10.1,
-    "hedged_adverse_option_c_pct_t1": 13.1,
-    "hedged_grid_max_pct_t1": 13.9,
+    "option_c_notional_sgd_m": 7500.0,
+    "hedged_adverse_core_m20_life3_pct_t1": 10.5,
+    "hedged_adverse_option_c_pct_t1": 12.5,
+    "hedged_grid_max_pct_t1": 14.3,
     "hedged_grid_cells_above_limit": 1,
     "unhedged_grid_min_pct_t1": 4.8,
     "unhedged_grid_max_pct_t1": 18.2,
@@ -35,7 +35,7 @@ EXPECTED = {
     "worst_eve_pct_t1_zero_floor": 14.4,
     "nii_reg_parallel_up_pct": 21.1,
     "nii_reg_parallel_down_pct": -26.2,
-    "option_c_grid_cells_above_limit": 5,
+    "option_c_grid_cells_above_limit": 4,
     "post_worst_eve_scenario": "parallel_down",
     "sgd_duration_assets_y": 1.14,
     "sgd_duration_liabilities_y": 2.04,
@@ -86,12 +86,34 @@ def test_sgd_curve_is_the_sora_ois_curve_on_the_hedge_date():
     assert mk.CURVES["SGD"][0] == pytest.approx(0.0176)                  # O/N SORA, 10 Dec
 
 
-def test_sora_float_carry_hand_computed():
-    """S$2bn each at the 10 Dec 2026 SORA OIS quotes, float at 1M compounded SORA (1.5596%).
-    2000 x [(1.93183 + 2.0275 + 2.1125)% - 3 x 1.5596%] = 2000 x 1.39303% = S$27.86m."""
+def test_forward_carry_hand_computed():
+    """Changed 16 Dec 2026. S$2bn each at the 10 Dec 2026 SORA OIS quotes, float leg at the 1Y OIS rate
+    (the market's expected average SORA over the 12-month horizon):
+    2000 x [(1.93183 + 2.0275 + 2.1125)% - 3 x 1.83167%] = 2000 x 0.57682% = S$11.54m."""
     from irrbb import market as mk
     k = [mk.SORA_OIS[t] for t in (3, 5, 7)]
     assert k == [0.0193183, 0.020275, 0.021125]
-    carry = sum(2000 * (r - mk.SORA_1M_COMPOUNDED) for r in k)
-    assert carry == pytest.approx(27.9, abs=0.05)
+    carry = sum(2000 * (r - mk.SORA_OIS[1]) for r in k)
+    assert carry == pytest.approx(11.54, abs=0.01)
+    assert _headline()["hedge_carry_12m_sgd_m"] == pytest.approx(round(carry, 1))
+
+
+def test_carry_if_sora_stays_at_the_1m_compounded_print():
+    """Sensitivity: if SORA fixings stayed at the 1M compounded print (1.5596%) the carry would be S$27.9m."""
+    from irrbb import market as mk
+    carry = sum(2000 * (mk.SORA_OIS[t] - mk.SORA_1M_COMPOUNDED) for t in (3, 5, 7))
     assert _headline()["hedge_carry_12m_sora_float_sgd_m"] == pytest.approx(round(carry, 1))
+
+
+def test_nii_excess_and_package_tilt():
+    """Added 16 Dec 2026. The NII excess left by the S$6bn ladder, and why tilting origination to fixed
+    packages is not the remedy: it lowers base NII and breaks the EVE limit in 2 of 20 behaviour cases."""
+    h = _headline()
+    assert h["post_nii_m200_excess_sgd_m"] == 25.1
+    for k in ("package_tilt_at_client_rate", "package_tilt_at_ftp"):
+        t = h[k]
+        assert 1800 <= t["shift_sgd_m"] <= 1900
+        assert t["base_nii_change_sgd_m"] < 0
+        assert t["grid_cells_above_limit"] == 2 and t["grid_max_pct_t1"] == 15.1
+    assert h["package_tilt_at_client_rate"]["base_nii_change_sgd_m"] == -7.5
+    assert h["package_tilt_at_ftp"]["base_nii_change_sgd_m"] == -5.4

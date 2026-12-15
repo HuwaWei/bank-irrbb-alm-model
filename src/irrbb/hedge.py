@@ -17,30 +17,32 @@ def swap_legs(ccy: str, notional: float, tenor: float, direction: str) -> list[P
                     + short a floating liability resetting quarterly.
     pay-fixed     = the reverse.
     """
-    # SGD: priced as a SORA OIS executed on 10 Dec 2026, fixed at the quoted OIS rate, float at 1M compounded
-    # SORA (market.SORA_OIS, SORA_1M_COMPOUNDED). MYR keeps the government curve and its 3M node.
+    # SGD: a SORA OIS executed on 10 Dec 2026, fixed at the quoted OIS rate (market.SORA_OIS). The float leg
+    # compounds daily SORA in arrears, so it reprices from the next fixing (market.SGD_OIS_FLOAT_RESET_Y) and
+    # its expected rate over the 12-month NII horizon is the 1Y OIS rate (expected average SORA).
+    # MYR (not used in the recommended hedge): a KLIBOR-style 3M float fixed in advance, average reset 1.5M.
     if ccy == "SGD":
-        k, flt = sora_ois_rate(tenor), mk.SORA_1M_COMPOUNDED
+        k, flt, reset = sora_ois_rate(tenor), sora_ois_rate(1.0), mk.SGD_OIS_FLOAT_RESET_Y
     else:
-        k, flt = par_swap_rate(ccy, tenor), float(zero_rate(ccy, 0.25))
+        k, flt, reset = par_swap_rate(ccy, tenor), float(zero_rate(ccy, 0.25)), 0.125
     fixed_side, float_side = ("A", "L") if direction == "receive" else ("L", "A")
     return [
         Position(f"IRS {direction}-fixed {tenor:g}Y fixed leg", ccy, fixed_side, notional, k,
                  "fixed", [(tenor, 1.0)], freq=4, off_bs=True, market_rate=True),
         Position(f"IRS {direction}-fixed {tenor:g}Y float leg", ccy, float_side, notional, flt,
-                 "floating", [(0.125, 1.0)], off_bs=True, market_rate=True),
+                 "floating", [(reset, 1.0)], off_bs=True, market_rate=True),
     ]
 
 
 def size_hedge(positions: list[Position], ccy: str, tenor: float, direction: str,
                target_pct: float = mk.EVE_HEDGE_TARGET_PCT_T1, step: float = 250.0,
                max_notional: float = 30_000.0) -> float:
-    """Smallest notional (multiple of `step`, local ccy m) bringing worst-case
-    dEVE/Tier 1 to <= target. Returns nan if not achievable."""
-    for n in np.arange(step, max_notional + step, step):
+    """Smallest notional (0 or a multiple of `step`, local ccy m, at most `max_notional`) bringing
+    worst-case dEVE/Tier 1 to <= target. Returns nan if not achievable within the cap."""
+    for n in np.arange(0.0, max_notional + 1e-9, step):        # 0 first: a compliant book needs no hedge
         if worst_eve(positions + swap_legs(ccy, n, tenor, direction))[1] <= target_pct:
             return float(n)
-    return float("nan")
+    return float("nan")                                          # never above max_notional
 
 
 def hedge_menu(positions: list[Position], ccy: str = "SGD", direction: str = "receive",
@@ -97,7 +99,7 @@ def size_programme(positions: list[Position], ccy: str = "SGD", tenors=(3, 5, 7)
                    max_notional: float = 30_000.0) -> float:
     """Smallest ladder notional meeting BOTH the EVE target and the NII limit
     (worst of +/-200bp). Step is a multiple of len(tenors) x 250m."""
-    for n in np.arange(step, max_notional + step, step):
+    for n in np.arange(0.0, max_notional + 1e-9, step):        # 0 first; never above max_notional
         h = positions + ladder_legs(ccy, n, tenors, direction)
         nii0 = base_nii(h)
         worst_nii = min(delta_nii(h, -200), delta_nii(h, 200))

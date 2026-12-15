@@ -144,75 +144,75 @@ Illustrative bank; not any real institution.
 
 ## Behavioural: worst dEVE % T1 AFTER the S$6bn ladder, same grid (limit 12%)
 
-|                            | core -20pp         | core -10pp          | core +0pp           | core +5pp           |
-|:---------------------------|:-------------------|:--------------------|:--------------------|:--------------------|
-| retail CASA core life 2y   | 13.9 (parallel_up) | 11.8 (steepener)    | 11.2 (steepener)    | 10.9 (steepener)    |
-| retail CASA core life 3y   | 10.1 (parallel_up) | 7.7 (steepener)     | 6.5 (steepener)     | 6.0 (steepener)     |
-| retail CASA core life 4y   | 6.8 (parallel_up)  | 3.8 (steepener)     | 3.4 (steepener)     | 5.0 (parallel_down) |
-| retail CASA core life 4.5y | 5.1 (parallel_up)  | 3.4 (steepener)     | 5.6 (parallel_down) | 7.3 (parallel_down) |
-| retail CASA core life 5y   | 3.7 (parallel_up)  | 3.9 (parallel_down) | 7.6 (parallel_down) | 9.4 (parallel_down) |
+|                            | core -20pp         | core -10pp         | core +0pp           | core +5pp           |
+|:---------------------------|:-------------------|:-------------------|:--------------------|:--------------------|
+| retail CASA core life 2y   | 14.3 (parallel_up) | 11.7 (parallel_up) | 11.0 (steepener)    | 10.6 (steepener)    |
+| retail CASA core life 3y   | 10.5 (parallel_up) | 7.4 (steepener)    | 6.3 (steepener)     | 5.7 (steepener)     |
+| retail CASA core life 4y   | 7.1 (parallel_up)  | 3.8 (steepener)    | 3.4 (steepener)     | 4.6 (parallel_down) |
+| retail CASA core life 4.5y | 5.4 (parallel_up)  | 3.4 (steepener)    | 5.3 (parallel_down) | 7.0 (parallel_down) |
+| retail CASA core life 5y   | 4.0 (parallel_up)  | 4.2 (flattener)    | 7.2 (parallel_down) | 9.1 (parallel_down) |
 
 ## Single-tenor receive-fixed SGD OIS needed for dEVE <= 10% T1
 
 |   Tenor (Y) |   Par rate % |   Notional (m) |   Worst dEVE % T1 | Worst scenario   |   Carry 12M (SGD m) |   dNII -200bp (SGD m) |   dNII +200bp (SGD m) |
 |------------:|-------------:|---------------:|------------------:|:-----------------|--------------------:|----------------------:|----------------------:|
-|           3 |        1.932 |           5750 |               9.8 | parallel_down    |                21.4 |                -322.3 |                 220.3 |
-|           5 |        2.028 |           3000 |              10   | parallel_down    |                14   |                -370.4 |                 268.4 |
-|           7 |        2.113 |           2250 |               9.6 | parallel_down    |                12.4 |                -383.5 |                 281.5 |
-|          10 |        2.208 |           1500 |               9.7 | parallel_down    |                 9.7 |                -396.7 |                 294.6 |
+|           3 |        1.932 |           5250 |               9.9 | parallel_down    |                 5.3 |                -318.2 |                 216.2 |
+|           5 |        2.028 |           3000 |               9.8 | parallel_down    |                 5.9 |                -363.1 |                 261.1 |
+|           7 |        2.113 |           2000 |              10   | parallel_down    |                 5.6 |                -383   |                 281   |
+|          10 |        2.208 |           1500 |               9.6 | parallel_down    |                 5.6 |                -393   |                 291   |
 
 ## Hedge options
 
 |                              |   Notional (S$m) |   Worst dEVE % T1 | Worst scenario   |   Carry 12M (S$m) |   dNII -200bp % NII |   dNII +200bp % NII |   SGD PV01 (S$m/bp) |
 |:-----------------------------|-----------------:|------------------:|:-----------------|------------------:|--------------------:|--------------------:|--------------------:|
 | Unhedged                     |                0 |             14.37 | parallel_down    |              0    |              -30.67 |               23.27 |                4.04 |
-| A: EVE minimum (5Y only)     |             3000 |              9.97 | parallel_down    |             14.04 |              -26.59 |               19.27 |                2.79 |
-| B: Recommended ladder 3/5/7Y |             6000 |              5.59 | parallel_down    |             27.86 |              -22.6  |               15.34 |                1.55 |
-| C: Meets EVE and NII limits  |             8250 |              3.4  | steepener        |             38.31 |              -19.65 |               12.45 |                0.62 |
+| A: EVE minimum (5Y only)     |             3000 |              9.81 | parallel_down    |              5.87 |              -26.22 |               18.85 |                2.74 |
+| B: Recommended ladder 3/5/7Y |             6000 |              5.26 | parallel_down    |             11.54 |              -21.81 |               14.47 |                1.45 |
+| C: Meets EVE and NII limits  |             7500 |              3.4  | steepener        |             14.42 |              -19.61 |               12.29 |                0.81 |
 
 ## Ladder notional scan (base-case limits: EVE 12% / target 10%, NII 20%; adverse CASA = core -20pp, life 3y)
 
 |   Notional (S$m) |   Worst dEVE % T1 |   dNII -200bp % NII |   dNII +200bp % NII |   Adverse CASA dEVE % T1 |   Grid cells > 12% |   Carry 12M (S$m) |
 |-----------------:|------------------:|--------------------:|--------------------:|-------------------------:|-------------------:|------------------:|
-|             3000 |              10   |               -26.6 |                19.3 |                      6.6 |                  1 |              13.9 |
-|             3750 |               8.9 |               -25.6 |                18.3 |                      7.2 |                  1 |              17.4 |
-|             4500 |               7.8 |               -24.6 |                17.3 |                      8.1 |                  0 |              20.9 |
-|             5250 |               6.7 |               -23.6 |                16.3 |                      9.1 |                  1 |              24.4 |
-|             6000 |               5.6 |               -22.6 |                15.3 |                     10.1 |                  1 |              27.9 |
-|             6750 |               4.5 |               -21.6 |                14.4 |                     11.1 |                  2 |              31.3 |
-|             7500 |               3.4 |               -20.6 |                13.4 |                     12.1 |                  5 |              34.8 |
-|             8250 |               3.4 |               -19.7 |                12.5 |                     13.1 |                  5 |              38.3 |
-|             9000 |               3.4 |               -18.7 |                11.5 |                     14.1 |                  5 |              41.8 |
-|             9750 |               3.4 |               -17.7 |                10.5 |                     15.1 |                  6 |              45.3 |
-|            10500 |               3.7 |               -16.7 |                 9.6 |                     16.1 |                  7 |              48.8 |
-|            11250 |               4.7 |               -15.8 |                 8.7 |                     17.1 |                  8 |              52.2 |
-|            12000 |               5.7 |               -14.8 |                 7.7 |                     18.1 |                  8 |              55.7 |
+|             3000 |               9.8 |               -26.2 |                18.9 |                      6.5 |                  1 |               5.8 |
+|             3750 |               8.7 |               -25.1 |                17.8 |                      7.3 |                  1 |               7.2 |
+|             4500 |               7.5 |               -24   |                16.7 |                      8.4 |                  1 |               8.7 |
+|             5250 |               6.4 |               -22.9 |                15.6 |                      9.4 |                  1 |              10.1 |
+|             6000 |               5.3 |               -21.8 |                14.5 |                     10.5 |                  1 |              11.5 |
+|             6750 |               4.1 |               -20.7 |                13.4 |                     11.5 |                  2 |              13   |
+|             7500 |               3.4 |               -19.6 |                12.3 |                     12.5 |                  4 |              14.4 |
+|             8250 |               3.4 |               -18.5 |                11.2 |                     13.6 |                  5 |              15.9 |
+|             9000 |               3.4 |               -17.4 |                10.1 |                     14.6 |                  5 |              17.3 |
+|             9750 |               3.4 |               -16.3 |                 9   |                     15.7 |                  7 |              18.7 |
+|            10500 |               4.2 |               -15.3 |                 8   |                     16.7 |                  7 |              20.2 |
+|            11250 |               5.3 |               -14.2 |                 6.9 |                     17.8 |                  8 |              21.6 |
+|            12000 |               6.3 |               -13.1 |                 5.8 |                     18.8 |                 10 |              23.1 |
 
 ## Recommended hedge under alternative CASA behaviour
 
 |                                  |   Unhedged worst % T1 | Unhedged scenario   |   Hedged worst % T1 | Hedged scenario   |
 |:---------------------------------|----------------------:|:--------------------|--------------------:|:------------------|
-| Base (core +0pp, CASA life 4.5y) |                  14.4 | parallel_down       |                 5.6 | parallel_down     |
-| Less sticky: CASA life 3y        |                   7.9 | parallel_down       |                 6.5 | steepener         |
-| Less sticky: core -20pp, life 3y |                   4.8 | steepener           |                10.1 | parallel_up       |
-| Stickier: CASA life 5y (cap)     |                  16.3 | parallel_down       |                 7.6 | parallel_down     |
+| Base (core +0pp, CASA life 4.5y) |                  14.4 | parallel_down       |                 5.3 | parallel_down     |
+| Less sticky: CASA life 3y        |                   7.9 | parallel_down       |                 6.3 | steepener         |
+| Less sticky: core -20pp, life 3y |                   4.8 | steepener           |                10.5 | parallel_up       |
+| Stickier: CASA life 5y (cap)     |                  16.3 | parallel_down       |                 7.2 | parallel_down     |
 
 ## Recommended hedge: dEVE before / after
 
 |               |   Before (SGD m) |   After (SGD m) |   Before % T1 |   After % T1 |
 |:--------------|-----------------:|----------------:|--------------:|-------------:|
 | parallel_up   |           -132   |          -132   |          -2.5 |         -2.5 |
-| parallel_down |           -747.4 |          -290.8 |         -14.4 |         -5.6 |
+| parallel_down |           -747.4 |          -273.6 |         -14.4 |         -5.3 |
 | steepener     |           -176.8 |          -176.8 |          -3.4 |         -3.4 |
-| flattener     |           -253.8 |          -154.7 |          -4.9 |         -3   |
+| flattener     |           -253.8 |          -172.9 |          -4.9 |         -3.3 |
 | short_up      |              0   |             0   |           0   |          0   |
-| short_down    |           -248.4 |           -66.2 |          -4.8 |         -1.3 |
+| short_down    |           -248.4 |           -42.6 |          -4.8 |         -0.8 |
 
 ## Recommended hedge: dNII before / after
 
 |        |   Before (SGD m) |   After (SGD m) |   Before % NII |   After % NII |
 |:-------|-----------------:|----------------:|---------------:|--------------:|
-| -200bp |           -422.9 |          -317.9 |          -30.7 |         -22.6 |
-| -100bp |           -177.4 |          -124.9 |          -12.9 |          -8.9 |
-| +100bp |            160.4 |           107.9 |           11.6 |           7.7 |
-| +200bp |            320.9 |           215.9 |           23.3 |          15.3 |
+| -200bp |           -422.9 |          -303.3 |          -30.7 |         -21.8 |
+| -100bp |           -177.4 |          -117.6 |          -12.9 |          -8.5 |
+| +100bp |            160.4 |           100.6 |           11.6 |           7.2 |
+| +200bp |            320.9 |           201.2 |           23.3 |          14.5 |
