@@ -126,13 +126,14 @@ def _grid(pos):
 
 
 def mix_check(pos) -> pd.DataFrame:
-    """Recommended equal 3/5/7Y S$6bn ladder vs S$7.5bn and a shorter 2Y/3Y mix, on the same 20-case grid.
+    """Compare standard sizes, two intermediate notionals and a shorter mix on the same 20 cases.
 
-    The notional scan only searches equal 3/5/7Y ladders, so it cannot show that no hedge passes every case:
-    this table shows one that does on this grid, and what it gives up.
+    S$4.2bn and S$7.35bn relax the S$750m increment to check whether it drives the conclusion.
     """
     grid, nii0 = _grid(pos), e.base_nii(pos)
     mixes = {"S$6bn equal 3/5/7Y (recommended)": hd.ladder_legs("SGD", 6000.0, PROGRAMME_TENORS),
+             "S$4.2bn equal 3/5/7Y (finer sizing)": hd.ladder_legs("SGD", 4200.0, PROGRAMME_TENORS),
+             "S$7.35bn equal 3/5/7Y (finer sizing)": hd.ladder_legs("SGD", 7350.0, PROGRAMME_TENORS),
              "S$7.5bn equal 3/5/7Y": hd.ladder_legs("SGD", 7500.0, PROGRAMME_TENORS),
              "S$0.5bn 2Y + S$7bn 3Y": [leg for t, n in ALT_MIX for leg in hd.swap_legs("SGD", n, t, "receive")]}
     rows = []
