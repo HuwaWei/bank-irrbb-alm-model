@@ -61,7 +61,8 @@ SGDMYR = 3.21433  # MYR per 1 SGD (Twelve Data, 11 Dec 2026); translates the MYR
 # SGD: the SORA OIS curve as the risk-free curve (SORA is an unsecured overnight risk-free benchmark). O/N = O/N SORA (1.76%);
 #      1M linearly interpolated between O/N and 3M [A]; 3M-30Y = the Cbonds SORA OIS mid quotes above.
 #      Until 15 Dec 2026 the SGD curve was the government curve on 3 Nov (MAS bills / T-bills to 1Y, SGS beyond).
-# MYR: government curve as the risk-free proxy (no liquid MYOR OIS curve is quoted publicly). O/N 2.75% (MYOR,
+# MYR: government curve as the risk-free proxy (MYOR OIS trade, but the market is nascent and no free public
+#      source of quotes was found). O/N 2.75% (MYOR,
 #      BNM, 10 Dec 2026); 1M linearly interpolated between O/N and 3M [A]; 3M 2.96% and 6M 3.01% (MY T-bills,
 #      BNM FMIP YTM matrix, 10 Dec 2026); 1Y-30Y from the BNM FMIP MGS YTM matrix, end of day 10 Dec 2026:
 #      1Y 3.05, 2Y 3.24, 3Y 3.35, 5Y 3.56, 7Y 3.75, 10Y 3.82, 15Y 4.08, 20Y 4.20, 30Y 4.31.
