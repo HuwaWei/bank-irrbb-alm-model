@@ -2,6 +2,7 @@
 
 Corrections made while building the model, newest first. The current figures are in the [README](README.md); every number there is pinned by `tests/test_headline.py`.
 
+- 16 Dec 2026, sizing sensitivity. Added S$4.2bn and S$7.35bn equal ladders between the standard increments. The former passes all EVE cases and misses the NII limit. The latter meets the NII limit and breaches three EVE cases.
 - 16 Dec 2026, second review: README answer now states the residual NII excess; "no ladder size passes all 20 cases" narrowed to equal 3/5/7Y ladders, with a shorter 2Y/3Y mix tested ([`outputs/hedge_mix_check.csv`](outputs/hedge_mix_check.csv)); new-swap value stated as within S$0.2m of zero (5Y −S$0.05m); swap_legs docstring describes the SORA in-arrears float leg.
 - Until 16 Dec 2026 the SGD swap float leg repriced at the next quarterly reset and earned 1M compounded SORA (1.56%), an IBOR-style treatment that overstated carry (S$28m) and EVE relief (5.6%); Option C was S$8.25bn (now S$7.5bn). The recommendation was unchanged.
 - Until 15 Dec 2026 the model used 3 Nov 2026 data (moving to 10 Dec left the recommendation and headline percentages unchanged) with the government curve for SGD, so the 10 Dec swaps were worth about S$1.3m per S$1bn at inception.
