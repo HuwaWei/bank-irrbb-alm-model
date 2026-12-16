@@ -55,7 +55,7 @@ def nii_table(pos) -> pd.DataFrame:
 def house_view(pos) -> dict:
     """Analyst scenario linked to the current environment (not a regulatory shock):
     SGD +25bp (USD hikes leak into SORA despite MAS holding the S$NEER slope);
-    MYR +25bp (street expects a 2027 OPR hike to 3.00%)."""
+    MYR +25bp (BNM left room for a hike in January 2027; some houses expect 3.00%)."""
     d = e.delta_nii(pos, {"SGD": 25, "MYR": 25}, by_ccy=True)
     return {"SGD +25bp / MYR +25bp dNII (SGD m)": round(sum(d.values()), 1)}
 

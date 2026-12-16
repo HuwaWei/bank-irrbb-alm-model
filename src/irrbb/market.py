@@ -11,12 +11,11 @@ import numpy as np
 AS_OF = "2026-12-10"
 
 # --- Macro / policy backdrop: value, source, as-of (documentation only) -------
-# Moved from 3 Nov to 10 Dec 2026 on 15 Dec 2026, so the balance sheet, curves and swap quotes share one date
-# (the same date as HuwaWei/bank-liquidity-ftp-model).
+# Moved from 3 Nov to 10 Dec 2026 on 15 Dec 2026, so the balance sheet, curves and swap quotes share one date.
 ENVIRONMENT = {
     "Fed funds target": ("4.00-4.25%", "Federal Reserve FOMC statement (+25bp, 9 Dec 2026)", "2026-12-09"),
     "MAS policy band": ("rate of appreciation unchanged", "MAS Monetary Policy Statement", "2026-10-14"),
-    "S$NEER slope": ("~1.25% p.a.", "analyst estimates; MAS does not publish the slope", "2026-10-14"),
+    "S$NEER slope": ("~1.25% p.a.", "estimate from the author's S$NEER tracker (HuwaWei/sgd-neer-policy-tracker); MAS does not publish the slope", "2026-10-14"),
     "BNM OPR": ("2.75%", "BNM Monetary Policy Committee (held 5 Nov 2026)", "2026-11-05"),
     "SORA (O/N)": ("1.76%", "MAS SORA, value date 10 Dec 2026 (via Numbers.sg, checked against MAS); SGD O/N node", "2026-12-10"),
     "SGD SORA OIS 3M / 6M / 1Y / 2Y": ("1.781% / 1.800% / 1.832% / 1.885%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
@@ -28,13 +27,15 @@ ENVIRONMENT = {
     "MY T-bills 3M / 6M": ("2.96% / 3.01%", "BNM FMIP YTM matrix, MTB bands 4 and 7", "2026-12-10"),
     "MGS 1Y / 2Y / 3Y / 5Y / 7Y": ("3.05% / 3.24% / 3.35% / 3.56% / 3.75%", "BNM FMIP YTM matrix, end of day", "2026-12-10"),
     "MGS 10Y / 15Y / 20Y / 30Y": ("3.82% / 4.08% / 4.20% / 4.31%", "BNM FMIP YTM matrix, end of day", "2026-12-10"),
-    "SGD/MYR": ("3.214", "Twelve Data spot (3.21433, 11 Dec 17:23 UTC); same rate as the liquidity model", "2026-12-11"),
+    "SGD/MYR": ("3.214", "Twelve Data spot (3.21433, 11 Dec 17:23 UTC)", "2026-12-11"),
 }
 
 # --- Hedge pricing: SGD SORA OIS, 10 Dec 2026 ---------------------------------------------------------
 # Fixed rates are SGD OIS (annual money vs SORA) mid quotes from Cbonds, 10 Dec 2026, 3M-30Y; the float leg pays
-# daily SORA compounded in arrears (see SGD_OIS_FLOAT_RESET_Y below). Annual-money quotes are used as the quarterly
-# fixed coupon without conversion (under 1bp) [A].
+# daily SORA compounded in arrears (see SGD_OIS_FLOAT_RESET_Y below). Traded SORA OIS pay annually; the model pays the
+# quoted rate in quarterly instalments [A]. 12-month accrual (carry, NII) is the same; on this curve (quotes used as
+# continuously compounded zeros) the quarterly convention prices new swaps near par, annual payment S$0.5-1.0m per
+# S$1bn below it.
 HEDGE_PRICED_AS_OF = "2026-12-10"
 SORA_OIS = {  # tenor (years) -> rate (decimal)
     0.25: 0.0178125, 0.5: 0.018, 0.75: 0.0182, 1: 0.0183167, 2: 0.01885, 3: 0.0193183, 4: 0.0198928,
@@ -48,8 +49,8 @@ SORA_1M_COMPOUNDED = 0.015596  # MAS 1M compounded SORA, value date 10 Dec 2026 
 #    which is the 1Y OIS rate, not today's backward-looking 1M compounded print.
 SGD_OIS_FLOAT_RESET_Y = 1 / 365
 
-# Transfer price of a 2-3Y fixed mortgage package from the companion liquidity model
-# (bank-liquidity-ftp-model, FTP rate card, 10 Dec 2026): 2.5Y OIS 1.9084% + 7Y term liquidity premium 65bp.
+# Transfer price of a 2-3Y fixed mortgage package [A]: 2.5Y SORA OIS (1.9084%, interpolated from the 10 Dec quotes)
+# plus an assumed 65bp term liquidity premium (the 7Y point of an illustrative FTP liquidity curve).
 # The package's client rate here is 2.45%, i.e. about 11bp below its transfer price.
 PACKAGE_FTP = 0.02558415
 SORA_ON = 0.0176               # MAS SORA, value date 10 Dec 2026
@@ -57,7 +58,7 @@ SORA_ON = 0.0176               # MAS SORA, value date 10 Dec 2026
 SGDMYR = 3.21433  # MYR per 1 SGD (Twelve Data, 11 Dec 2026); translates the MYR book to SGD
 
 # --- Base zero curves (continuously compounded, decimal), 10 Dec 2026 --------
-# SGD: the SORA OIS curve, the risk-free (secured swap) curve MAS Notice 637 asks for. O/N = O/N SORA (1.76%);
+# SGD: the SORA OIS curve as the risk-free curve (SORA is an unsecured overnight risk-free benchmark). O/N = O/N SORA (1.76%);
 #      1M linearly interpolated between O/N and 3M [A]; 3M-30Y = the Cbonds SORA OIS mid quotes above.
 #      Until 15 Dec 2026 the SGD curve was the government curve on 3 Nov (MAS bills / T-bills to 1Y, SGS beyond).
 # MYR: government curve as the risk-free proxy (no liquid MYOR OIS curve is quoted publicly). O/N 2.75% (MYOR,

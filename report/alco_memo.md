@@ -35,8 +35,8 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 ### 4. Market context and why the hedge is a receive-fixed position
 
 - **Fed:** hiked 25bp to 4.00–4.25% on 9 Dec, after a hike on 16 Sep and a hold on 28 Oct.
-- **MAS:** kept the S$NEER band's rate of appreciation unchanged on 14 Oct (slope about 1.25%†); next statement by end-January. SGD rates largely follow USD rates. The SGD curve is O/N SORA (1.76%) and SORA OIS beyond (1Y 1.83%, 5Y 2.03%, 10Y 2.21% on 10 Dec).
-- **BNM:** held the OPR at 2.75% on 5 Nov; MYOR 2.75%. Houses are split on January 2027 between a hike to 3.00% and a hold. MGS 10Y at 3.82% on 10 Dec (BNM FMIP).
+- **MAS:** kept the S\$NEER band's rate of appreciation unchanged on 14 Oct (slope about 1.25%†); next statement by end-January. SGD rates largely follow USD rates. The SGD curve is O/N SORA (1.76%) and SORA OIS beyond (1Y 1.83%, 5Y 2.03%, 10Y 2.21% on 10 Dec).
+- **BNM:** held the OPR at 2.75% on 5 Nov; MYOR 2.75%. BNM left room for a hike at its January 2027 meeting; some houses (OCBC among them) expect 3.00%. MGS 10Y at 3.82% on 10 Dec (BNM FMIP).
 - **Carry:** the OIS curve rises only about 43bp from 3M to 10Y. Receiving 3Y / 5Y / 7Y SORA OIS at 1.93% / 2.03% / 2.11% (mid quotes, 10 Dec) against expected SORA over the next year (the 1Y OIS rate, 1.83%) earns about 19bp a year on average, S$11.5m. Measured against the backward-looking 1M compounded SORA (1.56%) it would look like 46bp (S$28m), but SORA has already risen to 1.76% (O/N, 10 Dec), so that is not the expected carry.
 - **Timing:** the hedge reduces an exposure to *falling* SGD rates; it is not a rate view. The house view and market pricing lean towards higher rates, so execution is split into three tranches to average the entry level.
 - **Under the house view** (SGD +25bp, MYR +25bp), unhedged NII rises by S$40m.
@@ -72,4 +72,4 @@ Approve **S$6bn of receive-fixed SORA OIS**, laddered equally across 3Y, 5Y and 
 
 **Decision requested:** approve Option B (S$6bn) with a tranche schedule, delegated to the Treasurer, and grant a temporary NII exception through the Q1 review.
 
-<sub>† = indicative. MAS does not publish the S$NEER slope (1.25% is an analyst estimate). Market data is as of 10 Dec 2026 except SGD/MYR. SGD discount curve: O/N SORA and SORA OIS mid quotes (Cbonds); swap fixed rates are the same quotes; the float leg compounds SORA in arrears, so it reprices from the next fixing and carries the 1Y OIS rate as its expected 12-month average. MYR curve: MYOR, MY T-bills and the BNM FMIP MGS matrix. SGD/MYR 3.214 (11 Dec). Corrections since 3 Nov, with their effects: CHANGELOG.md. Sources and method: see README.</sub>
+<sub>† = indicative. MAS does not publish the S\$NEER slope (1.25% is the estimate from my S\$NEER tracker). Market data is as of 10 Dec 2026 except SGD/MYR. SGD discount curve: O/N SORA and SORA OIS mid quotes (Cbonds); swap fixed rates are the same quotes; the float leg compounds SORA in arrears, so it reprices from the next fixing and carries the 1Y OIS rate as its expected 12-month average. MYR curve: MYOR, MY T-bills and the BNM FMIP MGS matrix. SGD/MYR 3.214 (11 Dec). Corrections since 3 Nov, with their effects: CHANGELOG.md. Sources and method: see README.</sub>

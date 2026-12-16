@@ -13,7 +13,8 @@ from .engine import base_nii, delta_eve_table, delta_nii, worst_eve
 def swap_legs(ccy: str, notional: float, tenor: float, direction: str) -> list[Position]:
     """IRS as two balance-sheet-equivalent legs.
 
-    receive-fixed = long a fixed-rate asset (quarterly coupons to `tenor`)
+    receive-fixed = long a fixed-rate asset (the quoted rate paid in quarterly instalments to `tenor`;
+                    traded SORA OIS pay annually, see market.py)
                     + short a floating liability: SGD compounds daily SORA in arrears (reprices from the
                       next fixing); MYR resets quarterly on a 3M rate fixed in advance.
     pay-fixed     = the reverse.
