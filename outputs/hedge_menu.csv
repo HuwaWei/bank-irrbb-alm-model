@@ -1,4 +1,4 @@
-Tenor (Y),Par rate %,Notional (m),Worst dEVE % T1,Worst scenario,Carry 12M (SGD m),dNII -200bp (SGD m),dNII +200bp (SGD m)
+Tenor (Y),Fixed quote %,Notional (m),Worst dEVE % T1,Worst scenario,Carry 12M (SGD m),dNII -200bp (SGD m),dNII +200bp (SGD m)
 3,1.932000,5250.000000,9.900000,parallel_down,5.300000,-318.200000,216.200000
 5,2.028000,3000.000000,9.800000,parallel_down,5.900000,-363.100000,261.100000
 7,2.113000,2000.000000,10.000000,parallel_down,5.600000,-383.000000,281.000000

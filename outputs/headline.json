@@ -15,7 +15,7 @@
   "nii_p200_pct": 23.3,
   "nii_m100_pct": -12.9,
   "hedge_notional_sgd_m": 6000.0,
-  "hedge_par_rates_pct": {
+  "hedge_fixed_quotes_pct": {
     "3": 1.932,
     "5": 2.028,
     "7": 2.113
@@ -28,8 +28,8 @@
   "sgd_pv01_before": 4.04,
   "sgd_pv01_after": 1.45,
   "myr_pv01": -0.76,
-  "hedge_pv01_slotted_sgd_m": 2.59,
-  "hedge_pv01_exact_sgd_m": 2.84,
+  "hedge_pv01_slotted_sgd_m": -2.59,
+  "hedge_pv01_exact_sgd_m": -2.84,
   "hedge_mtm_p50bp_exact_sgd_m": -140.2,
   "hedge_mtm_p50bp_slotted_sgd_m": -127.9,
   "hedge_carry_12m_fwd_sgd_m": 11.5,

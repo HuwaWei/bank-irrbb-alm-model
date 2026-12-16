@@ -25,6 +25,7 @@ GRID = [(dc, life) for life in (2.0, 3.0, 4.0, 4.5, 5.0) for dc in (-0.20, -0.10
 # Outside the grid: shorter-lived and smaller retail CASA core, and a stickier core (caps still apply).
 EXTENDED = ([(dc, life) for life in (1.5, 2.0, 2.5) for dc in (-0.30, -0.25, -0.20)]
             + [(0.10, 5.0), (0.20, 5.0)])
+EXTENDED = [x for x in EXTENDED if x not in GRID]      # (-20pp, 2y) is already a grid case
 
 
 def flex(pos, dc: float, life: float):
@@ -54,14 +55,15 @@ class Pricer:
         self.base = _eve_vec(pos)
         self.grid = [np.array(x) for x in zip(*[_eve_vec(flex(pos, dc, l)) for dc, l in GRID])]
         self.ext = [np.array(x) for x in zip(*[_eve_vec(flex(pos, dc, l)) for dc, l in EXTENDED])]
-        self.nii0, self.dnii0 = e.base_nii(pos), e.delta_nii(pos, -200)
-        self.u_eve, self.u_nii, self.u_dnii, self.u_aged = {}, {}, {}, {}
+        self.nii0, self.dnii0, self.unii0 = e.base_nii(pos), e.delta_nii(pos, -200), e.delta_nii(pos, 200)
+        self.u_eve, self.u_nii, self.u_dnii, self.u_unii, self.u_aged = {}, {}, {}, {}, {}
         for t in tenors:
             legs = hd.swap_legs("SGD", unit, t, "receive")
             self.u_eve[t] = _eve_vec(legs)[0]
             aged = aged_legs(((t, unit),), 1.0)
             self.u_aged[t] = _eve_vec(aged)[0] if aged else np.zeros_like(self.u_eve[t])
             self.u_nii[t], self.u_dnii[t] = e.base_nii(legs), e.delta_nii(legs, -200)
+            self.u_unii[t] = e.delta_nii(legs, 200)
 
     def evaluate(self, tenors, units: np.ndarray) -> pd.DataFrame:
         """units: (n, k) array of unit counts per tenor."""
@@ -74,13 +76,15 @@ class Pricer:
         ext = _worst(self.ext[0][None] + H[:, None, :], self.ext[1][None]).max(1)
         b = self.nii0 + sum(units[:, i] * self.u_nii[t] for i, t in enumerate(tenors))
         d = self.dnii0 + sum(units[:, i] * self.u_dnii[t] for i, t in enumerate(tenors))
+        u = self.unii0 + sum(units[:, i] * self.u_unii[t] for i, t in enumerate(tenors))
         tot = units.sum(1) * self.unit
         wam = sum(units[:, i] * t for i, t in enumerate(tenors)) * self.unit / tot
         return pd.DataFrame({
             "Mix": [" + ".join(f"{u * self.unit / 1000:g}bn {t}Y" for t, u in zip(tenors, row) if u) for row in units],
             "Total (S$m)": tot, "WAM (y)": wam, "Base worst dEVE % T1": base,
             "Worst of 20 cases % T1": grid, "Worst extended case % T1": ext,
-            "dNII -200bp % NII": -100 * d / b, "Carry 12M (S$m)": b - self.nii0,
+            "dNII -200bp % NII": 100 * d / b, "dNII +200bp % NII": 100 * u / b,
+            "Carry 12M (S$m)": b - self.nii0,
             "Base worst dEVE after 12M % T1": aged})
 
 
@@ -96,9 +100,10 @@ def search(pricer: Pricer, max_total: float = MAX_TOTAL, max_legs: int = MAX_LEG
 
 
 def passes(df: pd.DataFrame) -> pd.Series:
-    """Base EVE at or under the 10% hedge target, NII within 20%, and all 20 grid cases within the 12% limit."""
+    """Base EVE at or under the 10% hedge target, NII loss within 20% under both +/-200bp, and all 20 grid
+    cases within the 12% limit. NII changes are signed: a loss is negative."""
     return ((df["Base worst dEVE % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1)
-            & (df["dNII -200bp % NII"] <= mk.NII_LIMIT_PCT)
+            & (df[["dNII -200bp % NII", "dNII +200bp % NII"]].min(axis=1) >= -mk.NII_LIMIT_PCT)
             & (df["Worst of 20 cases % T1"] <= mk.EVE_LIMIT_PCT_T1))
 
 
@@ -141,7 +146,7 @@ def compare(pos, mixes: dict) -> pd.DataFrame:
             "Base worst dEVE after 12M % T1": e.worst_eve(pos + aged_legs(mix, 1.0))[1],
             "dNII -200bp % NII": 100 * e.delta_nii(h, -200) / b,
             "Carry 12M (S$m)": b - nii0,
-            "Hedge PV01 (S$m/bp)": -e.parallel_mtm(legs, "SGD", 1.0),
+            "Hedge PV01 (S$m/bp)": e.parallel_mtm(legs, "SGD", 1.0),   # value change per +1bp
             "Hedge MTM +50bp (S$m)": e.parallel_mtm(legs, "SGD", 50.0),
             "Share maturing <= 2Y (%)": 100 * sum(n for t, n in mix if t <= 2) / tot,
         })

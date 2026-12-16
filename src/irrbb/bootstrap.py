@@ -94,3 +94,19 @@ def bootstrapped_curves():
         yield
     finally:
         mk.CURVES.update(saved)
+
+@contextmanager
+def annual_market_conventions():
+    """Annual SGD fixed coupons and full log-linear discount curves for both books."""
+    saved = mk.SGD_COUPON_FREQ
+    try:
+        mk.SGD_COUPON_FREQ = 1
+        with bootstrapped_curves():
+            from .curves import FULL_NODES
+            token = FULL_NODES.set({"SGD": sgd_discount_nodes(), "MYR": myr_discount_nodes()})
+            try:
+                yield
+            finally:
+                FULL_NODES.reset(token)
+    finally:
+        mk.SGD_COUPON_FREQ = saved

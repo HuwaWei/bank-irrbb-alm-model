@@ -17,7 +17,7 @@ ENVIRONMENT = {
     "MAS policy band": ("rate of appreciation unchanged", "MAS Monetary Policy Statement", "2026-10-14"),
     "S$NEER slope": ("~1.25% p.a.", "estimate from the author's S$NEER tracker (HuwaWei/sgd-neer-policy-tracker); MAS does not publish the slope", "2026-10-14"),
     "BNM OPR": ("2.75%", "BNM Monetary Policy Committee (held 5 Nov 2026)", "2026-11-05"),
-    "SORA (O/N)": ("1.76%", "MAS SORA, value date 10 Dec 2026 (via Numbers.sg, checked against MAS); SGD O/N node", "2026-12-10"),
+    "SORA (O/N)": ("1.76%", "MAS SORA, value date 10 Dec 2026 (published 11 Dec, checked against MAS); SGD O/N node", "2026-12-10"),
     "SGD SORA OIS 3M / 6M / 1Y / 2Y": ("1.781% / 1.800% / 1.832% / 1.885%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
     "SGD SORA OIS 3Y / 5Y / 7Y": ("1.932% / 2.028% / 2.113%", "Cbonds, OIS SGD (annual money vs SORA) mid; SGD curve and swap fixed rates", "2026-12-10"),
     "SGD SORA OIS 10Y / 15Y / 20Y / 30Y": ("2.208% / 2.263% / 2.223% / 2.219%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
@@ -34,8 +34,7 @@ ENVIRONMENT = {
 # Fixed rates are SGD OIS (annual money vs SORA) mid quotes from Cbonds, 10 Dec 2026, 3M-30Y; the float leg pays
 # daily SORA compounded in arrears (see SGD_OIS_FLOAT_RESET_Y below). Traded SORA OIS pay annually; the model pays the
 # quoted rate in quarterly instalments [A]. 12-month accrual (carry, NII) is the same; on this curve (quotes used as
-# continuously compounded zeros) the quarterly convention prices new swaps near par, annual payment S$0.5-1.0m per
-# S$1bn below it.
+# continuously compounded zeros) the quarterly convention prices the 3/5/7Y ladder near par. Test annual payments on the full bootstrap separately.
 HEDGE_PRICED_AS_OF = "2026-12-10"
 SORA_OIS = {  # tenor (years) -> rate (decimal)
     0.25: 0.0178125, 0.5: 0.018, 0.75: 0.0182, 1: 0.0183167, 2: 0.01885, 3: 0.0193183, 4: 0.0198928,
@@ -45,8 +44,9 @@ SORA_1M_COMPOUNDED = 0.015596  # MAS 1M compounded SORA, value date 10 Dec 2026 
 # SGD swap float leg. A SORA OIS pays daily SORA compounded IN ARREARS over each period, so:
 #  - a rate change reaches the float leg from the next day's fixing: it reprices at t = 1 business day,
 #    not at the next quarterly payment date (that was an IBOR habit: SOR was fixed in advance);
-#  - over the 12-month NII horizon the float leg's expected rate is the market's expected average SORA,
-#    which is the 1Y OIS rate, not today's backward-looking 1M compounded print.
+#  - over the 12-month NII horizon the floating accrual is approximated
+#    using the 1Y OIS rate, not today's backward-looking 1M compounded print.
+SGD_COUPON_FREQ = 4  # benchmark approximation, annual in the convention sensitivity
 SGD_OIS_FLOAT_RESET_Y = 1 / 365
 
 # Transfer price of a 2-3Y fixed mortgage package [A]: 2.5Y SORA OIS (1.9084%, interpolated from the 10 Dec quotes)

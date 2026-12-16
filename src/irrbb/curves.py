@@ -1,15 +1,26 @@
 """Zero curves and the six MAS Notice 637 Annex 10C (BCBS SRP31) shock scenarios."""
 from __future__ import annotations
 
+from contextvars import ContextVar
+
 import numpy as np
 
 from . import market as mk
 
+FULL_NODES = ContextVar("full_nodes", default=None)
 SCENARIOS = ["parallel_up", "parallel_down", "steepener", "flattener", "short_up", "short_down"]
 
 
 def zero_rate(ccy: str, t) -> np.ndarray:
     """Base zero rate (cont. comp.), linear in t, flat extrapolation."""
+    if FULL_NODES.get() is not None:
+        nodes = FULL_NODES.get()[ccy]
+        ts = np.array(sorted(nodes))
+        ld = np.log([nodes[x] for x in ts])
+        x = np.asarray(t, float)
+        # Log-linear DFs from time zero. Flat zero outside the quoted range.
+        z = np.clip(x, ts[0], ts[-1])
+        return -np.interp(z, ts, ld) / z
     return np.interp(np.asarray(t, dtype=float), mk.TENORS, mk.CURVES[ccy])
 
 

@@ -19,7 +19,7 @@ GAP_BUCKETS = [("<=1M", 1 / 12), ("1-3M", 0.25), ("3-6M", 0.5), ("6-12M", 1.0), 
 
 def fx(ccy: str) -> float:
     """Multiply local-ccy amounts by this to get SGD."""
-    return 1.0 if ccy == "SGD" else 1.0 / mk.SGDMYR
+    return {"SGD": 1.0, "MYR": 1.0 / mk.SGDMYR}[ccy]
 
 
 def repricing_profile(p: Position) -> list[tuple[float, float]]:
@@ -43,11 +43,14 @@ def gap_table(positions: list[Position], ccy: str) -> pd.DataFrame:
             for t, w in repricing_profile(p):
                 name = next(n for n, ub in GAP_BUCKETS if t <= ub + 1e-12)
                 v[name] += p.sign * p.balance * w
-        rows[f"{'A' if p.sign > 0 else 'L'} | {p.name}"] = v
+        key = f"{p.side} - {p.name}"
+        if key in rows:
+            raise ValueError(f"Duplicate gap row {key}")
+        rows[key] = v
     df = pd.DataFrame(rows).T[cols]
     eq = -df.sum().sum()
-    df.loc["L | Equity (non-sensitive)"] = 0.0
-    df.loc["L | Equity (non-sensitive)", "Non-sensitive"] = eq
+    df.loc["L - Equity (non-sensitive)"] = 0.0
+    df.loc["L - Equity (non-sensitive)", "Non-sensitive"] = eq
     gap = df.sum()
     df.loc["Period gap"] = gap
     df.loc["Cumulative gap"] = gap.cumsum()
@@ -127,10 +130,11 @@ def delta_eve_table(positions: list[Position], shocks=None) -> pd.DataFrame:
     """dEVE by scenario and currency in SGD m, plus the MAS Annex 10B para 6.3 aggregate
     (sum of currency losses; gains set to zero) and % of Tier 1."""
     rows = {}
+    base = {c: slotted(positions, c) for c in mk.SHOCKS}
+    df0 = {c: discount_factor(c, BUCKET_MID) for c in base}
     for s in SCENARIOS:
-        r = {}
-        for c in ("SGD", "MYR"):
-            r[c] = (eve(positions, c, s, shocks) - eve(positions, c, None)) * fx(c)
+        r = {c: float(v @ (discount_factor(c, BUCKET_MID, s, shocks) - df0[c])) * fx(c)
+             for c, v in base.items()}
         r["Aggregate (losses only)"] = sum(min(0.0, r[c]) for c in ("SGD", "MYR"))
         r["% Tier 1"] = 100 * r["Aggregate (losses only)"] / mk.TIER1_SGD_M
         rows[s] = r
@@ -173,7 +177,7 @@ def duration_table(positions: list[Position]) -> pd.DataFrame:
 
     Duration gap = D_A - (PV_L / PV_A) D_L. Dollar duration and dollar convexity of
     the net position are in SGD m, so that for a parallel shift dr
-    dEVE ~ -DD dr + 0.5 DC dr^2, and PV01 = -DD x 1bp."""
+    dEVE ~ -DD dr + 0.5 DC dr^2, and first-order PV01 = -DD x 1bp."""
     rows = {}
     for c in ("SGD", "MYR"):
         pa, da, ca = pv_duration_convexity(positions, c, "A")

@@ -236,7 +236,7 @@ def hedge_search_results(pos) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
     lad = df[df["Mix"] == LADDER_MIX].iloc[0]
     tgt = df[hs.meets_target(df)]
     ok_aged = ok[ok["Base worst dEVE after 12M % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1]
-    same_nii = tgt[tgt["dNII -200bp % NII"] <= lad["dNII -200bp % NII"]].sort_values("Worst of 20 cases % T1")
+    same_nii = tgt[tgt["dNII -200bp % NII"] >= lad["dNII -200bp % NII"]].sort_values("Worst of 20 cases % T1")
     same_nii_aged = same_nii[same_nii["Base worst dEVE after 12M % T1"] <= lad["Base worst dEVE after 12M % T1"]]
     summary.update({
         "mixes_meeting_criteria_1_2": int(len(tgt)),
@@ -253,6 +253,21 @@ def hedge_search_results(pos) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
             "mix": same_nii_aged.iloc[0]["Mix"],
             "worst_of_20_pct_t1": round(float(same_nii_aged.iloc[0]["Worst of 20 cases % T1"]), 2)},
     })
+    # Valuation-convention check: annual fixed coupons (as traded SORA OIS pay) on fully bootstrapped curves.
+    strict = ok[ok["Base worst dEVE after 12M % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1]
+    with bt.annual_market_conventions():
+        adf = hs.search(hs.Pricer(pos))
+        aok = adf[hs.passes(adf)]
+        astrict = aok[aok["Base worst dEVE after 12M % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1]
+        alad = adf[adf["Mix"] == LADDER_MIX].iloc[0]
+        summary["annual_coupons_full_bootstrap"] = {
+            "ladder_base_pct_t1": round(float(alad["Base worst dEVE % T1"]), 2),
+            "ladder_after_12m_pct_t1": round(float(alad["Base worst dEVE after 12M % T1"]), 2),
+            "ladder_worst_of_20_pct_t1": round(float(alad["Worst of 20 cases % T1"]), 2),
+            "mixes_passing": int(len(aok)),
+            "passing_still_within_target_after_12m_mixes": astrict["Mix"].tolist(),
+            "benchmark_strict_passes_that_also_pass": int(strict["Mix"].isin(astrict["Mix"]).sum()),
+        }
     return summary, ok, cmp_
 
 
@@ -370,7 +385,7 @@ def headline() -> dict:
         "nii_p200_pct": round(100 * e.delta_nii(pos, 200) / nii0, 1),
         "nii_m100_pct": round(100 * e.delta_nii(pos, -100) / nii0, 1),
         "hedge_notional_sgd_m": RECOMMENDED_NOTIONAL,
-        "hedge_par_rates_pct": {t: round(100 * sora_ois_rate(t), 3) for t in PROGRAMME_TENORS},
+        "hedge_fixed_quotes_pct": {t: round(100 * sora_ois_rate(t), 3) for t in PROGRAMME_TENORS},
         "post_worst_eve_scenario": sc1, "post_worst_eve_pct_t1": round(w1, 1),
         "post_nii_m200_pct": round(100 * e.delta_nii(h, -200) / nii1, 1),
         "post_nii_p200_pct": round(100 * e.delta_nii(h, 200) / nii1, 1),
@@ -378,8 +393,8 @@ def headline() -> dict:
         "sgd_pv01_before": round(e.pv01(pos, "SGD"), 2), "sgd_pv01_after": round(e.pv01(h, "SGD"), 2),
         "myr_pv01": round(e.pv01(pos, "MYR"), 2),
         # hedge risk: regulatory (bucket-midpoint) vs mark-to-market (exact dates)
-        "hedge_pv01_slotted_sgd_m": round(-e.pv01(legs, "SGD"), 2),
-        "hedge_pv01_exact_sgd_m": round(-e.parallel_mtm(legs, "SGD", 1.0), 2),
+        "hedge_pv01_slotted_sgd_m": round(e.pv01(legs, "SGD"), 2),
+        "hedge_pv01_exact_sgd_m": round(e.parallel_mtm(legs, "SGD", 1.0), 2),
         "hedge_mtm_p50bp_exact_sgd_m": round(e.parallel_mtm(legs, "SGD", 50.0), 1),
         "hedge_mtm_p50bp_slotted_sgd_m": round(e.parallel_mtm(legs, "SGD", 50.0, exact=False), 1),
         # carry if SORA fixings over the next 12 months follow the 1Y OIS rate (the market's expected SORA path)

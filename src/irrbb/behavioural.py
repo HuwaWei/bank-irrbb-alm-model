@@ -20,6 +20,8 @@ ADMIN_RATE_LAG = 1 / 12  # [A] administered deposit rates move ~1 month after ma
 
 def check_caps(p: Position) -> None:
     cap_pct, cap_life = NMD_CAPS[p.nmd_category]
+    if not (0 <= p.core_pct <= 1 and p.core_life >= 0) or (p.core_pct and not p.core_life):
+        raise ValueError("Invalid NMD share or core life")
     if p.core_pct > cap_pct + 1e-12 or p.core_life > cap_life + 1e-12:
         raise ValueError(
             f"{p.ccy} {p.name}: core {p.core_pct:.0%}/{p.core_life}y breaches cap "

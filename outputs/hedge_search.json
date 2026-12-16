@@ -35,11 +35,22 @@
   "best_worst_of_20_at_ladder_nii": {
     "mix": "5bn 2Y + 0.25bn 4Y + 1bn 10Y",
     "worst_of_20_pct_t1": 11.76,
-    "dnii_minus200_pct": 21.59,
+    "dnii_minus200_pct": -21.59,
     "after_12m_pct_t1": 9.84
   },
   "best_worst_of_20_at_ladder_nii_and_12m_headroom": {
     "mix": "3bn 2Y + 1.25bn 3Y + 2bn 10Y",
     "worst_of_20_pct_t1": 14.04
+  },
+  "annual_coupons_full_bootstrap": {
+    "ladder_base_pct_t1": 5.24,
+    "ladder_after_12m_pct_t1": 7.08,
+    "ladder_worst_of_20_pct_t1": 14.29,
+    "mixes_passing": 668,
+    "passing_still_within_target_after_12m_mixes": [
+      "0.25bn 2Y + 7.25bn 3Y",
+      "0.75bn 2Y + 6.5bn 3Y + 0.25bn 5Y"
+    ],
+    "benchmark_strict_passes_that_also_pass": 0
   }
 }
