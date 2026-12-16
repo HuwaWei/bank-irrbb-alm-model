@@ -190,11 +190,13 @@ Illustrative bank; not any real institution.
 
 ## Maturity mix check: equal ladders vs a shorter 2Y/3Y mix, same 20-case grid
 
-| Hedge                            |   Base worst dEVE % T1 |   Worst of 20 cases dEVE % T1 |   Cases > 12% |   dNII -200bp % NII |   Carry 12M (S$m) |
-|:---------------------------------|-----------------------:|------------------------------:|--------------:|--------------------:|------------------:|
-| S$6bn equal 3/5/7Y (recommended) |                   5.26 |                         14.27 |             1 |              -21.81 |             11.54 |
-| S$7.5bn equal 3/5/7Y             |                   3.4  |                         16.36 |             4 |              -19.61 |             14.42 |
-| S$0.5bn 2Y + S$7bn 3Y            |                   8.14 |                         11.94 |             0 |              -19.72 |              7.28 |
+| Hedge                                |   Base worst dEVE % T1 |   Worst of 20 cases dEVE % T1 |   Cases > 12% |   dNII -200bp % NII |   Carry 12M (S$m) |
+|:-------------------------------------|-----------------------:|------------------------------:|--------------:|--------------------:|------------------:|
+| S$6bn equal 3/5/7Y (recommended)     |                   5.26 |                         14.27 |             1 |              -21.81 |             11.54 |
+| S$4.2bn equal 3/5/7Y (finer sizing)  |                   8    |                         11.79 |             0 |              -24.45 |              8.08 |
+| S$7.35bn equal 3/5/7Y (finer sizing) |                   3.4  |                         16.15 |             3 |              -19.83 |             14.13 |
+| S$7.5bn equal 3/5/7Y                 |                   3.4  |                         16.36 |             4 |              -19.61 |             14.42 |
+| S$0.5bn 2Y + S$7bn 3Y                |                   8.14 |                         11.94 |             0 |              -19.72 |              7.28 |
 
 ## Recommended hedge under alternative CASA behaviour
 
