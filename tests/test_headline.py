@@ -136,3 +136,19 @@ def test_new_swap_value_near_zero():
     for t in (3, 5, 7):
         assert abs(e.pv_exact(hd.swap_legs("SGD", 1000, t, "receive"), "SGD")) < 0.2
     assert e.pv_exact(hd.swap_legs("SGD", 1000, 5, "receive"), "SGD") == pytest.approx(-0.053, abs=0.001)
+
+
+def test_sizing_increment_changes_feasibility():
+    from irrbb.run import book, mix_check, notional_scan
+    p = book()
+    coarse = notional_scan(p)
+    assert (coarse["Grid cells > 12%"] > 0).all()
+    assert coarse.loc[coarse["dNII -200bp % NII"] >= -20, "Notional (S$m)"].min() == 7500
+    m = mix_check(p).set_index("Hedge")
+    small = m.loc["S$4.2bn equal 3/5/7Y (finer sizing)"]
+    large = m.loc["S$7.35bn equal 3/5/7Y (finer sizing)"]
+    assert small["Cases > 12%"] == 0
+    assert small["Worst of 20 cases dEVE % T1"] == pytest.approx(11.79, abs=.005)
+    assert small["dNII -200bp % NII"] == pytest.approx(-24.45, abs=.005)
+    assert large["Cases > 12%"] == 3
+    assert large["dNII -200bp % NII"] == pytest.approx(-19.83, abs=.005)
