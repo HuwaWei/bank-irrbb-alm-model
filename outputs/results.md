@@ -7,7 +7,7 @@ Illustrative bank; not any real institution.
 | Ccy   | Side   | Position                               |   Balance (m) |   Rate % | Type     |   Beta | Core %   |   Core life (y) |
 |:------|:-------|:---------------------------------------|--------------:|---------:|:---------|-------:|:---------|----------------:|
 | SGD   | A      | Cash & MAS reserve balances            |          2000 |     0    | nonrate  |        |          |                 |
-| SGD   | A      | Interbank placements                   |          3000 |     1.3  | fixed    |        |          |                 |
+| SGD   | A      | Interbank placements                   |          3000 |     1.75 | fixed    |        |          |                 |
 | SGD   | A      | HQLA: MAS bills / T-bills              |          2000 |     1.87 | fixed    |        |          |                 |
 | SGD   | A      | HQLA: SGS bonds (FVOCI)                |          6000 |     1.85 | fixed    |        |          |                 |
 | SGD   | A      | Mortgages: floating (3M SORA)          |         14000 |     2.85 | floating |        |          |                 |
@@ -19,7 +19,7 @@ Illustrative bank; not any real institution.
 | SGD   | L      | Savings: retail non-transactional      |          9000 |     0.6  | nmd      |   0.4  | 65%      |             3.5 |
 | SGD   | L      | CASA: wholesale operational            |          5000 |     0.4  | nmd      |   0.6  | 40%      |             2   |
 | SGD   | L      | Fixed deposits                         |         13000 |     1.5  | fixed    |   0.85 |          |                 |
-| SGD   | L      | Interbank borrowing                    |          3000 |     1.2  | fixed    |   1    |          |                 |
+| SGD   | L      | Interbank borrowing                    |          3000 |     1.8  | fixed    |   1    |          |                 |
 | SGD   | L      | Senior unsecured bonds (fixed)         |          2000 |     2.5  | fixed    |   1    |          |                 |
 | SGD   | L      | Other non-rate-sensitive liabilities   |           500 |     0    | nonrate  |        |          |                 |
 | MYR   | A      | Cash & BNM SRR balances                |          2000 |     0    | nonrate  |        |          |                 |
@@ -81,13 +81,13 @@ Illustrative bank; not any real institution.
 | Period gap                                 | 11,283 |  5,352 | -4,965 | -10,242 | -2,988 |   -121 |    258 |    733 |     354 |  2,333 |          -2,000 |
 | Cumulative gap                             | 11,283 | 16,635 | 11,671 |   1,429 | -1,558 | -1,679 | -1,421 |   -688 |    -333 |  2,000 |               0 |
 
-## 12M NII sensitivity (S$m; base NII S$1,379m)
+## 12M NII sensitivity (S$m; base NII S$1,375m)
 
 |        |   SGD book |   MYR book (in SGD) |   Total |   % base NII |
 |:-------|-----------:|--------------------:|--------:|-------------:|
-| -200bp |     -331.3 |               -91.6 |  -422.9 |        -30.7 |
+| -200bp |     -331.3 |               -91.6 |  -422.9 |        -30.8 |
 | -100bp |     -134.6 |               -42.8 |  -177.4 |        -12.9 |
-| +100bp |      117.6 |                42.8 |   160.4 |         11.6 |
+| +100bp |      117.6 |                42.8 |   160.4 |         11.7 |
 | +200bp |      235.3 |                85.6 |   320.9 |         23.3 |
 
 ## House-view scenario
@@ -120,7 +120,7 @@ Illustrative bank; not any real institution.
 
 |     |   PV assets (local m) |   PV liabilities (local m) |   Duration assets (y) |   Duration liabilities (y) |   Convexity assets (y2) |   Convexity liabilities (y2) |   Duration gap (y) |   Dollar duration (SGD m) |   Dollar convexity (SGD m) |
 |:----|----------------------:|---------------------------:|----------------------:|---------------------------:|------------------------:|-----------------------------:|-------------------:|--------------------------:|---------------------------:|
-| SGD |               49305.4 |                    47469.8 |                  1.14 |                       2.04 |                    4.61 |                        10.04 |              -0.82 |                 -40445.8  |                    -249129 |
+| SGD |               49307.1 |                    47472   |                  1.14 |                       2.04 |                    4.61 |                        10.04 |              -0.82 |                 -40445.9  |                    -249129 |
 | MYR |               53359.6 |                    49300.1 |                  1.63 |                       1.27 |                   10.94 |                         4.96 |               0.46 |                   7577.75 |                     105523 |
 
 ## Behavioural: worst dEVE % T1 by retail core share shift (pp) and retail CASA core life (base: +0pp, 4.5y)
@@ -137,10 +137,10 @@ Illustrative bank; not any real institution.
 
 |                           |   dNII -200bp |   dNII +200bp |   -200bp % NII |
 |:--------------------------|--------------:|--------------:|---------------:|
-| SGD retail CASA beta 0.05 |        -422.9 |         352.1 |          -30.7 |
-| SGD retail CASA beta 0.15 |        -422.9 |         320.9 |          -30.7 |
-| SGD retail CASA beta 0.30 |        -422.9 |         274.1 |          -30.7 |
-| SGD retail CASA beta 0.50 |        -422.9 |         211.8 |          -30.7 |
+| SGD retail CASA beta 0.05 |        -422.9 |         352.1 |          -30.8 |
+| SGD retail CASA beta 0.15 |        -422.9 |         320.9 |          -30.8 |
+| SGD retail CASA beta 0.30 |        -422.9 |         274.1 |          -30.8 |
+| SGD retail CASA beta 0.50 |        -422.9 |         211.8 |          -30.8 |
 
 ## Behavioural: worst dEVE % T1 AFTER the S$6bn ladder, same grid (limit 12%)
 
@@ -165,25 +165,25 @@ Illustrative bank; not any real institution.
 
 |                              |   Notional (S$m) |   Worst dEVE % T1 | Worst scenario   |   Carry 12M (S$m) |   dNII -200bp % NII |   dNII +200bp % NII |   SGD PV01 (S$m/bp) |
 |:-----------------------------|-----------------:|------------------:|:-----------------|------------------:|--------------------:|--------------------:|--------------------:|
-| Unhedged                     |                0 |             14.37 | parallel_down    |              0    |              -30.67 |               23.27 |                4.04 |
-| A: EVE minimum (5Y only)     |             3000 |              9.81 | parallel_down    |              5.87 |              -26.22 |               18.85 |                2.74 |
-| B: Recommended ladder 3/5/7Y |             6000 |              5.26 | parallel_down    |             11.54 |              -21.81 |               14.47 |                1.45 |
-| C: Meets EVE and NII limits  |             7500 |              3.4  | steepener        |             14.42 |              -19.61 |               12.29 |                0.81 |
+| Unhedged                     |                0 |             14.37 | parallel_down    |              0    |              -30.77 |               23.34 |                4.04 |
+| A: EVE minimum (5Y only)     |             3000 |              9.81 | parallel_down    |              5.87 |              -26.3  |               18.91 |                2.74 |
+| B: Recommended ladder 3/5/7Y |             6000 |              5.26 | parallel_down    |             11.54 |              -21.88 |               14.52 |                1.45 |
+| C: Meets EVE and NII limits  |             7500 |              3.4  | steepener        |             14.42 |              -19.68 |               12.33 |                0.81 |
 
 ## Ladder notional scan (base-case limits: EVE 12% / target 10%, NII 20%; adverse CASA = core -20pp, life 3y)
 
 |   Notional (S$m) |   Worst dEVE % T1 |   dNII -200bp % NII |   dNII +200bp % NII |   Adverse CASA dEVE % T1 |   Grid cells > 12% |   Carry 12M (S$m) |
 |-----------------:|------------------:|--------------------:|--------------------:|-------------------------:|-------------------:|------------------:|
-|             3000 |               9.8 |               -26.2 |                18.9 |                      6.5 |                  1 |               5.8 |
-|             3750 |               8.7 |               -25.1 |                17.8 |                      7.3 |                  1 |               7.2 |
-|             4500 |               7.5 |               -24   |                16.7 |                      8.4 |                  1 |               8.7 |
-|             5250 |               6.4 |               -22.9 |                15.6 |                      9.4 |                  1 |              10.1 |
-|             6000 |               5.3 |               -21.8 |                14.5 |                     10.5 |                  1 |              11.5 |
-|             6750 |               4.1 |               -20.7 |                13.4 |                     11.5 |                  2 |              13   |
-|             7500 |               3.4 |               -19.6 |                12.3 |                     12.5 |                  4 |              14.4 |
-|             8250 |               3.4 |               -18.5 |                11.2 |                     13.6 |                  5 |              15.9 |
-|             9000 |               3.4 |               -17.4 |                10.1 |                     14.6 |                  5 |              17.3 |
-|             9750 |               3.4 |               -16.3 |                 9   |                     15.7 |                  7 |              18.7 |
+|             3000 |               9.8 |               -26.3 |                18.9 |                      6.5 |                  1 |               5.8 |
+|             3750 |               8.7 |               -25.2 |                17.8 |                      7.3 |                  1 |               7.2 |
+|             4500 |               7.5 |               -24.1 |                16.7 |                      8.4 |                  1 |               8.7 |
+|             5250 |               6.4 |               -23   |                15.6 |                      9.4 |                  1 |              10.1 |
+|             6000 |               5.3 |               -21.9 |                14.5 |                     10.5 |                  1 |              11.5 |
+|             6750 |               4.1 |               -20.8 |                13.4 |                     11.5 |                  2 |              13   |
+|             7500 |               3.4 |               -19.7 |                12.3 |                     12.5 |                  4 |              14.4 |
+|             8250 |               3.4 |               -18.6 |                11.2 |                     13.6 |                  5 |              15.9 |
+|             9000 |               3.4 |               -17.5 |                10.2 |                     14.6 |                  5 |              17.3 |
+|             9750 |               3.4 |               -16.4 |                 9.1 |                     15.7 |                  7 |              18.7 |
 |            10500 |               4.2 |               -15.3 |                 8   |                     16.7 |                  7 |              20.2 |
 |            11250 |               5.3 |               -14.2 |                 6.9 |                     17.8 |                  8 |              21.6 |
 |            12000 |               6.3 |               -13.1 |                 5.8 |                     18.8 |                 10 |              23.1 |
@@ -192,11 +192,11 @@ Illustrative bank; not any real institution.
 
 | Hedge                                |   Base worst dEVE % T1 |   Worst of 20 cases dEVE % T1 |   Cases > 12% |   dNII -200bp % NII |   Carry 12M (S$m) |
 |:-------------------------------------|-----------------------:|------------------------------:|--------------:|--------------------:|------------------:|
-| S$6bn equal 3/5/7Y (recommended)     |                   5.26 |                         14.27 |             1 |              -21.81 |             11.54 |
-| S$4.2bn equal 3/5/7Y (finer sizing)  |                   8    |                         11.79 |             0 |              -24.45 |              8.08 |
-| S$7.35bn equal 3/5/7Y (finer sizing) |                   3.4  |                         16.15 |             3 |              -19.83 |             14.13 |
-| S$7.5bn equal 3/5/7Y                 |                   3.4  |                         16.36 |             4 |              -19.61 |             14.42 |
-| S$0.5bn 2Y + S$7bn 3Y                |                   8.14 |                         11.94 |             0 |              -19.72 |              7.28 |
+| S$6bn equal 3/5/7Y (recommended)     |                   5.26 |                         14.27 |             1 |              -21.88 |             11.54 |
+| S$4.2bn equal 3/5/7Y (finer sizing)  |                   8    |                         11.79 |             0 |              -24.53 |              8.08 |
+| S$7.35bn equal 3/5/7Y (finer sizing) |                   3.4  |                         16.15 |             3 |              -19.9  |             14.13 |
+| S$7.5bn equal 3/5/7Y                 |                   3.4  |                         16.36 |             4 |              -19.68 |             14.42 |
+| S$0.5bn 2Y + S$7bn 3Y                |                   8.14 |                         11.94 |             0 |              -19.78 |              7.28 |
 
 ## Recommended hedge under alternative CASA behaviour
 
@@ -222,33 +222,33 @@ Illustrative bank; not any real institution.
 
 |        |   Before (SGD m) |   After (SGD m) |   Before % NII |   After % NII |
 |:-------|-----------------:|----------------:|---------------:|--------------:|
-| -200bp |           -422.9 |          -303.3 |          -30.7 |         -21.8 |
+| -200bp |           -422.9 |          -303.3 |          -30.8 |         -21.9 |
 | -100bp |           -177.4 |          -117.6 |          -12.9 |          -8.5 |
-| +100bp |            160.4 |           100.6 |           11.6 |           7.2 |
+| +100bp |            160.4 |           100.6 |           11.7 |           7.3 |
 | +200bp |            320.9 |           201.2 |           23.3 |          14.5 |
 
 ## Mix search: 363,128 receive-fixed mixes of 2Y/3Y/4Y/5Y/7Y/10Y (S$250m steps, up to S$12bn, up to 3 tenors); 664 meet the 10% EVE target, the 20% NII limit and 12% in all 20 cases. Ten with the lowest worst-of-20:
 
 | Mix                               |   Total (S$m) |   WAM (y) |   Base worst dEVE % T1 |   Worst of 20 cases % T1 |   Worst extended case % T1 |   dNII -200bp % NII |   Carry 12M (S$m) |
 |:----------------------------------|--------------:|----------:|-----------------------:|-------------------------:|---------------------------:|--------------------:|------------------:|
-| 6.75bn 2Y + 0.75bn 10Y            |          7500 |      2.8  |                   8.01 |                    11.81 |                      15.98 |               19.73 |              6.42 |
-| 6.75bn 2Y + 0.5bn 5Y + 0.5bn 10Y  |          7750 |      2.71 |                   8.04 |                    11.84 |                      16.01 |               19.37 |              6.46 |
-| 5.5bn 2Y + 1.75bn 3Y + 0.5bn 10Y  |          7750 |      2.74 |                   8.06 |                    11.86 |                      16.01 |               19.37 |              6.57 |
-| 6bn 2Y + 1bn 4Y + 0.5bn 10Y       |          7500 |      2.8  |                   8.06 |                    11.86 |                      16    |               19.72 |              6.66 |
-| 6.5bn 2Y + 0.75bn 4Y + 0.5bn 10Y  |          7750 |      2.71 |                   8.06 |                    11.86 |                      16    |               19.37 |              6.53 |
-| 6.25bn 2Y + 1.25bn 3Y + 0.5bn 10Y |          8000 |      2.66 |                   8.04 |                    11.86 |                      16.04 |               19.01 |              6.46 |
-| 7bn 2Y + 0.5bn 4Y + 0.5bn 10Y     |          8000 |      2.62 |                   8.06 |                    11.86 |                      16.01 |               19.01 |              6.4  |
-| 7.5bn 2Y + 0.25bn 4Y + 0.5bn 10Y  |          8250 |      2.55 |                   8.07 |                    11.86 |                      16.02 |               18.65 |              6.27 |
-| 8bn 2Y + 0.5bn 10Y                |          8500 |      2.47 |                   8.07 |                    11.86 |                      16.03 |               18.29 |              6.15 |
-| 7.5bn 2Y + 0.5bn 7Y + 0.25bn 10Y  |          8250 |      2.55 |                   8.06 |                    11.87 |                      16.04 |               18.65 |              6.34 |
+| 6.75bn 2Y + 0.75bn 10Y            |          7500 |      2.8  |                   8.01 |                    11.81 |                      15.98 |               19.79 |              6.42 |
+| 6.75bn 2Y + 0.5bn 5Y + 0.5bn 10Y  |          7750 |      2.71 |                   8.04 |                    11.84 |                      16.01 |               19.43 |              6.46 |
+| 5.5bn 2Y + 1.75bn 3Y + 0.5bn 10Y  |          7750 |      2.74 |                   8.06 |                    11.86 |                      16.01 |               19.43 |              6.57 |
+| 6bn 2Y + 1bn 4Y + 0.5bn 10Y       |          7500 |      2.8  |                   8.06 |                    11.86 |                      16    |               19.79 |              6.66 |
+| 6.5bn 2Y + 0.75bn 4Y + 0.5bn 10Y  |          7750 |      2.71 |                   8.06 |                    11.86 |                      16    |               19.43 |              6.53 |
+| 6.25bn 2Y + 1.25bn 3Y + 0.5bn 10Y |          8000 |      2.66 |                   8.04 |                    11.86 |                      16.04 |               19.07 |              6.46 |
+| 7bn 2Y + 0.5bn 4Y + 0.5bn 10Y     |          8000 |      2.62 |                   8.06 |                    11.86 |                      16.01 |               19.07 |              6.4  |
+| 7.5bn 2Y + 0.25bn 4Y + 0.5bn 10Y  |          8250 |      2.55 |                   8.07 |                    11.86 |                      16.02 |               18.71 |              6.27 |
+| 8bn 2Y + 0.5bn 10Y                |          8500 |      2.47 |                   8.07 |                    11.86 |                      16.03 |               18.35 |              6.15 |
+| 7.5bn 2Y + 0.5bn 7Y + 0.25bn 10Y  |          8250 |      2.55 |                   8.06 |                    11.87 |                      16.04 |               18.71 |              6.34 |
 
 ## Named mixes: limits, behaviour risk (extended = core -30 to -20pp with CASA life 1.5-2.5y, or core +10/+20pp at 5y), base worst dEVE after 12 months with no new trades, cost and collateral
 
 | Hedge                                           |   Total (S$m) |   Base worst dEVE % T1 |   Worst of 20 cases % T1 |   Worst extended case % T1 | Extended case         |   Base worst dEVE after 12M % T1 |   dNII -200bp % NII |   Carry 12M (S$m) |   Hedge PV01 (S$m/bp) |   Hedge MTM +50bp (S$m) |   Share maturing <= 2Y (%) |
 |:------------------------------------------------|--------------:|-----------------------:|-------------------------:|---------------------------:|:----------------------|---------------------------------:|--------------------:|------------------:|----------------------:|------------------------:|---------------------------:|
-| S$6bn 3/5/7Y ladder (recommended)               |          6000 |                   5.26 |                    14.27 |                      18.45 | core -30pp, life 1.5y |                             7.1  |              -21.81 |             11.54 |                  2.84 |                 -140.15 |                       0    |
-| S$7.5bn 3/5/7Y ladder (option C)                |          7500 |                   3.4  |                    16.36 |                      20.54 | core -30pp, life 1.5y |                             5.29 |              -19.61 |             14.42 |                  3.55 |                 -175.19 |                       0    |
-| S$0.5bn 2Y + S$7bn 3Y                           |          7500 |                   8.14 |                    11.94 |                      16.06 | core -30pp, life 1.5y |                            10.09 |              -19.72 |              7.28 |                  2.14 |                 -106.29 |                       6.67 |
-| S$4bn 2Y + S$2bn 3Y + S$1.5bn 5Y                |          7500 |                   8.03 |                    11.94 |                      16.12 | core -30pp, life 1.5y |                            10.23 |              -19.72 |              7.07 |                  2.08 |                 -103.36 |                      53.33 |
-| S$6.75bn 2Y + S$0.75bn 10Y (best in search)     |          7500 |                   8.01 |                    11.81 |                      15.98 | core -30pp, life 1.5y |                            10.25 |              -19.73 |              6.42 |                  2    |                  -98.92 |                      90    |
-| S$4bn 3/5Y (ladder with the 7Y tranche unwound) |          4000 |                   9.64 |                    13.43 |                      14.53 | core -30pp, life 1.5y |                            10.82 |              -24.77 |              5.92 |                  1.54 |                  -76.03 |                       0    |
+| S$6bn 3/5/7Y ladder (recommended)               |          6000 |                   5.26 |                    14.27 |                      18.45 | core -30pp, life 1.5y |                             7.1  |              -21.88 |             11.54 |                  2.84 |                 -140.15 |                       0    |
+| S$7.5bn 3/5/7Y ladder (option C)                |          7500 |                   3.4  |                    16.36 |                      20.54 | core -30pp, life 1.5y |                             5.29 |              -19.68 |             14.42 |                  3.55 |                 -175.19 |                       0    |
+| S$0.5bn 2Y + S$7bn 3Y                           |          7500 |                   8.14 |                    11.94 |                      16.06 | core -30pp, life 1.5y |                            10.09 |              -19.78 |              7.28 |                  2.14 |                 -106.29 |                       6.67 |
+| S$4bn 2Y + S$2bn 3Y + S$1.5bn 5Y                |          7500 |                   8.03 |                    11.94 |                      16.12 | core -30pp, life 1.5y |                            10.23 |              -19.78 |              7.07 |                  2.08 |                 -103.36 |                      53.33 |
+| S$6.75bn 2Y + S$0.75bn 10Y (best in search)     |          7500 |                   8.01 |                    11.81 |                      15.98 | core -30pp, life 1.5y |                            10.25 |              -19.79 |              6.42 |                  2    |                  -98.92 |                      90    |
+| S$4bn 3/5Y (ladder with the 7Y tranche unwound) |          4000 |                   9.64 |                    13.43 |                      14.53 | core -30pp, life 1.5y |                            10.82 |              -24.86 |              5.92 |                  1.54 |                  -76.03 |                       0    |

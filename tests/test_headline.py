@@ -11,11 +11,11 @@ EXPECTED = {
     "worst_eve_scenario": "parallel_down",
     "worst_eve_pct_t1": 14.4,
     "post_worst_eve_pct_t1": 5.3,
-    "nii_m200_pct": -30.7,
+    "nii_m200_pct": -30.8,
     "nii_p200_pct": 23.3,
-    "post_nii_m200_pct": -21.8,
+    "post_nii_m200_pct": -21.9,
     "hedge_carry_12m_sgd_m": 11.5,
-    "base_nii_sgd_m": 1379.1,
+    "base_nii_sgd_m": 1374.6,
     "worst_eve_sgd_m": 747.4,
     "post_nii_p200_pct": 14.5,
     "sgd_pv01_before": 4.04,
@@ -37,7 +37,7 @@ EXPECTED = {
     "nii_p200_sgd_beta050_sgd_m": 211.8,
     "house_view_dnii_sgd_m": 40.1,
     "worst_eve_pct_t1_zero_floor": 14.4,
-    "nii_reg_parallel_up_pct": 21.1,
+    "nii_reg_parallel_up_pct": 21.2,
     "nii_reg_parallel_down_pct": -26.2,
     "option_c_grid_cells_above_limit": 4,
     "post_worst_eve_scenario": "parallel_down",
@@ -113,14 +113,16 @@ def test_nii_excess_and_package_tilt():
     """Added 16 Dec 2026. The NII excess left by the S$6bn ladder, and why tilting origination to fixed
     packages is not the remedy: it lowers base NII and breaks the EVE limit in 2 of 20 behaviour cases."""
     h = _headline()
-    assert h["post_nii_m200_excess_sgd_m"] == 25.1
+    assert h["post_nii_m200_excess_sgd_m"] == 26.0
     for k in ("package_tilt_at_client_rate", "package_tilt_at_ftp"):
         t = h[k]
-        assert 1800 <= t["shift_sgd_m"] <= 1900
+        assert 1850 <= t["shift_sgd_m"] <= 1950
         assert t["base_nii_change_sgd_m"] < 0
-        assert t["grid_cells_above_limit"] == 2 and t["grid_max_pct_t1"] == 15.1
-    assert h["package_tilt_at_client_rate"]["base_nii_change_sgd_m"] == -7.5
-    assert h["package_tilt_at_ftp"]["base_nii_change_sgd_m"] == -5.4
+        assert t["grid_cells_above_limit"] == 2
+    assert h["package_tilt_at_client_rate"]["grid_max_pct_t1"] == 15.2
+    assert h["package_tilt_at_ftp"]["grid_max_pct_t1"] == 15.1
+    assert h["package_tilt_at_client_rate"]["base_nii_change_sgd_m"] == -7.8
+    assert h["package_tilt_at_ftp"]["base_nii_change_sgd_m"] == -5.6
 
 
 def test_maturity_mix_check():
@@ -128,9 +130,9 @@ def test_maturity_mix_check():
     from irrbb.run import book, mix_check
     m = mix_check(book()).set_index("Hedge")
     rec, alt = m.loc["S$6bn equal 3/5/7Y (recommended)"], m.loc["S$0.5bn 2Y + S$7bn 3Y"]
-    assert rec["Cases > 12%"] == 1 and rec["dNII -200bp % NII"] == pytest.approx(-21.81, abs=0.01)
+    assert rec["Cases > 12%"] == 1 and rec["dNII -200bp % NII"] == pytest.approx(-21.88, abs=0.01)
     assert alt["Cases > 12%"] == 0 and alt["Worst of 20 cases dEVE % T1"] == pytest.approx(11.94, abs=0.01)
-    assert alt["dNII -200bp % NII"] == pytest.approx(-19.72, abs=0.01)
+    assert alt["dNII -200bp % NII"] == pytest.approx(-19.78, abs=0.01)
     assert alt["Base worst dEVE % T1"] == pytest.approx(8.14, abs=0.01)
     assert alt["Carry 12M (S$m)"] == pytest.approx(7.28, abs=0.01) and rec["Carry 12M (S$m)"] == pytest.approx(11.54, abs=0.01)
 
@@ -153,6 +155,6 @@ def test_sizing_increment_changes_feasibility():
     large = m.loc["S$7.35bn equal 3/5/7Y (finer sizing)"]
     assert small["Cases > 12%"] == 0
     assert small["Worst of 20 cases dEVE % T1"] == pytest.approx(11.79, abs=.005)
-    assert small["dNII -200bp % NII"] == pytest.approx(-24.45, abs=.005)
+    assert small["dNII -200bp % NII"] == pytest.approx(-24.53, abs=.005)
     assert large["Cases > 12%"] == 3
-    assert large["dNII -200bp % NII"] == pytest.approx(-19.83, abs=.005)
+    assert large["dNII -200bp % NII"] == pytest.approx(-19.90, abs=.005)

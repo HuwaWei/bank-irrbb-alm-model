@@ -64,7 +64,7 @@ class Position:
 SGD_BOOK = [
     # Assets
     Position("Cash & MAS reserve balances", "SGD", "A", 2_000, 0.0, "nonrate"),
-    Position("Interbank placements", "SGD", "A", 3_000, 0.0130, "fixed", spread(0, 0.25, 6), market_rate=True),
+    Position("Interbank placements", "SGD", "A", 3_000, 0.0175, "fixed", spread(0, 0.25, 6), market_rate=True),
     Position("HQLA: MAS bills / T-bills", "SGD", "A", 2_000, 0.0187, "fixed", spread(0, 0.5, 6), market_rate=True),
     Position("HQLA: SGS bonds (FVOCI)", "SGD", "A", 6_000, 0.0185, "fixed",
              ladder([(1, 3, 0.30), (3, 5, 0.30), (5, 10, 0.40)]), market_rate=True),
@@ -81,7 +81,7 @@ SGD_BOOK = [
     Position("CASA: wholesale operational", "SGD", "L", 5_000, 0.0040, "nmd", beta=0.60,
              core_pct=0.40, core_life=2.0, nmd_category="wholesale"),
     Position("Fixed deposits", "SGD", "L", 13_000, 0.0150, "fixed", ladder([(0, 1, 0.9), (1, 2, 0.1)]), beta=0.85),
-    Position("Interbank borrowing", "SGD", "L", 3_000, 0.0120, "fixed", spread(0, 0.25, 6), market_rate=True),
+    Position("Interbank borrowing", "SGD", "L", 3_000, 0.0180, "fixed", spread(0, 0.25, 6), market_rate=True),
     Position("Senior unsecured bonds (fixed)", "SGD", "L", 2_000, 0.0250, "fixed", spread(3, 5, 4), market_rate=True),
     Position("Other non-rate-sensitive liabilities", "SGD", "L", 500, 0.0, "nonrate"),
 ]
