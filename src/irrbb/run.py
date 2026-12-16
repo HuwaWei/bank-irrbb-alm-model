@@ -120,6 +120,7 @@ def notional_scan(pos) -> pd.DataFrame:
 
 
 ALT_MIX = ((2, 500.0), (3, 7000.0))   # S$0.5bn 2Y + S$7bn 3Y receive-fixed, a shorter mix that passes both limits
+LADDER_MIX = "2bn 3Y + 2bn 5Y + 2bn 7Y"   # the recommended S$6bn ladder as the search names it
 
 
 def _grid(pos):
@@ -231,6 +232,27 @@ def hedge_search_results(pos) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
             "S$4bn 3/5Y (ladder with the 7Y tranche unwound)"]))[1], 2),
         "linear_shortcut_check": [round(x, 6) for x in hs.check_linear(pricer, ALT_MIX)],
     }
+    # Criteria 1 and 2 (pass/fail), then the trade-off the ranking has to make.
+    lad = df[df["Mix"] == LADDER_MIX].iloc[0]
+    tgt = df[hs.meets_target(df)]
+    ok_aged = ok[ok["Base worst dEVE after 12M % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1]
+    same_nii = tgt[tgt["dNII -200bp % NII"] <= lad["dNII -200bp % NII"]].sort_values("Worst of 20 cases % T1")
+    same_nii_aged = same_nii[same_nii["Base worst dEVE after 12M % T1"] <= lad["Base worst dEVE after 12M % T1"]]
+    summary.update({
+        "mixes_meeting_criteria_1_2": int(len(tgt)),
+        "passing_still_within_target_after_12m": int(len(ok_aged)),
+        "passing_still_within_target_after_12m_mixes": ok_aged["Mix"].tolist(),
+        "passing_after_12m_min_pct_t1": round(float(ok["Base worst dEVE after 12M % T1"].min()), 2),
+        "ladder_after_12m_pct_t1": round(float(lad["Base worst dEVE after 12M % T1"]), 2),
+        "best_worst_of_20_at_ladder_nii": {
+            "mix": same_nii.iloc[0]["Mix"],
+            "worst_of_20_pct_t1": round(float(same_nii.iloc[0]["Worst of 20 cases % T1"]), 2),
+            "dnii_minus200_pct": round(float(same_nii.iloc[0]["dNII -200bp % NII"]), 2),
+            "after_12m_pct_t1": round(float(same_nii.iloc[0]["Base worst dEVE after 12M % T1"]), 2)},
+        "best_worst_of_20_at_ladder_nii_and_12m_headroom": {
+            "mix": same_nii_aged.iloc[0]["Mix"],
+            "worst_of_20_pct_t1": round(float(same_nii_aged.iloc[0]["Worst of 20 cases % T1"]), 2)},
+    })
     return summary, ok, cmp_
 
 

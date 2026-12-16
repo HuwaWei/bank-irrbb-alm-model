@@ -55,10 +55,12 @@ class Pricer:
         self.grid = [np.array(x) for x in zip(*[_eve_vec(flex(pos, dc, l)) for dc, l in GRID])]
         self.ext = [np.array(x) for x in zip(*[_eve_vec(flex(pos, dc, l)) for dc, l in EXTENDED])]
         self.nii0, self.dnii0 = e.base_nii(pos), e.delta_nii(pos, -200)
-        self.u_eve, self.u_nii, self.u_dnii = {}, {}, {}
+        self.u_eve, self.u_nii, self.u_dnii, self.u_aged = {}, {}, {}, {}
         for t in tenors:
             legs = hd.swap_legs("SGD", unit, t, "receive")
             self.u_eve[t] = _eve_vec(legs)[0]
+            aged = aged_legs(((t, unit),), 1.0)
+            self.u_aged[t] = _eve_vec(aged)[0] if aged else np.zeros_like(self.u_eve[t])
             self.u_nii[t], self.u_dnii[t] = e.base_nii(legs), e.delta_nii(legs, -200)
 
     def evaluate(self, tenors, units: np.ndarray) -> pd.DataFrame:
@@ -66,6 +68,8 @@ class Pricer:
         units = np.atleast_2d(units)
         H = sum(units[:, [i]] * self.u_eve[t] for i, t in enumerate(tenors))      # (n, 6) SGD dEVE of hedge
         base = _worst(self.base[0] + H, self.base[1])
+        Ha = sum(units[:, [i]] * self.u_aged[t] for i, t in enumerate(tenors))    # same swaps 12 months on
+        aged = _worst(self.base[0] + Ha, self.base[1])
         grid = _worst(self.grid[0][None] + H[:, None, :], self.grid[1][None]).max(1)
         ext = _worst(self.ext[0][None] + H[:, None, :], self.ext[1][None]).max(1)
         b = self.nii0 + sum(units[:, i] * self.u_nii[t] for i, t in enumerate(tenors))
@@ -76,7 +80,8 @@ class Pricer:
             "Mix": [" + ".join(f"{u * self.unit / 1000:g}bn {t}Y" for t, u in zip(tenors, row) if u) for row in units],
             "Total (S$m)": tot, "WAM (y)": wam, "Base worst dEVE % T1": base,
             "Worst of 20 cases % T1": grid, "Worst extended case % T1": ext,
-            "dNII -200bp % NII": -100 * d / b, "Carry 12M (S$m)": b - self.nii0})
+            "dNII -200bp % NII": -100 * d / b, "Carry 12M (S$m)": b - self.nii0,
+            "Base worst dEVE after 12M % T1": aged})
 
 
 def search(pricer: Pricer, max_total: float = MAX_TOTAL, max_legs: int = MAX_LEGS) -> pd.DataFrame:
@@ -95,6 +100,12 @@ def passes(df: pd.DataFrame) -> pd.Series:
     return ((df["Base worst dEVE % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1)
             & (df["dNII -200bp % NII"] <= mk.NII_LIMIT_PCT)
             & (df["Worst of 20 cases % T1"] <= mk.EVE_LIMIT_PCT_T1))
+
+
+def meets_target(df: pd.DataFrame) -> pd.Series:
+    """Criteria 1 and 2: base EVE within the 10% hedge target today and 12 months later with no new trades."""
+    return ((df["Base worst dEVE % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1)
+            & (df["Base worst dEVE after 12M % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1))
 
 
 def aged_legs(mix, years: float) -> list:

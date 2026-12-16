@@ -8,7 +8,7 @@
 
 **Recommendation.** Under base deposit assumptions, S$6bn of receive-fixed SORA swaps split equally across three, five and seven years reduces the largest EVE loss across the six regulatory shocks from 14.4% to 5.3% of Tier 1 capital. A 200 bp cut still reduces NII by 21.9%, leaving a S$26.0m excess over the 20% limit. The proposal requires a temporary exception and monthly monitoring.
 
-**Why not a mix that meets both limits?** I searched 363,128 receive-fixed mixes (2, 3, 4, 5, 7 and 10 years, up to three tenors, S$250m steps, up to S$12bn). 664 meet the 10% EVE target, the 20% NII limit and the 12% EVE limit in all 20 deposit scenarios, but none by more than 0.19 percentage points (best: S$6.75bn 2Y + S$0.75bn 10Y, worst case 11.81%). All of them have an average maturity under three years. The three I aged by 12 months with no new trades drift from about 8% to 10.1–10.3% of Tier 1, against 5.3% to 7.1% for the ladder. The ladder keeps much more EVE headroom for a year, at the cost of a temporary NII exception and one deposit scenario (two-year life, core −20pp) at 14.3%. Unwinding the 7Y tranche would bring that scenario to 10.4%. If ALCO will not grant an NII exception, the shorter S$0.5bn 2Y + S$7bn 3Y mix is the better choice, with a plan to re-hedge within a year. Market inputs are dated 10–11 December 2026.
+**Why not a mix that meets both limits?** I searched 363,128 receive-fixed mixes (2, 3, 4, 5, 7 and 10 years, up to three tenors, S$250m steps, up to S$12bn). 664 meet the 10% EVE target, the 20% NII limit and the 12% EVE limit in all 20 deposit scenarios, but none by more than 0.19 percentage points (best: S$6.75bn 2Y + S$0.75bn 10Y, worst case 11.81%). All of them have an average maturity under three years. Aged 12 months with no new trades, only one of the 664 is still within the 10% target, at 10.0% of Tier 1, against 5.3% to 7.1% for the ladder. Mixes built on 2Y swaps can match the ladder's NII cost and keep all 20 deposit scenarios within 12%, but they sit at 9.8% after a year. The ladder keeps much more EVE headroom for a year, at the cost of a temporary NII exception and one deposit scenario (two-year life, core −20pp) at 14.3%. Unwinding the 7Y tranche would bring that scenario to 10.4%. If ALCO will not grant an NII exception, the shorter S$0.5bn 2Y + S$7bn 3Y mix is the better choice, with a plan to re-hedge within a year. Market inputs are dated 10–11 December 2026.
 
 > **Disclaimer.** An illustrative exercise for information only. It is not investment, risk-management or regulatory advice, and the bank, its balance sheet and its limits are hypothetical. Figures are as of the dates shown.
 
@@ -107,12 +107,12 @@ The negative SGD duration gap is the liability-long position behind the parallel
 
 ## How the hedge was chosen
 
-Criteria 1 and 2 are pass/fail. Criteria 3 to 5 rank the hedges that pass.
+Criteria 1 and 2 are pass/fail. Criteria 3 to 5 rank the hedges that pass, and they pull in different directions, so the ranking is a stated trade-off rather than a strict order.
 
 1. **Base-case EVE within the 10% hedge target.** EVE is the regulatory measure, with the 12% ALCO limit and MAS's 15% outlier test above the target.
 2. **Still within 10% after 12 months with no new trades**, curve and balance sheet unchanged, so the hedge does not need topping up within the year.
 3. **Robustness to deposit behaviour.** Lowest worst EVE across the 20-case grid, then across harsher cases outside it (core −30 to −20pp with a CASA life of 1.5–2.5 years, or core +10/+20pp at 5 years).
-4. **NII under −200bp within 20%.** It is a 12-month earnings limit, so a temporary, monitored exception is acceptable when criteria 1–3 favour the hedge.
+4. **NII under −200bp within 20%.** It is a 12-month earnings limit, so a temporary, monitored exception is acceptable.
 5. **Cost:** carry, and collateral on a 50bp adverse move.
 
 | Hedge (receive fixed, S$m) | Base EVE % T1 | After 12M | Worst of 20 | Worst outside grid | NII −200bp | Carry 12M | MTM +50bp |
@@ -126,7 +126,13 @@ Criteria 1 and 2 are pass/fail. Criteria 3 to 5 rank the hedges that pass.
 
 Source: [`outputs/hedge_compare.csv`](outputs/hedge_compare.csv). The worst case outside the grid is core −30pp with a 1.5-year CASA life for every hedge. There, every hedge in the table except the unwound ladder exceeds the 15% outlier test, so in that state the answer is a smaller hedge, not a different mix. The receive-fixed position itself loses when deposits run off fast and rates rise.
 
-Only the two 3/5/7Y ladders pass criteria 1 and 2. Of those, the S$6bn ladder is more robust to deposit behaviour (14.3% against 16.4% in the worst grid case), so it is the recommendation despite its NII excess. The mixes that pass every limit today miss criterion 2 narrowly (10.1–10.3% after a year) and leave at most 0.19pp of headroom in the grid. The 10% target is ALCO's own buffer, not a limit, so if ALCO treats the NII limit as binding, the S$0.5bn 2Y + S$7bn 3Y mix is the fallback, with a plan to re-hedge within the year. **Trigger:** if the quarterly re-estimate puts the transactional CASA life below 3 years or the core share down by more than 10pp, ALCO should reconsider the 7Y tranche. Without it the 2-year corner falls from 14.3% to 10.4%, but the grid's worst case is still 13.4% (5-year life, core +5pp), above the 12% limit, and the NII loss rises to 24.9%. The search uses the linearity of ΔEVE and ΔNII in swap notional; [`hedge_search.py`](src/irrbb/hedge_search.py) checks the shortcut against the full engine.
+Criteria 1 and 2 leave 294,648 of the 363,128 mixes, so the ranking decides, and it is a trade-off between staying power and robustness to deposit behaviour:
+
+- **Mixes built on 2Y swaps are more robust today but wear off within the year.** At the ladder's NII cost, S$5bn 2Y + S$0.25bn 4Y + S$1bn 10Y keeps all 20 behaviour cases within the 12% limit (worst 11.8% against the ladder's 14.3%), but after 12 months it sits at 9.8% of Tier 1, 0.2pp inside the 10% target, and most of it matures in 2027–28.
+- **The ladder keeps 2.9pp of headroom after a year** (7.1%) and earns the most carry (S$11.5m). Among mixes that keep that headroom at no greater NII cost, none lowers the worst behaviour case by more than 0.23pp (best 14.0%).
+- **Of the 664 mixes that pass every limit today, only one** (S$1.25bn 2Y + S$6bn 3Y + S$0.25bn 7Y) is still within the 10% target after a year, at 10.0%, and it has 0.01pp of headroom in the grid.
+
+The S$6bn ladder is the recommendation because it gives the most room over the year and the most carry. Its cost is a worst behaviour case of 14.3%, above the 12% limit, which the quarterly CASA trigger below is there to catch. The 10% target is ALCO's own buffer, not a limit, so if ALCO treats the NII limit as binding, the S$0.5bn 2Y + S$7bn 3Y mix is the fallback, with a plan to re-hedge within the year. Figures: [`outputs/hedge_search.json`](outputs/hedge_search.json). **Trigger:** if the quarterly re-estimate puts the transactional CASA life below 3 years or the core share down by more than 10pp, ALCO should reconsider the 7Y tranche. Without it the 2-year corner falls from 14.3% to 10.4%, but the grid's worst case is still 13.4% (5-year life, core +5pp), above the 12% limit, and the NII loss rises to 24.9%. The search uses the linearity of ΔEVE and ΔNII in swap notional; [`hedge_search.py`](src/irrbb/hedge_search.py) checks the shortcut against the full engine.
 
 ## Assumptions and limitations
 

@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 from irrbb import bootstrap as bt
+from irrbb import engine as e
 from irrbb import hedge_search as hs
 from irrbb import market as mk
 from irrbb.run import COMPARE_MIXES, book, hedge_search_results
@@ -83,3 +84,28 @@ def test_named_mix_comparison(results):
 def test_aged_swaps_drop_matured_legs():
     legs = hs.aged_legs(((2, 1000.0), (3, 1000.0)), 2.0)
     assert len(legs) == 2 and legs[0].profile == [(1.0, 1.0)]
+
+
+def test_aged_column_matches_full_engine():
+    """The search's 12-month figure equals the full engine on the aged swaps (ladder and the short mix)."""
+    p = hs.Pricer(book())
+    for mix in (((3, 2000.0), (5, 2000.0), (7, 2000.0)), ((2, 500.0), (3, 7000.0))):
+        tens = tuple(t for t, _ in mix)
+        units = np.array([[n / p.unit for _, n in mix]])
+        fast = p.evaluate(tens, units)["Base worst dEVE after 12M % T1"].iloc[0]
+        full = e.worst_eve(book() + hs.aged_legs(mix, 1.0))[1]
+        assert fast == pytest.approx(full, abs=1e-9)
+
+
+def test_ranking_trade_off(results):
+    """Criteria 1 and 2 leave many mixes, so the ranking decides; the figures the README quotes."""
+    s = results[0]
+    assert s["mixes_meeting_criteria_1_2"] == 294648
+    assert s["passing_still_within_target_after_12m"] == 1
+    assert s["passing_still_within_target_after_12m_mixes"] == ["1.25bn 2Y + 6bn 3Y + 0.25bn 7Y"]
+    assert s["ladder_after_12m_pct_t1"] == pytest.approx(7.10, abs=0.005)
+    b = s["best_worst_of_20_at_ladder_nii"]
+    assert b["mix"] == "5bn 2Y + 0.25bn 4Y + 1bn 10Y"
+    assert b["worst_of_20_pct_t1"] == pytest.approx(11.76, abs=0.005)
+    assert b["after_12m_pct_t1"] == pytest.approx(9.84, abs=0.005)
+    assert s["best_worst_of_20_at_ladder_nii_and_12m_headroom"]["worst_of_20_pct_t1"] == pytest.approx(14.04, abs=0.005)

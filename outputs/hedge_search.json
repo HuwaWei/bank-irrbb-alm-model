@@ -24,5 +24,22 @@
   "linear_shortcut_check": [
     8.143576,
     8.143576
-  ]
+  ],
+  "mixes_meeting_criteria_1_2": 294648,
+  "passing_still_within_target_after_12m": 1,
+  "passing_still_within_target_after_12m_mixes": [
+    "1.25bn 2Y + 6bn 3Y + 0.25bn 7Y"
+  ],
+  "passing_after_12m_min_pct_t1": 10.0,
+  "ladder_after_12m_pct_t1": 7.1,
+  "best_worst_of_20_at_ladder_nii": {
+    "mix": "5bn 2Y + 0.25bn 4Y + 1bn 10Y",
+    "worst_of_20_pct_t1": 11.76,
+    "dnii_minus200_pct": 21.59,
+    "after_12m_pct_t1": 9.84
+  },
+  "best_worst_of_20_at_ladder_nii_and_12m_headroom": {
+    "mix": "3bn 2Y + 1.25bn 3Y + 2bn 10Y",
+    "worst_of_20_pct_t1": 14.04
+  }
 }
