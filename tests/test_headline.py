@@ -117,3 +117,22 @@ def test_nii_excess_and_package_tilt():
         assert t["grid_cells_above_limit"] == 2 and t["grid_max_pct_t1"] == 15.1
     assert h["package_tilt_at_client_rate"]["base_nii_change_sgd_m"] == -7.5
     assert h["package_tilt_at_ftp"]["base_nii_change_sgd_m"] == -5.4
+
+
+def test_maturity_mix_check():
+    # the notional scan covers equal 3/5/7Y ladders only; a shorter mix passes every grid case, at a cost
+    from irrbb.run import book, mix_check
+    m = mix_check(book()).set_index("Hedge")
+    rec, alt = m.loc["S$6bn equal 3/5/7Y (recommended)"], m.loc["S$0.5bn 2Y + S$7bn 3Y"]
+    assert rec["Cases > 12%"] == 1 and rec["dNII -200bp % NII"] == pytest.approx(-21.81, abs=0.01)
+    assert alt["Cases > 12%"] == 0 and alt["Worst of 20 cases dEVE % T1"] == pytest.approx(11.94, abs=0.01)
+    assert alt["dNII -200bp % NII"] == pytest.approx(-19.72, abs=0.01)
+    assert alt["Base worst dEVE % T1"] == pytest.approx(8.14, abs=0.01)
+    assert alt["Carry 12M (S$m)"] == pytest.approx(7.28, abs=0.01) and rec["Carry 12M (S$m)"] == pytest.approx(11.54, abs=0.01)
+
+
+def test_new_swap_value_near_zero():
+    from irrbb import engine as e, hedge as hd
+    for t in (3, 5, 7):
+        assert abs(e.pv_exact(hd.swap_legs("SGD", 1000, t, "receive"), "SGD")) < 0.2
+    assert e.pv_exact(hd.swap_legs("SGD", 1000, 5, "receive"), "SGD") == pytest.approx(-0.053, abs=0.001)

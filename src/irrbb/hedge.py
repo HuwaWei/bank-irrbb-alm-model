@@ -14,7 +14,8 @@ def swap_legs(ccy: str, notional: float, tenor: float, direction: str) -> list[P
     """IRS as two balance-sheet-equivalent legs.
 
     receive-fixed = long a fixed-rate asset (quarterly coupons to `tenor`)
-                    + short a floating liability resetting quarterly.
+                    + short a floating liability: SGD compounds daily SORA in arrears (reprices from the
+                      next fixing); MYR resets quarterly on a 3M rate fixed in advance.
     pay-fixed     = the reverse.
     """
     # SGD: a SORA OIS executed on 10 Dec 2026, fixed at the quoted OIS rate (market.SORA_OIS). The float leg

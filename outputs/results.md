@@ -188,6 +188,14 @@ Illustrative bank; not any real institution.
 |            11250 |               5.3 |               -14.2 |                 6.9 |                     17.8 |                  8 |              21.6 |
 |            12000 |               6.3 |               -13.1 |                 5.8 |                     18.8 |                 10 |              23.1 |
 
+## Maturity mix check: equal ladders vs a shorter 2Y/3Y mix, same 20-case grid
+
+| Hedge                            |   Base worst dEVE % T1 |   Worst of 20 cases dEVE % T1 |   Cases > 12% |   dNII -200bp % NII |   Carry 12M (S$m) |
+|:---------------------------------|-----------------------:|------------------------------:|--------------:|--------------------:|------------------:|
+| S$6bn equal 3/5/7Y (recommended) |                   5.26 |                         14.27 |             1 |              -21.81 |             11.54 |
+| S$7.5bn equal 3/5/7Y             |                   3.4  |                         16.36 |             4 |              -19.61 |             14.42 |
+| S$0.5bn 2Y + S$7bn 3Y            |                   8.14 |                         11.94 |             0 |              -19.72 |              7.28 |
+
 ## Recommended hedge under alternative CASA behaviour
 
 |                                  |   Unhedged worst % T1 | Unhedged scenario   |   Hedged worst % T1 | Hedged scenario   |

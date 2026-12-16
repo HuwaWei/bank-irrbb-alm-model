@@ -117,6 +117,36 @@ def notional_scan(pos) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+ALT_MIX = ((2, 500.0), (3, 7000.0))   # S$0.5bn 2Y + S$7bn 3Y receive-fixed, a shorter mix found in review
+
+
+def _grid(pos):
+    return [bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=dc), core_life=life, categories=("retail_tx",))
+            for life in (2.0, 3.0, 4.0, 4.5, 5.0) for dc in (-0.20, -0.10, 0.0, 0.05)]
+
+
+def mix_check(pos) -> pd.DataFrame:
+    """Recommended equal 3/5/7Y S$6bn ladder vs S$7.5bn and a shorter 2Y/3Y mix, on the same 20-case grid.
+
+    The notional scan only searches equal 3/5/7Y ladders, so it cannot show that no hedge passes every case:
+    this table shows one that does on this grid, and what it gives up.
+    """
+    grid, nii0 = _grid(pos), e.base_nii(pos)
+    mixes = {"S$6bn equal 3/5/7Y (recommended)": hd.ladder_legs("SGD", 6000.0, PROGRAMME_TENORS),
+             "S$7.5bn equal 3/5/7Y": hd.ladder_legs("SGD", 7500.0, PROGRAMME_TENORS),
+             "S$0.5bn 2Y + S$7bn 3Y": [leg for t, n in ALT_MIX for leg in hd.swap_legs("SGD", n, t, "receive")]}
+    rows = []
+    for name, legs in mixes.items():
+        h = pos + legs
+        b = e.base_nii(h)
+        cells = [e.worst_eve(g + legs)[1] for g in grid]
+        rows.append({"Hedge": name, "Base worst dEVE % T1": e.worst_eve(h)[1],
+                     "Worst of 20 cases dEVE % T1": max(cells),
+                     "Cases > 12%": int(sum(w > mk.EVE_LIMIT_PCT_T1 for w in cells)),
+                     "dNII -200bp % NII": 100 * e.delta_nii(h, -200) / b, "Carry 12M (S$m)": b - nii0})
+    return pd.DataFrame(rows)
+
+
 def hedge_robustness(pos, legs) -> pd.DataFrame:
     """Worst dEVE %T1 with and without the recommended hedge if behaviour is wrong."""
     cases = {
@@ -363,6 +393,9 @@ def main() -> None:
     sc = notional_scan(pos); csv(sc, "hedge_notional_scan.csv", index=False)
     sections.append(("Ladder notional scan (base-case limits: EVE 12% / target 10%, NII 20%; "
                      "adverse CASA = core -20pp, life 3y)", sc.to_markdown(index=False)))
+    mc = mix_check(pos); csv(mc, "hedge_mix_check.csv", index=False)
+    sections.append(("Maturity mix check: equal ladders vs a shorter 2Y/3Y mix, same 20-case grid",
+                     mc.round(2).to_markdown(index=False)))
     hr = hedge_robustness(pos, legs); csv(hr, "hedge_robustness.csv")
     sections.append(("Recommended hedge under alternative CASA behaviour", md(hr)))
     ba = hd.before_after(pos, legs)
