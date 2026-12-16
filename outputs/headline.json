@@ -1,4 +1,11 @@
 {
+  "bootstrap_sgd_max_abs_diff_bp": 2.3,
+  "bootstrap_myr_max_abs_diff_bp": 10.6,
+  "bootstrap_myr_max_abs_diff_to_10y_bp": 2.3,
+  "worst_eve_pct_t1_bootstrapped": 14.39,
+  "post_worst_eve_pct_t1_bootstrapped": 5.27,
+  "worst_eve_pct_t1_unrounded": 14.37,
+  "post_worst_eve_pct_t1_unrounded": 5.26,
   "total_assets_sgd_m": 71544,
   "base_nii_sgd_m": 1379.1,
   "worst_eve_scenario": "parallel_down",

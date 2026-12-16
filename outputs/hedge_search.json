@@ -1,0 +1,28 @@
+{
+  "tenors": [
+    2,
+    3,
+    4,
+    5,
+    7,
+    10
+  ],
+  "step_sgd_m": 250.0,
+  "max_total_sgd_m": 12000.0,
+  "max_tenors_per_mix": 3,
+  "mixes_tested": 363128,
+  "mixes_passing": 664,
+  "passing_worst_of_20_min_pct_t1": 11.81,
+  "passing_worst_of_20_max_pct_t1": 12.0,
+  "passing_wam_max_y": 2.97,
+  "passing_extended_min_pct_t1": 15.87,
+  "best_passing_mix": "6.75bn 2Y + 0.75bn 10Y",
+  "lowest_worst_of_20_ignoring_nii_pct_t1": 11.67,
+  "corner_case": "core -20pp, CASA life 2y",
+  "corner_ladder_pct_t1": 14.27,
+  "corner_without_7y_pct_t1": 10.36,
+  "linear_shortcut_check": [
+    8.143547,
+    8.143547
+  ]
+}

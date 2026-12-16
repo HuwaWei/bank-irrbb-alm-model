@@ -4,6 +4,10 @@ import pytest
 from irrbb.run import headline
 
 EXPECTED = {
+    "bootstrap_sgd_max_abs_diff_bp": 2.3,
+    "bootstrap_myr_max_abs_diff_bp": 10.6,
+    "worst_eve_pct_t1_bootstrapped": 14.39,
+    "post_worst_eve_pct_t1_bootstrapped": 5.27,
     "worst_eve_scenario": "parallel_down",
     "worst_eve_pct_t1": 14.4,
     "post_worst_eve_pct_t1": 5.3,

@@ -65,7 +65,8 @@ SGDMYR = 3.21433  # MYR per 1 SGD (Twelve Data, 11 Dec 2026); translates the MYR
 #      BNM FMIP YTM matrix, 10 Dec 2026); 1Y-30Y from the BNM FMIP MGS YTM matrix, end of day 10 Dec 2026:
 #      1Y 3.05, 2Y 3.24, 3Y 3.35, 5Y 3.56, 7Y 3.75, 10Y 3.82, 15Y 4.08, 20Y 4.20, 30Y 4.31.
 # Market quotes are used directly as continuously compounded zero rates (no
-# bootstrapping or day-count conversion; error of a few bp) [A].
+# bootstrapping or day-count conversion) [A]. bootstrap.py measures the error: at most 2.3bp (SGD) and
+# 10.6bp (MYR 30Y) at the nodes, and about 0.02pp of Tier 1 on worst dEVE.
 TENORS = np.array([0.0028, 0.083, 0.25, 0.5, 1, 2, 3, 5, 7, 10, 15, 20, 30])
 _W1M = (0.083 - 0.0028) / (0.25 - 0.0028)
 CURVES = {

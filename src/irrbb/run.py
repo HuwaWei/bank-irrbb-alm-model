@@ -12,7 +12,9 @@ import pandas as pd
 from . import balance_sheet as bs
 from . import behavioural as bh
 from . import engine as e
+from . import bootstrap as bt
 from . import hedge as hd
+from . import hedge_search as hs
 from . import market as mk
 from .curves import SCENARIOS, sora_ois_rate, zero_rate
 
@@ -117,7 +119,7 @@ def notional_scan(pos) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-ALT_MIX = ((2, 500.0), (3, 7000.0))   # S$0.5bn 2Y + S$7bn 3Y receive-fixed, a shorter mix found in review
+ALT_MIX = ((2, 500.0), (3, 7000.0))   # S$0.5bn 2Y + S$7bn 3Y receive-fixed, a shorter mix that passes both limits
 
 
 def _grid(pos):
@@ -192,6 +194,60 @@ def hedge_options(pos) -> pd.DataFrame:
                    "dNII +200bp % NII": 100 * e.delta_nii(h, 200) / b,
                    "SGD PV01 (S$m/bp)": e.pv01(h, "SGD")}
     return pd.DataFrame(rows).T
+
+
+COMPARE_MIXES = {
+    "S$6bn 3/5/7Y ladder (recommended)": ((3, 2000.0), (5, 2000.0), (7, 2000.0)),
+    "S$7.5bn 3/5/7Y ladder (option C)": ((3, 2500.0), (5, 2500.0), (7, 2500.0)),
+    "S$0.5bn 2Y + S$7bn 3Y": ALT_MIX,
+    "S$4bn 2Y + S$2bn 3Y + S$1.5bn 5Y": ((2, 4000.0), (3, 2000.0), (5, 1500.0)),
+    "S$6.75bn 2Y + S$0.75bn 10Y (best in search)": ((2, 6750.0), (10, 750.0)),
+    "S$4bn 3/5Y (ladder with the 7Y tranche unwound)": ((3, 2000.0), (5, 2000.0)),
+}
+CORNER = (-0.20, 2.0)   # the one grid cell the recommended ladder breaches: core -20pp, CASA life 2y
+
+
+def hedge_search_results(pos) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
+    """Exhaustive mix search, the named-mix comparison and a summary for the memo."""
+    pricer = hs.Pricer(pos)
+    df = hs.search(pricer)
+    ok = df[hs.passes(df)].sort_values("Worst of 20 cases % T1")
+    cmp_ = hs.compare(pos, COMPARE_MIXES)
+    corner = hs.flex(pos, *CORNER)
+    summary = {
+        "tenors": list(hs.SEARCH_TENORS), "step_sgd_m": hs.STEP, "max_total_sgd_m": hs.MAX_TOTAL,
+        "max_tenors_per_mix": hs.MAX_LEGS, "mixes_tested": int(len(df)), "mixes_passing": int(len(ok)),
+        "passing_worst_of_20_min_pct_t1": round(float(ok["Worst of 20 cases % T1"].min()), 2),
+        "passing_worst_of_20_max_pct_t1": round(float(ok["Worst of 20 cases % T1"].max()), 2),
+        "passing_wam_max_y": round(float(ok["WAM (y)"].max()), 2),
+        "passing_extended_min_pct_t1": round(float(ok["Worst extended case % T1"].min()), 2),
+        "best_passing_mix": ok.iloc[0]["Mix"],
+        "lowest_worst_of_20_ignoring_nii_pct_t1": round(float(
+            df.loc[df["Base worst dEVE % T1"] <= mk.EVE_HEDGE_TARGET_PCT_T1, "Worst of 20 cases % T1"].min()), 2),
+        "corner_case": f"core {100 * CORNER[0]:+.0f}pp, CASA life {CORNER[1]:g}y",
+        "corner_ladder_pct_t1": round(e.worst_eve(corner + hs.mix_legs(COMPARE_MIXES[
+            "S$6bn 3/5/7Y ladder (recommended)"]))[1], 2),
+        "corner_without_7y_pct_t1": round(e.worst_eve(corner + hs.mix_legs(COMPARE_MIXES[
+            "S$4bn 3/5Y (ladder with the 7Y tranche unwound)"]))[1], 2),
+        "linear_shortcut_check": [round(x, 6) for x in hs.check_linear(pricer, ALT_MIX)],
+    }
+    return summary, ok, cmp_
+
+
+def bootstrap_check(pos, legs) -> dict:
+    """How far the par-quote-as-zero shortcut moves the curves and the headline EVE numbers."""
+    diff = bt.node_differences_bp()
+    with bt.bootstrapped_curves():
+        w0, w1 = e.worst_eve(pos)[1], e.worst_eve(pos + legs)[1]
+    return {
+        "bootstrap_sgd_max_abs_diff_bp": round(float(abs(diff["SGD"]).max()), 1),
+        "bootstrap_myr_max_abs_diff_bp": round(float(abs(diff["MYR"]).max()), 1),
+        "bootstrap_myr_max_abs_diff_to_10y_bp": round(float(abs(diff["MYR"][mk.TENORS <= 10]).max()), 1),
+        "worst_eve_pct_t1_bootstrapped": round(w0, 2),
+        "post_worst_eve_pct_t1_bootstrapped": round(w1, 2),
+        "worst_eve_pct_t1_unrounded": round(e.worst_eve(pos)[1], 2),
+        "post_worst_eve_pct_t1_unrounded": round(e.worst_eve(pos + legs)[1], 2),
+    }
 
 
 def figures(pos, legs) -> None:
@@ -283,6 +339,7 @@ def headline() -> dict:
     worst_zero_floor = e.worst_eve(pos)[1]
     mk.EVE_POST_SHOCK_FLOOR = floor0
     return {
+        **bootstrap_check(pos, legs),
         "total_assets_sgd_m": round(bs.totals(bs.SGD_BOOK)["assets"] + bs.totals(bs.MYR_BOOK)["assets"] / mk.SGDMYR),
         "base_nii_sgd_m": round(nii0, 1),
         "worst_eve_scenario": sc0, "worst_eve_pct_t1": round(w0, 1),
@@ -403,6 +460,18 @@ def main() -> None:
     csv(ba["eve"], "hedge_before_after_eve.csv"); csv(ba["nii"], "hedge_before_after_nii.csv")
     sections.append(("Recommended hedge: dEVE before / after", md(ba["eve"])))
     sections.append(("Recommended hedge: dNII before / after", md(ba["nii"])))
+
+    summary, ok, cmp_ = hedge_search_results(pos)
+    csv(ok, "hedge_search_passing.csv", index=False)
+    csv(cmp_, "hedge_compare.csv", index=False)
+    (OUT / "hedge_search.json").write_text(json.dumps(summary, indent=2))
+    sections.append((f"Mix search: {summary['mixes_tested']:,} receive-fixed mixes of "
+                     f"{'/'.join(f'{t}Y' for t in hs.SEARCH_TENORS)} (S$250m steps, up to S$12bn, up to 3 tenors); "
+                     f"{summary['mixes_passing']} meet the 10% EVE target, the 20% NII limit and 12% in all 20 "
+                     "cases. Ten with the lowest worst-of-20:", ok.head(10).round(2).to_markdown(index=False)))
+    sections.append(("Named mixes: limits, behaviour risk (extended = core -30 to -20pp with CASA life "
+                     "1.5-2.5y, or core +10/+20pp at 5y), base worst dEVE after 12 months with no new trades, "
+                     "cost and collateral", cmp_.round(2).to_markdown(index=False)))
 
     hl = headline()
     (OUT / "headline.json").write_text(json.dumps(hl, indent=2))
