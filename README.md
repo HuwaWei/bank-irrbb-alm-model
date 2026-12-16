@@ -2,9 +2,13 @@
 
 [![tests](https://github.com/HuwaWei/bank-irrbb-alm-model/actions/workflows/tests.yml/badge.svg)](https://github.com/HuwaWei/bank-irrbb-alm-model/actions/workflows/tests.yml)
 
-**Problem.** How much value and income does a deposit-funded Singapore bank with a Malaysian subsidiary lose under the six MAS Notice 637 (BCBS) interest rate shocks, and what size of SORA OIS hedge brings it back inside its limits?
+[ALCO memo (PDF)](report/alco_memo.pdf) · [Hedge comparison](outputs/hedge_mix_check.csv) · [Deposit scenarios](outputs/behavioural_eve_grid_hedged.csv)
 
-**Answer.** The unhedged book loses 14.4% of Tier 1 under parallel down, against a 12% limit; S$6bn of receive-fixed swaps cuts that to 5.3%. The −200bp NII loss stays at 21.8% against a 20% limit (S$25.1m over), which the memo asks ALCO to accept temporarily while non-derivative fixes close it. Market data as of 10 December 2026; the bank is illustrative, not any real institution.
+**Decision.** How should a Singapore bank with a Malaysian subsidiary manage the risk of falling rates? I tested six interest rate shocks for economic value of equity (EVE) and separate parallel shocks for 12-month net interest income (NII). All balances and limits are illustrative.
+
+**Recommendation.** Under base deposit assumptions, S$6bn of receive-fixed SORA swaps split equally across three, five and seven years reduces the largest EVE loss from 14.4% to 5.3% of Tier 1 capital. A 200 bp cut still reduces NII by 21.8%, leaving a S$25.1m excess over the 20% limit. The proposal requires a temporary exception and monthly monitoring.
+
+**What could change the decision?** The ladder exceeds the 12% EVE limit in one of 20 deposit scenarios. If both limits must hold across the tested cases, the shorter S$0.5bn two-year and S$7bn three-year mix merits review. Its worst EVE loss is 11.94%, leaving just 0.06 percentage points of headroom. The shorter mix also concentrates refinancing risk. Market inputs are dated 10–11 December 2026.
 
 > **Disclaimer.** An illustrative exercise for information only. It is not investment, risk-management or regulatory advice, and the bank, its balance sheet and its limits are hypothetical. Figures are as of the dates shown.
 
@@ -76,8 +80,8 @@ Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. 
 1. **EVE limit breached.** Worst-case ΔEVE is **−S$747m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
 2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
 3. **NII has the same exposure, and it is asymmetric.** NII falls 30.7% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
-4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.3%** and NII under −200bp improves to −21.8%. Priced at SORA OIS quotes on 10 Dec 2026, the swaps receive 1.93% / 2.03% / 2.11% fixed and pay SORA, expected at the 1Y OIS rate (1.83%): carry of about +S$12m over 12 months (S$28m only if SORA stayed at its 1M compounded print, 1.56%). This is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.3% in the shortest-life corner (2-year life, core −20pp). No equal 3/5/7Y ladder size passes all 20; a shorter 2Y/3Y mix does on this grid, at a cost ([mix check](outputs/hedge_mix_check.csv)).
-5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$140m mark-to-market on the swaps; PV01 S$2.84m per bp on exact dates, S$2.59m on the regulatory bucket basis), CASA behaviour assumptions, and a −200bp NII excess (21.8% vs 20%, S$25.1m) left to pricing actions: the S$7.5bn that would close it breaches the EVE limit if CASA is less sticky, and tilting origination to fixed packages would close it only by lowering base NII and breaching the EVE limit in 2 of 20 behaviour cases.
+4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.3%** and NII under −200bp improves to −21.8%. Priced at SORA OIS quotes on 10 Dec 2026, the swaps receive 1.93% / 2.03% / 2.11% fixed and pay SORA, expected at the 1Y OIS rate (1.83%): carry of about +S$12m over 12 months (S$28m only if SORA stayed at its 1M compounded print, 1.56%). This is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.3% in the shortest-life corner (2-year life, core −20pp). At S$4.2bn an equal ladder passes all 20 EVE cases but misses the NII limit. A shorter 2Y/3Y mix meets both, with limited headroom ([mix check](outputs/hedge_mix_check.csv)).
+5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$140m mark-to-market on the swaps; PV01 S$2.84m per bp on exact dates, S$2.59m on the regulatory bucket basis), CASA behaviour assumptions, and a −200bp NII excess (21.8% vs 20%, S$25.1m) left to pricing actions: the S$7.5bn ladder that meets the NII limit on the standard grid breaches the EVE limit if CASA is less sticky, and tilting origination to fixed packages would close it only by lowering base NII and breaching the EVE limit in 2 of 20 behaviour cases.
 
 | Metric | Unhedged | After S$6bn ladder | Limit |
 |---|---|---|---|
@@ -112,11 +116,11 @@ The negative SGD duration gap is the liability-long position behind the parallel
 - **Conventions:** market quotes are used directly as continuously compounded zero rates (no bootstrapping); fixed positions pay annual coupons; swap fixed legs pay quarterly; NII uses simple annual rates over a 12-month horizon.
 - **No commercial-margin stripping, prepayment (CPR) model, early FD redemption or option (AIRO) add-on.** These are disclosed gaps, not modelled.
 - **Rate pass-through:** MYR floating mortgages reprice within 1 month of an OPR move (SBR); FD pass-through is 0.85 on rollover.
-- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the size that meets both base-case limits (S$7.5bn). No equal 3/5/7Y ladder size passes all 20 behaviour cases: up to S$3.75bn the stickiest case breaches, from S$4.5bn the least sticky one does. The memo gives the trade-off. The scan searches equal ladders only. A shorter mix, S$0.5bn 2Y + S$7bn 3Y, passes all 20 cases (worst 11.9%) and the NII limit (19.7%), but leaves 0.06pp of EVE headroom in its worst case, weaker base-case protection (8.1% vs 5.3%), S$7.3m of carry instead of S$11.5m and all its maturities in two years; it was picked on the same grid, so it needs wider behavioural and refinancing tests before it could replace the recommendation.
+- **Recommended notional:** S$6bn sits between the EVE-only minimum (S$3bn) and the first standard ladder size meeting both base-case limits (S$7.5bn). None of the equal 3/5/7Y ladders tested from S$3bn to S$12bn in S$750m increments passes all 20 EVE cases. Finer sizing matters. At S$4.2bn worst EVE loss is 11.79% but NII loss is 24.45%. At S$7.35bn NII loss is 19.83% but three EVE cases breach. S$7.5bn is the first size that meets the NII limit on the original grid. A shorter mix, S$0.5bn 2Y + S$7bn 3Y, passes all 20 cases (worst 11.9%) and the NII limit (19.7%), but leaves 0.06pp of EVE headroom in its worst case, weaker base-case protection (8.1% vs 5.3%), S$7.3m of carry instead of S$11.5m and all its maturities in two years; it was picked on the same grid, so it needs wider behavioural and refinancing tests before it could replace the recommendation.
 
 ### Limitations
 
-- **Single-date snapshot.** All market data is as of 10 December 2026 (SGD/MYR at 11 Dec), the date of the [liquidity and FTP model](https://github.com/HuwaWei/bank-liquidity-ftp-model), which uses the same bank.
+- **Single-date snapshot.** Market inputs are dated 10 December 2026 except SGD/MYR, dated 11 December.
 - **Curves are built from quoted anchors, not bootstrapped.** OIS and MGS quotes are used directly as zero rates (an error of a few bp). Corrections made during development are listed in [CHANGELOG.md](CHANGELOG.md).
 - **The S$NEER slope is an analyst estimate**; MAS does not publish it. It is context only and does not enter the calculations.
 - **The balance sheet is stylised.** The headline percentages depend on its assumed composition and mainly show how the method behaves.
@@ -142,7 +146,7 @@ The negative SGD duration gap is the liability-long position behind the parallel
 | MYOR (MYR O/N node) | 2.75% | [BNM FMIP, MYOR data](https://financialmarkets.bnm.gov.my/data-download-myor), reference date 10 Dec | 10 Dec 2026 |
 | MY T-bills (MYR 3M / 6M nodes) | 2.96% / 3.01% | [BNM FMIP YTM matrix](https://financialmarkets.bnm.gov.my/ytm-matrix), MTB | 10 Dec 2026 |
 | MGS 1Y–30Y (MYR 1Y+ nodes) | 1Y 3.05%, 2Y 3.24%, 3Y 3.35%, 5Y 3.56%, 7Y 3.75%, 10Y 3.82%, 15Y 4.08%, 20Y 4.20%, 30Y 4.31% | [BNM FMIP YTM matrix](https://financialmarkets.bnm.gov.my/ytm-matrix), end of day | 10 Dec 2026 |
-| SGD/MYR | 3.214 | Twelve Data spot (3.21433), the same rate as the liquidity model | 11 Dec 2026 |
+| SGD/MYR | 3.214 | Twelve Data spot (3.21433) | 11 Dec 2026 |
 | IRRBB rules (shocks, floor, NMD caps, aggregation) | see Method | [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) Annex 10A/10B/10C (governing); cross-checks: [BCBS d578](https://www.bis.org/bcbs/publ/d578.htm), [BNM IRRBB exposure draft](https://www.bnm.gov.my/-/ed-irrbb-25) | amended 9 Oct 2025 |
 | Intermediate curve nodes | see `src/irrbb/market.py` | SGD 1M: linear between O/N SORA and 3M OIS; MYR 1M: linear between MYOR and the 3M bill | — |
 
@@ -158,7 +162,7 @@ pip install -r requirements.txt
 make all
 ```
 
-`make all` runs the 67 tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc` and Node.js with Playwright (Chromium). `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values.
+`make all` runs the tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc` and Node.js with Playwright (Chromium). `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values.
 
 ```
 src/irrbb/market.py         curves, shock sizes, capital and limits (sources and as-of dates)
