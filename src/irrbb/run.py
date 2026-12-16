@@ -14,7 +14,7 @@ from . import behavioural as bh
 from . import engine as e
 from . import hedge as hd
 from . import market as mk
-from .curves import SCENARIOS, discount_factor, par_swap_rate, sora_ois_rate, zero_rate
+from .curves import SCENARIOS, sora_ois_rate, zero_rate
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "outputs"
