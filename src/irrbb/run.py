@@ -13,6 +13,7 @@ from . import balance_sheet as bs
 from . import behavioural as bh
 from . import engine as e
 from . import bootstrap as bt
+from . import cross_border as xb
 from . import hedge as hd
 from . import hedge_search as hs
 from . import market as mk
@@ -25,6 +26,7 @@ FIG = ROOT / "report" / "figures"
 PROGRAMME_TENORS = (3, 5, 7)
 RECOMMENDED_NOTIONAL = 6_000.0  # SGD m; trade-off between the NII excess and EVE robustness to
                                 # CASA behaviour, read from notional_scan (see memo section 5)
+ADVERSE = (-0.20, 3.0)          # adverse CASA case: retail core share -20pp, transactional life 3 years
 
 
 def book() -> list[bs.Position]:
@@ -66,12 +68,10 @@ def behavioural_grid(pos) -> tuple[pd.DataFrame, pd.DataFrame]:
     transactional CASA beta (MYR held at its base 0.20, so the 0.15 row is the
     base case)."""
     eve_rows = {}
-    for life in (2.0, 3.0, 4.0, 4.5, 5.0):
+    for life in hs.CASA_LIVES:
         r = {}
-        for dc in (-0.20, -0.10, 0.0, 0.05):
-            p2 = bh.scale_nmds(pos, core_pct_delta=dc)
-            p2 = bh.scale_nmds(p2, core_life=life, categories=("retail_tx",))
-            r[f"core {100 * dc:+.0f}pp"] = round(e.worst_eve(p2)[1], 1)
+        for dc in hs.CORE_SHIFTS:
+            r[f"core {100 * dc:+.0f}pp"] = round(e.worst_eve(hs.flex(pos, dc, life))[1], 1)
         eve_rows[f"retail CASA core life {life:g}y"] = r
     nii_rows = {}
     for beta in (0.05, 0.15, 0.30, 0.50):
@@ -88,11 +88,10 @@ def behavioural_grid(pos) -> tuple[pd.DataFrame, pd.DataFrame]:
 def hedged_behavioural_grid(pos, legs) -> pd.DataFrame:
     """Worst dEVE %T1 of the HEDGED book over the same grid as behavioural_grid(a)."""
     rows = {}
-    for life in (2.0, 3.0, 4.0, 4.5, 5.0):
+    for life in hs.CASA_LIVES:
         r = {}
-        for dc in (-0.20, -0.10, 0.0, 0.05):
-            p2 = bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=dc), core_life=life, categories=("retail_tx",))
-            sc, w = e.worst_eve(p2 + legs)
+        for dc in hs.CORE_SHIFTS:
+            sc, w = e.worst_eve(hs.flex(pos, dc, life) + legs)
             r[f"core {100 * dc:+.0f}pp"] = f"{w:.1f} ({sc})"
         rows[f"retail CASA core life {life:g}y"] = r
     return pd.DataFrame(rows).T
@@ -100,9 +99,7 @@ def hedged_behavioural_grid(pos, legs) -> pd.DataFrame:
 
 def notional_scan(pos) -> pd.DataFrame:
     """3/5/7Y ladder notional vs base-case limits and CASA-behaviour robustness."""
-    adverse = bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=-0.20), core_life=3.0, categories=("retail_tx",))
-    grid = [bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=dc), core_life=life, categories=("retail_tx",))
-            for life in (2.0, 3.0, 4.0, 4.5, 5.0) for dc in (-0.20, -0.10, 0.0, 0.05)]
+    adverse, grid = hs.flex(pos, *ADVERSE), hs.flexed_books(pos)
     nii0 = e.base_nii(pos)
     rows = []
     for n in range(3000, 12001, 750):
@@ -123,17 +120,12 @@ ALT_MIX = ((2, 500.0), (3, 7000.0))   # S$0.5bn 2Y + S$7bn 3Y receive-fixed, a s
 LADDER_MIX = "2bn 3Y + 2bn 5Y + 2bn 7Y"   # the recommended S$6bn ladder as the search names it
 
 
-def _grid(pos):
-    return [bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=dc), core_life=life, categories=("retail_tx",))
-            for life in (2.0, 3.0, 4.0, 4.5, 5.0) for dc in (-0.20, -0.10, 0.0, 0.05)]
-
-
 def mix_check(pos) -> pd.DataFrame:
     """Compare standard sizes, two intermediate notionals and a shorter mix on the same 20 cases.
 
     S$4.2bn and S$7.35bn relax the S$750m increment to check whether it drives the conclusion.
     """
-    grid, nii0 = _grid(pos), e.base_nii(pos)
+    grid, nii0 = hs.flexed_books(pos), e.base_nii(pos)
     mixes = {"S$6bn equal 3/5/7Y (recommended)": hd.ladder_legs("SGD", 6000.0, PROGRAMME_TENORS),
              "S$4.2bn equal 3/5/7Y (finer sizing)": hd.ladder_legs("SGD", 4200.0, PROGRAMME_TENORS),
              "S$7.35bn equal 3/5/7Y (finer sizing)": hd.ladder_legs("SGD", 7350.0, PROGRAMME_TENORS),
@@ -156,8 +148,7 @@ def hedge_robustness(pos, legs) -> pd.DataFrame:
     cases = {
         "Base (core +0pp, CASA life 4.5y)": pos,
         "Less sticky: CASA life 3y": bh.scale_nmds(pos, core_life=3.0, categories=("retail_tx",)),
-        "Less sticky: core -20pp, life 3y": bh.scale_nmds(
-            bh.scale_nmds(pos, core_pct_delta=-0.20), core_life=3.0, categories=("retail_tx",)),
+        "Less sticky: core -20pp, life 3y": hs.flex(pos, *ADVERSE),
         "Stickier: CASA life 5y (cap)": bh.scale_nmds(pos, core_life=5.0, categories=("retail_tx",)),
     }
     rows = {}
@@ -363,18 +354,22 @@ def headline() -> dict:
     sc0, w0 = e.worst_eve(pos)
     sc1, w1 = e.worst_eve(h)
     nii0, nii1 = e.base_nii(pos), e.base_nii(h)
-    adverse = bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=-0.20), core_life=3.0, categories=("retail_tx",))
-    g_u, g_h, grids = [], [], []
+    adverse = hs.flex(pos, *ADVERSE)
+    option_c = hd.size_programme(pos, tenors=PROGRAMME_TENORS)
+    option_c_legs = hd.ladder_legs("SGD", option_c, PROGRAMME_TENORS)
+    grids = hs.flexed_books(pos)
+    g_u = [e.worst_eve(g)[1] for g in grids]
+    g_h = [e.worst_eve(g + legs)[1] for g in grids]
     reg_up = {c: mk.SHOCKS[c]["parallel"] for c in mk.SHOCKS}
     reg_dn = {c: -mk.SHOCKS[c]["parallel"] for c in mk.SHOCKS}
-    for life in (2.0, 3.0, 4.0, 4.5, 5.0):
-        for dc in (-0.20, -0.10, 0.0, 0.05):
-            p2 = bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=dc), core_life=life, categories=("retail_tx",))
-            g_u.append(e.worst_eve(p2)[1]); g_h.append(e.worst_eve(p2 + legs)[1]); grids.append(p2)
     floor0 = mk.EVE_POST_SHOCK_FLOOR
-    mk.EVE_POST_SHOCK_FLOOR = 0.0  # sensitivity: 0% floor instead of the MAS -100bp floor
-    worst_zero_floor = e.worst_eve(pos)[1]
-    mk.EVE_POST_SHOCK_FLOOR = floor0
+    try:
+        mk.EVE_POST_SHOCK_FLOOR = 0.0  # sensitivity: 0% floor instead of the MAS -100bp floor
+        worst_zero_floor = e.worst_eve(pos)[1]
+    finally:
+        mk.EVE_POST_SHOCK_FLOOR = floor0
+    pairs_u, pairs_h = xb.worst_pair(pos), xb.worst_pair(h)
+    div_u, div_h = (xb.scenario_pairs(x).loc["parallel_down", "parallel_up"] for x in (pos, h))
     return {
         **bootstrap_check(pos, legs),
         "total_assets_sgd_m": round(bs.totals(bs.SGD_BOOK)["assets"] + bs.totals(bs.MYR_BOOK)["assets"] / mk.SGDMYR),
@@ -404,11 +399,10 @@ def headline() -> dict:
         "hedge_carry_12m_sora_float_sgd_m": round(sum(
             l.balance * (l.rate - mk.SORA_1M_COMPOUNDED) for l in legs if l.kind == "fixed"), 1),
         "sgd_3m_node_pct": round(100 * float(zero_rate("SGD", 0.25)), 3),
-        "option_c_notional_sgd_m": hd.size_programme(pos, tenors=PROGRAMME_TENORS),
+        "option_c_notional_sgd_m": option_c,
         "option_a_notional_sgd_m": hd.size_hedge(pos, "SGD", 5, "receive"),
         "hedged_adverse_core_m20_life3_pct_t1": round(e.worst_eve(adverse + legs)[1], 1),
-        "hedged_adverse_option_c_pct_t1": round(e.worst_eve(
-            adverse + hd.ladder_legs("SGD", hd.size_programme(pos, tenors=PROGRAMME_TENORS), PROGRAMME_TENORS))[1], 1),
+        "hedged_adverse_option_c_pct_t1": round(e.worst_eve(adverse + option_c_legs)[1], 1),
         "hedged_grid_max_pct_t1": round(max(g_h), 1),
         "hedged_grid_cells_above_limit": int(sum(w > mk.EVE_LIMIT_PCT_T1 for w in g_h)),
         "unhedged_grid_min_pct_t1": round(min(g_u), 1), "unhedged_grid_max_pct_t1": round(max(g_u), 1),
@@ -419,9 +413,21 @@ def headline() -> dict:
         # MAS Annex 10A para 5.37: regulatory dNII under Annex 10C parallel shocks
         "nii_reg_parallel_up_pct": round(100 * e.delta_nii(pos, reg_up) / nii0, 1),
         "nii_reg_parallel_down_pct": round(100 * e.delta_nii(pos, reg_dn) / nii0, 1),
-        "option_c_grid_cells_above_limit": int(sum(
-            e.worst_eve(g + hd.ladder_legs("SGD", hd.size_programme(pos, tenors=PROGRAMME_TENORS), PROGRAMME_TENORS))[1]
-            > mk.EVE_LIMIT_PCT_T1 for g in grids)),
+        "post_nii_reg_parallel_up_pct": round(100 * e.delta_nii(h, reg_up) / nii1, 1),
+        "post_nii_reg_parallel_down_pct": round(100 * e.delta_nii(h, reg_dn) / nii1, 1),
+        # Supplementary Singapore-Malaysia checks (cross_border.py); not part of the regulatory measure
+        "divergence_sgd_down_myr_up_pct_t1": round(-float(div_u), 1),
+        "post_divergence_sgd_down_myr_up_pct_t1": round(-float(div_h), 1),
+        "divergence_worst_pair": f"SGD {pairs_u[0]}, MYR {pairs_u[1]}",
+        "divergence_worst_pair_pct_t1": round(pairs_u[2], 1),
+        "post_divergence_worst_pair": f"SGD {pairs_h[0]}, MYR {pairs_h[1]}",
+        "post_divergence_worst_pair_pct_t1": round(pairs_h[2], 1),
+        "post_divergence_grid_cells_above_limit": int(sum(
+            xb.worst_pair(g + legs)[2] > mk.EVE_LIMIT_PCT_T1 for g in grids)),
+        "nii_m200_sgd_only_pct": round(100 * e.delta_nii(pos, {"SGD": -200, "MYR": 0}) / nii0, 1),
+        "post_nii_m200_sgd_only_pct": round(100 * e.delta_nii(h, {"SGD": -200, "MYR": 0}) / nii1, 1),
+        "myr_subsidiary_equity_sgd_m": round(xb.subsidiary_equity_sgd_m()),
+        "option_c_grid_cells_above_limit": int(sum(e.worst_eve(g + option_c_legs)[1] > mk.EVE_LIMIT_PCT_T1 for g in grids)),
         "worst_eve_pct_t1_zero_floor": round(worst_zero_floor, 1),
         # NII excess left by the recommended hedge, in S$: -dNII(-200bp) less 20% of hedged base NII
         "post_nii_m200_excess_sgd_m": round(-e.delta_nii(h, -200) - mk.NII_LIMIT_PCT / 100 * nii1, 1),
@@ -497,6 +503,14 @@ def main() -> None:
     csv(ba["eve"], "hedge_before_after_eve.csv"); csv(ba["nii"], "hedge_before_after_nii.csv")
     sections.append(("Recommended hedge: dEVE before / after", md(ba["eve"])))
     sections.append(("Recommended hedge: dNII before / after", md(ba["nii"])))
+
+    dv = xb.divergence_table(pos, legs); csv(dv, "cross_border_eve.csv")
+    sections.append(("Supplementary: SGD and MYR curves moving apart (losses only, % of Tier 1; not a regulatory "
+                     "measure)", md(dv)))
+    ns = xb.nii_split(pos, legs); csv(ns, "cross_border_nii.csv")
+    sections.append(("Supplementary: 12M dNII when SGD and MYR rates move separately", md(ns)))
+    tr = xb.translation_table(pos, legs); csv(tr, "cross_border_fx.csv")
+    sections.append(("Supplementary: MYR 10% weaker or stronger against SGD", md(tr, "{:,.2f}")))
 
     summary, ok, cmp_ = hedge_search_results(pos)
     csv(ok, "hedge_search_passing.csv", index=False)

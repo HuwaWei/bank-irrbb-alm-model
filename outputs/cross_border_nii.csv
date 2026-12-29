@@ -1,0 +1,5 @@
+,Unhedged (S$m),Unhedged % NII,Hedged (S$m),Hedged % NII
+"SGD -200bp, MYR -200bp (internal limit test)",-422.921454,-30.766014,-303.250221,-21.876766
+"SGD -200bp, MYR unchanged",-331.333333,-24.103308,-211.662100,-15.269510
+"SGD -200bp, MYR +25bp",-320.633419,-23.324927,-200.962186,-14.497607
+"SGD unchanged, MYR -200bp",-91.588121,-6.662706,-91.588121,-6.607256

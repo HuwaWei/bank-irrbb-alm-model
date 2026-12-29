@@ -6,11 +6,90 @@
 
 **Decision.** How should a Singapore bank with a Malaysian subsidiary manage the risk of falling rates? I tested six interest rate shocks for economic value of equity (EVE) and separate parallel shocks for 12-month net interest income (NII). All balances and limits are illustrative.
 
-**Recommendation.** Under base deposit assumptions, S$6bn of receive-fixed SORA swaps split equally across three, five and seven years reduces the largest EVE loss across the six regulatory shocks from 14.4% to 5.3% of Tier 1 capital. A 200 bp cut still reduces NII by 21.9%, leaving a S$26.0m excess over the 20% limit. The proposal requires a temporary exception and monthly monitoring.
+**Recommendation.** Under base deposit assumptions, S$6bn of receive-fixed SORA swaps split equally across three, five and seven years reduces the largest EVE loss across the six regulatory shocks from 14.4% to 5.3% of Tier 1 capital. A 200 bp cut in both currencies still reduces NII by 21.9%, leaving a S$26.0m excess over the 20% limit, so the proposal needs a temporary exception and monthly monitoring. Market inputs are dated 10–11 December 2026.
 
-**Why not a mix that meets both limits?** I searched 363,128 receive-fixed mixes (2, 3, 4, 5, 7 and 10 years, up to three tenors, S$250m steps, up to S$12bn). 664 meet the 10% EVE target, the 20% NII limit and the 12% EVE limit in all 20 deposit scenarios, but none by more than 0.19 percentage points (best: S$6.75bn 2Y + S$0.75bn 10Y, worst case 11.81%). All of them have an average maturity under three years. Aged 12 months with no new trades, only one of the 664 is still within the 10% target, at 10.0% of Tier 1, against 5.3% to 7.1% for the ladder. Mixes built on 2Y swaps can match the ladder's NII cost and keep all 20 deposit scenarios within 12%, but they sit at 9.8% after a year. The ladder keeps much more EVE headroom for a year, at the cost of a temporary NII exception and one deposit scenario (two-year life, core −20pp) at 14.3%. Unwinding the 7Y tranche would bring that scenario to 10.4%. If ALCO will not grant an NII exception, the shorter S$0.5bn 2Y + S$7bn 3Y mix is the better choice, with a plan to re-hedge within a year. Market inputs are dated 10–11 December 2026.
+## Results at a glance
+
+| Metric | Unhedged | After S$6bn ladder | Limit |
+|---|---|---|---|
+| Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.3 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
+| ΔNII −200bp / +200bp, % of base NII (S$1,375m unhedged, S$1,386m hedged) | −30.8 / +23.3 | **−21.9** / +14.5 | 20.0 |
+| ΔNII if only SGD rates fall 200bp, % | −24.1 | −15.3 | 20.0 |
+| ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp), % | −26.2 / +21.2 | −18.5 / +13.5 | — |
+| *Outside the regulatory set:* SGD rates down, MYR rates up, ΔEVE % Tier 1 | 16.9 | 7.8 | 12.0 (for reference) |
+| SGD PV01 (EVE change per +1bp), S$m | +4.04 | +1.45 | — |
+| MYR PV01, S$m | −0.76 | −0.76 | — |
+
+![ΔEVE by MAS/BCBS scenario, before and after the S$6bn receive-fixed ladder](report/figures/eve_before_after.png)
+
+- **ALCO memo:** [PDF](report/alco_memo.pdf) · [Markdown source](report/alco_memo.md)
+- **All output tables:** [`outputs/results.md`](outputs/results.md) (CSV files and `headline.json` in [`outputs/`](outputs/))
 
 > **Disclaimer.** An illustrative exercise for information only. It is not investment, risk-management or regulatory advice, and the bank, its balance sheet and its limits are hypothetical. Figures are as of the dates shown.
+
+## Key results
+
+1. **EVE limit breached.** Worst-case ΔEVE is **−S$747m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
+2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
+3. **NII has the same exposure, and it is asymmetric.** NII falls 30.8% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
+4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.3%** and NII under −200bp improves to −21.9%. Priced at SORA OIS quotes on 10 Dec 2026, the swaps receive 1.93% / 2.03% / 2.11% fixed and pay SORA, expected at the 1Y OIS rate (1.83%): carry of about +S$11.5m over 12 months (S$28m only if SORA stayed at its 1M compounded print, 1.56%). This is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.3% in the shortest-life corner (2-year life, core −20pp). At S$4.2bn an equal ladder passes all 20 EVE cases but misses the NII limit. Shorter mixes meet both limits with at most 0.19pp of EVE headroom ([How the hedge was chosen](#how-the-hedge-was-chosen)).
+5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$140m mark-to-market on the swaps; the swaps lose about S$2.84m per +1bp on exact dates, S$2.59m on the regulatory bucket basis), CASA behaviour assumptions, and a −200bp NII excess (21.9% vs 20%, S$26.0m) left to pricing actions: the S$7.5bn ladder, the smallest standard ladder that meets the NII limit in the base case, breaches the EVE limit if CASA is less sticky, and tilting origination to fixed packages would close it only by lowering base NII and breaching the EVE limit in 2 of 20 behaviour cases.
+
+| Duration (years, rate-sensitive cash flows) | Assets | Liabilities | Duration gap |
+|---|---|---|---|
+| SGD book | 1.14 | 2.04 | −0.82 |
+| MYR book | 1.63 | 1.27 | +0.46 |
+
+The negative SGD duration gap is the liability-long position behind the parallel-down loss; the MYR book is asset-long and loses when rates rise.
+
+![Behavioural repricing gap, SGD and MYR books in S$ equivalent](report/figures/repricing_gap.png)
+
+## Singapore and Malaysia: when the two curves part
+
+The six regulatory shocks move SGD and MYR rates the same way. In practice they can part: MAS sets a path for the exchange rate, while Bank Negara Malaysia (BNM) sets a policy rate. The SGD book loses when rates fall and the MYR book loses when they rise, so SGD down with MYR up is worse than either regulatory parallel shock.
+
+| ΔEVE, % of Tier 1, losses only | Unhedged | After S$6bn ladder |
+|---|---|---|
+| Regulatory worst case: both parallel down | −14.4 | −5.3 |
+| SGD parallel down, MYR parallel up | −16.9 | −7.8 |
+| Worst pair of the 36: SGD parallel down, MYR steepener | −17.8 | −8.7 |
+
+- **The hedge still holds.** The worst pair stays inside the 12% limit under base deposit assumptions. Across the 20 deposit scenarios it breaches in two, against one under the regulatory pairing.
+- **The NII breach needs MYR rates to fall too.** A 200bp cut in both currencies costs 21.9% of hedged NII. If only SGD rates fall 200bp, the loss is 15.3%, inside the 20% limit. It passes 20% once MYR rates fall by about 150bp as well.
+- **Exchange rate.** The subsidiary's equity is RM5bn, about S$1.56bn. A 10% fall in the ringgit takes about S$156m, or 3% of Tier 1, through the translation reserve. The worst EVE loss is all in SGD, so it does not change; measured against the lower Tier 1 it is 5.4% instead of 5.3%. The swaps do not hedge this.
+
+This stress is supplementary. Annex 10B applies one scenario to every currency at a time, so the regulatory 14.4% and 5.3% are unaffected. Code: [`cross_border.py`](src/irrbb/cross_border.py). Tables: [`cross_border_eve.csv`](outputs/cross_border_eve.csv), [`cross_border_nii.csv`](outputs/cross_border_nii.csv), [`cross_border_fx.csv`](outputs/cross_border_fx.csv).
+
+## How the hedge was chosen
+
+Criteria 1 and 2 are pass/fail. Criteria 3 to 5 rank the hedges that pass, and they pull in different directions, so the ranking is a stated trade-off rather than a strict order.
+
+1. **Base-case EVE within the 10% hedge target.** EVE is the regulatory measure, with the 12% ALCO limit and MAS's 15% outlier test above the target.
+2. **Still within 10% after 12 months with no new trades**, curve and balance sheet unchanged, so the hedge does not need topping up within the year.
+3. **Robustness to deposit behaviour.** Lowest worst EVE across the 20-case grid, then across harsher cases outside it (core −30 to −20pp with a CASA life of 1.5–2.5 years, or core +10/+20pp at 5 years).
+4. **NII under −200bp within 20%.** It is a 12-month earnings limit, so a temporary, monitored exception is acceptable.
+5. **Cost:** carry, and collateral on a 50bp adverse move.
+
+| Hedge (receive fixed, S$m) | Base EVE % T1 | After 12M | Worst of 20 | Worst outside grid | NII −200bp | Carry 12M | MTM +50bp |
+|---|---|---|---|---|---|---|---|
+| **S$6bn 3/5/7Y ladder (recommended)** | **5.3** | **7.1** | 14.3 | 18.4 | −21.9% | +11.5 | −140 |
+| S$7.5bn 3/5/7Y ladder (option C) | 3.4 | 5.3 | 16.4 | 20.5 | −19.7% | +14.4 | −175 |
+| S$0.5bn 2Y + S$7bn 3Y | 8.1 | 10.1 | 11.9 | 16.1 | −19.8% | +7.3 | −106 |
+| S$4bn 2Y + S$2bn 3Y + S$1.5bn 5Y | 8.0 | 10.2 | 11.9 | 16.1 | −19.8% | +7.1 | −103 |
+| S$6.75bn 2Y + S$0.75bn 10Y (best in search) | 8.0 | 10.3 | 11.8 | 16.0 | −19.8% | +6.4 | −99 |
+| S$4bn 3/5Y (7Y tranche unwound) | 9.6 | 10.8 | 13.4 | 14.5 | −24.9% | +5.9 | −76 |
+
+Source: [`outputs/hedge_compare.csv`](outputs/hedge_compare.csv). The worst case outside the grid is core −30pp with a 1.5-year CASA life for every hedge. There, every hedge in the table except the unwound ladder exceeds the 15% outlier test, so in that state the answer is a smaller hedge, not a different mix. The receive-fixed position itself loses when deposits run off fast and rates rise.
+
+Criteria 1 and 2 leave 294,648 of the 363,128 mixes, so the ranking decides, and it is a trade-off between staying power and robustness to deposit behaviour:
+
+- **Mixes built on 2Y swaps are more robust today but wear off within the year.** At the ladder's NII cost, S$5bn 2Y + S$0.25bn 4Y + S$1bn 10Y keeps all 20 behaviour cases within the 12% limit (worst 11.8% against the ladder's 14.3%), but after 12 months it sits at 9.8% of Tier 1, 0.2pp inside the 10% target, and most of it matures in 2027–28.
+- **The ladder keeps 2.9pp of headroom after a year** (7.1%) and earns the most carry (S$11.5m). Among mixes that keep that headroom at no greater NII cost, none lowers the worst behaviour case by more than 0.23pp (best 14.0%).
+- **664 mixes pass every limit today, but none with more than 0.19pp of headroom.** The best is S$6.75bn 2Y + S$0.75bn 10Y (worst case 11.81%), and all of them have an average maturity under three years. Only one (S$1.25bn 2Y + S$6bn 3Y + S$0.25bn 7Y) is still within the 10% target after a year, at 10.0%, and it has 0.01pp of headroom in the grid.
+
+The search covered 363,128 receive-fixed mixes: 2, 3, 4, 5, 7 and 10 years, up to three tenors, S$250m steps, up to S$12bn.
+
+The S$6bn ladder is the recommendation because it gives the most room over the year and the most carry. Its cost is a worst behaviour case of 14.3%, above the 12% limit, which the quarterly CASA trigger below is there to catch. The 10% target is ALCO's own buffer, not a limit, so if ALCO treats the NII limit as binding, the S$0.5bn 2Y + S$7bn 3Y mix is the fallback, with a plan to re-hedge within the year. Figures: [`outputs/hedge_search.json`](outputs/hedge_search.json). **Trigger:** if the quarterly re-estimate puts the transactional CASA life below 3 years or the core share down by more than 10pp, ALCO should reconsider the 7Y tranche. Without it the 2-year corner falls from 14.3% to 10.4%, but the grid's worst case is still 13.4% (5-year life, core +5pp), above the 12% limit, and the NII loss rises to 24.9%. The search uses the linearity of ΔEVE and ΔNII in swap notional; [`hedge_search.py`](src/irrbb/hedge_search.py) checks the shortcut against the full engine.
 
 ## Methodology
 
@@ -75,65 +154,6 @@ For a parallel shift $\Delta r$, $`\Delta\mathrm{EVE}\approx-(PV_A D_A-PV_L D_L)
 
 Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. The recommended S$6bn ladder is read from a notional scan (`outputs/hedge_notional_scan.csv`). The scan weighs the base-case limits against the adverse CASA case (core −20pp, 3-year life) and the 20-case behaviour grid.
 
-## Key results
-
-1. **EVE limit breached.** Worst-case ΔEVE is **−S$747m, 14.4% of Tier 1**, under the *parallel down* shock of MAS Notice 637. That breaches the 12% ALCO limit and sits just below MAS's 15% outlier test.
-2. **Cause.** About S$22bn of core SGD deposits (CASA and savings) is modelled with an average life of about 4.0 years (4.5 years for transactional CASA), against assets that mostly reprice within 3 months. The bank loses value when SGD rates *fall*.
-3. **NII has the same exposure, and it is asymmetric.** NII falls 30.8% under −200bp and rises 23.3% under +200bp. With CASA paying about 0.10%, deposit rates hit zero almost immediately in a rate cut.
-4. **Recommendation:** S$6bn of receive-fixed SORA OIS laddered across 3Y, 5Y and 7Y. Worst-case ΔEVE falls to **5.3%** and NII under −200bp improves to −21.9%. Priced at SORA OIS quotes on 10 Dec 2026, the swaps receive 1.93% / 2.03% / 2.11% fixed and pay SORA, expected at the 1Y OIS rate (1.83%): carry of about +S$11.5m over 12 months (S$28m only if SORA stayed at its 1M compounded print, 1.56%). This is a risk-reduction trade. The hedged book stays within the 12% EVE limit in 19 of the 20 CASA behaviour cases tested; it breaches at 14.3% in the shortest-life corner (2-year life, core −20pp). At S$4.2bn an equal ladder passes all 20 EVE cases but misses the NII limit. Shorter mixes meet both limits with at most 0.19pp of EVE headroom ([How the hedge was chosen](#how-the-hedge-was-chosen)).
-5. **Main risks:** a further 50bp rise in SGD rates (roughly −S$140m mark-to-market on the swaps; the swaps lose about S$2.84m per +1bp on exact dates, S$2.59m on the regulatory bucket basis), CASA behaviour assumptions, and a −200bp NII excess (21.9% vs 20%, S$26.0m) left to pricing actions: the S$7.5bn ladder, the smallest standard ladder that meets the NII limit in the base case, breaches the EVE limit if CASA is less sticky, and tilting origination to fixed packages would close it only by lowering base NII and breaching the EVE limit in 2 of 20 behaviour cases.
-
-| Metric | Unhedged | After S$6bn ladder | Limit |
-|---|---|---|---|
-| Worst ΔEVE, % Tier 1 (S$5.2bn) | 14.4 (parallel down) | 5.3 (parallel down) | 12.0 (ALCO), 15.0 (MAS outlier test) |
-| ΔNII −200bp / +200bp, % of base NII (S$1,375m unhedged, S$1,386m hedged) | −30.8 / +23.3 | −21.9 / +14.5 | 20.0 |
-| ΔNII, MAS parallel shocks (SGD ∓175, MYR ∓200bp), % | −26.2 / +21.2 | — | — |
-| SGD PV01 (EVE change per +1bp), S$m | +4.04 | +1.45 | — |
-| MYR PV01, S$m | −0.76 | −0.76 | — |
-
-| Duration (years, rate-sensitive cash flows) | Assets | Liabilities | Duration gap |
-|---|---|---|---|
-| SGD book | 1.14 | 2.04 | −0.82 |
-| MYR book | 1.63 | 1.27 | +0.46 |
-
-The negative SGD duration gap is the liability-long position behind the parallel-down loss; the MYR book is asset-long and loses when rates rise.
-
-![ΔEVE by MAS/BCBS scenario, before and after the S$6bn receive-fixed ladder](report/figures/eve_before_after.png)
-
-![Behavioural repricing gap, SGD and MYR books in S$ equivalent](report/figures/repricing_gap.png)
-
-- **ALCO memo (2 pages):** [PDF](report/alco_memo.pdf) · [Markdown source](report/alco_memo.md)
-- **All output tables:** [`outputs/results.md`](outputs/results.md) (CSV files and `headline.json` in [`outputs/`](outputs/))
-
-## How the hedge was chosen
-
-Criteria 1 and 2 are pass/fail. Criteria 3 to 5 rank the hedges that pass, and they pull in different directions, so the ranking is a stated trade-off rather than a strict order.
-
-1. **Base-case EVE within the 10% hedge target.** EVE is the regulatory measure, with the 12% ALCO limit and MAS's 15% outlier test above the target.
-2. **Still within 10% after 12 months with no new trades**, curve and balance sheet unchanged, so the hedge does not need topping up within the year.
-3. **Robustness to deposit behaviour.** Lowest worst EVE across the 20-case grid, then across harsher cases outside it (core −30 to −20pp with a CASA life of 1.5–2.5 years, or core +10/+20pp at 5 years).
-4. **NII under −200bp within 20%.** It is a 12-month earnings limit, so a temporary, monitored exception is acceptable.
-5. **Cost:** carry, and collateral on a 50bp adverse move.
-
-| Hedge (receive fixed, S$m) | Base EVE % T1 | After 12M | Worst of 20 | Worst outside grid | NII −200bp | Carry 12M | MTM +50bp |
-|---|---|---|---|---|---|---|---|
-| **S$6bn 3/5/7Y ladder (recommended)** | **5.3** | **7.1** | 14.3 | 18.4 | −21.9% | +11.5 | −140 |
-| S$7.5bn 3/5/7Y ladder (option C) | 3.4 | 5.3 | 16.4 | 20.5 | −19.7% | +14.4 | −175 |
-| S$0.5bn 2Y + S$7bn 3Y | 8.1 | 10.1 | 11.9 | 16.1 | −19.8% | +7.3 | −106 |
-| S$4bn 2Y + S$2bn 3Y + S$1.5bn 5Y | 8.0 | 10.2 | 11.9 | 16.1 | −19.8% | +7.1 | −103 |
-| S$6.75bn 2Y + S$0.75bn 10Y (best in search) | 8.0 | 10.3 | 11.8 | 16.0 | −19.8% | +6.4 | −99 |
-| S$4bn 3/5Y (7Y tranche unwound) | 9.6 | 10.8 | 13.4 | 14.5 | −24.9% | +5.9 | −76 |
-
-Source: [`outputs/hedge_compare.csv`](outputs/hedge_compare.csv). The worst case outside the grid is core −30pp with a 1.5-year CASA life for every hedge. There, every hedge in the table except the unwound ladder exceeds the 15% outlier test, so in that state the answer is a smaller hedge, not a different mix. The receive-fixed position itself loses when deposits run off fast and rates rise.
-
-Criteria 1 and 2 leave 294,648 of the 363,128 mixes, so the ranking decides, and it is a trade-off between staying power and robustness to deposit behaviour:
-
-- **Mixes built on 2Y swaps are more robust today but wear off within the year.** At the ladder's NII cost, S$5bn 2Y + S$0.25bn 4Y + S$1bn 10Y keeps all 20 behaviour cases within the 12% limit (worst 11.8% against the ladder's 14.3%), but after 12 months it sits at 9.8% of Tier 1, 0.2pp inside the 10% target, and most of it matures in 2027–28.
-- **The ladder keeps 2.9pp of headroom after a year** (7.1%) and earns the most carry (S$11.5m). Among mixes that keep that headroom at no greater NII cost, none lowers the worst behaviour case by more than 0.23pp (best 14.0%).
-- **Of the 664 mixes that pass every limit today, only one** (S$1.25bn 2Y + S$6bn 3Y + S$0.25bn 7Y) is still within the 10% target after a year, at 10.0%, and it has 0.01pp of headroom in the grid.
-
-The S$6bn ladder is the recommendation because it gives the most room over the year and the most carry. Its cost is a worst behaviour case of 14.3%, above the 12% limit, which the quarterly CASA trigger below is there to catch. The 10% target is ALCO's own buffer, not a limit, so if ALCO treats the NII limit as binding, the S$0.5bn 2Y + S$7bn 3Y mix is the fallback, with a plan to re-hedge within the year. Figures: [`outputs/hedge_search.json`](outputs/hedge_search.json). **Trigger:** if the quarterly re-estimate puts the transactional CASA life below 3 years or the core share down by more than 10pp, ALCO should reconsider the 7Y tranche. Without it the 2-year corner falls from 14.3% to 10.4%, but the grid's worst case is still 13.4% (5-year life, core +5pp), above the 12% limit, and the NII loss rises to 24.9%. The search uses the linearity of ΔEVE and ΔNII in swap notional; [`hedge_search.py`](src/irrbb/hedge_search.py) checks the shortcut against the full engine.
-
 ## Assumptions and limitations
 
 ### Assumptions
@@ -158,6 +178,8 @@ The S$6bn ladder is the recommendation because it gives the most room over the y
 - **The MAS −100bp post-shock floor does not bind** at current rate levels; even a 0% floor would leave the worst case at 14.4% of Tier 1 (`outputs/headline.json`).
 - **NII uses a static balance sheet and an instantaneous parallel shock.** There are no ramped or forward-curve scenarios, no margin compression from competition, and the hedge's floating leg is held at the 1Y OIS rate (1.83%) for the 12 months. If SORA fixings stayed at the 1M compounded print (1.56%) carry would be about S$28m.
 - **MYR shocks are a proxy.** MAS requires a bank to derive shocks for currencies outside Table 10C-1 (Annex 10C ¶4). The BNM exposure-draft calibration is used instead of a bank-derived series, and the BNM rules themselves may change.
+- **Market capacity is not modelled.** All SGD interest rate derivatives together traded US$18.5bn a day in April 2025 ([BIS Triennial Survey](https://www.bis.org/statistics/rpfx25_ir.pdf)). That covers every product and tenor, so it does not show how much 7Y SORA OIS a dealer would absorb.
+- **Translation of the subsidiary is measured, not hedged** ([above](#singapore-and-malaysia-when-the-two-curves-part)).
 - **No credit-spread risk in the banking book (CSRBB), basis risk model or optionality valuation.**
 
 ### Market data and sources
@@ -167,7 +189,7 @@ The S$6bn ladder is the recommendation because it gives the most room over the y
 | Fed funds target | 4.00–4.25% | [FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), +25bp, 12–0 | 9 Dec 2026 |
 | MAS policy band | rate of appreciation unchanged | [MAS Monetary Policy Statement](https://www.mas.gov.sg/news/monetary-policy-statements/2026/mas-monetary-policy-statement-14oct26) | 14 Oct 2026 |
 | S$NEER slope | ~1.25% p.a. (estimate) | My [policy band tracker](https://github.com/HuwaWei/sgd-neer-policy-tracker); MAS does not publish the slope | 14 Oct 2026 |
-| BNM OPR | 2.75% (held 5 Nov 2026; next MPC January 2027) | [BNM Monetary Policy Statement, 5 Nov 2026](https://www.bnm.gov.my/-/monetary-policy-statement-05112026) | 5 Nov 2026 |
+| BNM OPR | 2.75% (held 5 Nov 2026; next MPC ends 21 January 2027) | [BNM Monetary Policy Statement, 5 Nov 2026](https://www.bnm.gov.my/-/monetary-policy-statement-05112026) | 5 Nov 2026 |
 | SORA, O/N (SGD O/N node) | 1.76% | [MAS daily SORA](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx), value date 10 Dec, published 11 Dec, read via Numbers.sg | 10 Dec 2026 |
 | SGD SORA OIS, 3M–30Y (SGD curve nodes and swap fixed rates) | 3M 1.781%, 6M 1.800%, 1Y 1.832%, 2Y 1.885%, 3Y 1.932%, 4Y 1.989%, 5Y 2.028%, 6Y 2.076%, 7Y 2.113%, 10Y 2.208%, 12Y 2.243%, 15Y 2.263%, 20Y 2.223%, 30Y 2.219% | [Cbonds, OIS SGD (annual money vs SORA)](https://cbonds.com/indexes/217861/), mid quotes | 10 Dec 2026 |
 | SORA, 1M compounded (carry sensitivity only) | 1.5596% | MAS compounded SORA, value date 10 Dec ([MAS domestic interest rates](https://eservices.mas.gov.sg/Statistics/dir/DomesticInterestRates.aspx); read from a site that republishes the MAS series, as the MAS page was not reachable) | 10 Dec 2026 |
@@ -191,7 +213,7 @@ pip install -r requirements.txt
 make all
 ```
 
-`make all` runs the tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc` and WeasyPrint (`pip install weasyprint`). `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values.
+`make all` runs the tests and writes every table to `outputs/` and the figures to `report/figures/`. Without `make`, run `PYTHONPATH=src python -m pytest -q` and `PYTHONPATH=src python -m irrbb.run`. `make pdf` rebuilds `report/alco_memo.pdf` and additionally needs `pandoc`, Chrome or Chromium, and `pip install pypdf`. `tests/test_headline.py` pins the numbers quoted in this README and the memo to the code output, and `tests/test_engine.py` checks EVE, duration and convexity against hand-computed values. `tests/test_invariants.py` checks identities that must always hold: a zero shock changes nothing, a new par swap is worth zero, and paying fixed is the mirror of receiving fixed.
 
 ```
 src/irrbb/market.py         curves, shock sizes, capital and limits (sources and as-of dates)
@@ -202,9 +224,10 @@ src/irrbb/engine.py         gap, NII, EVE, PV01, mark-to-market
 src/irrbb/hedge.py          swap legs, sizing, before/after
 src/irrbb/hedge_search.py   mix search, stresses outside the grid, 12-month ageing
 src/irrbb/bootstrap.py      bootstrapped-curve check
+src/irrbb/cross_border.py   SGD and MYR rates moving apart, NII by currency, translation
 src/irrbb/run.py            produces outputs/, figures, headline.json
-scripts/memo_pdf.py         memo PDF build (pandoc + WeasyPrint)
-tests/                      shock tables vs BNM ED, hand-computed engine checks, headline regression
+scripts/memo_pdf.py         memo PDF build (pandoc + Chrome)
+tests/                      shock tables vs BNM ED, hand-computed engine checks, financial identities, headline regression
 ```
 
 ## Author

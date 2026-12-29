@@ -227,6 +227,32 @@ Illustrative bank; not any real institution.
 | +100bp |            160.4 |           100.6 |           11.7 |           7.3 |
 | +200bp |            320.9 |           201.2 |           23.3 |          14.5 |
 
+## Supplementary: SGD and MYR curves moving apart (losses only, % of Tier 1; not a regulatory measure)
+
+|                                               |   Unhedged % T1 |   Hedged % T1 |
+|:----------------------------------------------|----------------:|--------------:|
+| Regulatory worst case (both parallel down)    |           -14.4 |          -5.3 |
+| SGD parallel down, MYR parallel up            |           -16.9 |          -7.8 |
+| SGD parallel up, MYR parallel down            |             0   |           0   |
+| Worst pair (SGD parallel down, MYR steepener) |           -17.8 |          -8.7 |
+
+## Supplementary: 12M dNII when SGD and MYR rates move separately
+
+|                                              |   Unhedged (S$m) |   Unhedged % NII |   Hedged (S$m) |   Hedged % NII |
+|:---------------------------------------------|-----------------:|-----------------:|---------------:|---------------:|
+| SGD -200bp, MYR -200bp (internal limit test) |           -422.9 |            -30.8 |         -303.3 |          -21.9 |
+| SGD -200bp, MYR unchanged                    |           -331.3 |            -24.1 |         -211.7 |          -15.3 |
+| SGD -200bp, MYR +25bp                        |           -320.6 |            -23.3 |         -201   |          -14.5 |
+| SGD unchanged, MYR -200bp                    |            -91.6 |             -6.7 |          -91.6 |           -6.6 |
+
+## Supplementary: MYR 10% weaker or stronger against SGD
+
+|          |   SGD/MYR |   Translation effect on equity (S$m) |   Hedged worst dEVE % T1 |   Same, Tier 1 after the effect |   Hedged dNII -200bp % NII |
+|:---------|----------:|-------------------------------------:|-------------------------:|--------------------------------:|---------------------------:|
+| MYR -10% |      3.57 |                              -155.55 |                     5.26 |                            5.42 |                     -21.9  |
+| Base     |      3.21 |                                 0    |                     5.26 |                            5.26 |                     -21.88 |
+| MYR +10% |      2.92 |                               155.55 |                     5.26 |                            5.11 |                     -21.85 |
+
 ## Mix search: 363,128 receive-fixed mixes of 2Y/3Y/4Y/5Y/7Y/10Y (S$250m steps, up to S$12bn, up to 3 tenors); 664 meet the 10% EVE target, the 20% NII limit and 12% in all 20 cases. Ten with the lowest worst-of-20:
 
 | Mix                               |   Total (S$m) |   WAM (y) |   Base worst dEVE % T1 |   Worst of 20 cases % T1 |   Worst extended case % T1 |   dNII -200bp % NII |   dNII +200bp % NII |   Carry 12M (S$m) |   Base worst dEVE after 12M % T1 |

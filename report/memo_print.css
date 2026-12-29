@@ -1,27 +1,24 @@
-@page { size: A4; margin: 17mm 13mm 15mm 13mm;
-  @top-left { content: element(hl); vertical-align: bottom; }
-  @top-right { content: string(rev); font: 7.6pt "Liberation Sans"; color:#444; letter-spacing:0.3px; vertical-align: bottom; padding-bottom: 2mm;}
-  @bottom-left { content: "Independent research   /   Illustrative analysis   /   For discussion only"; font: 7.3pt "Liberation Sans"; color:#444; border-top: 0.6pt solid #1d6f6a; width: 100%; vertical-align: top; padding-top: 1.5mm;}
-  @bottom-right { content: counter(page) " / " counter(pages); font: 7.3pt "Liberation Sans"; color:#444; border-top: 0.6pt solid #1d6f6a; vertical-align: top; padding-top: 1.5mm;}
+@page {
+  size: A4; margin: 15mm 16mm 14mm;
+  @top-left { content: "ALCO decision memo"; font: bold 8pt Arial, sans-serif; color: #1d6f6a; }
+  @top-right { content: "Revised REVISED"; font: 8pt Arial, sans-serif; color: #444; }
+  @bottom-left { content: "Illustrative bank. For discussion only."; font: 8pt Arial, sans-serif; color: #444; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Arial, sans-serif; color: #444; }
 }
-.hl { position: running(hl); font: bold 7.6pt "Liberation Sans"; color:#1d6f6a; letter-spacing:0.3px; padding-bottom: 2mm;}
-body { font-family: "Liberation Sans", Arial, sans-serif; font-size: 7.65pt; line-height: 1.25; color:#111; margin:0; }
-.title { font-size: 15pt; font-weight: bold; color:#1f2a3a; margin: 0 0 1px 0; }
-.sub { font-size: 7.3pt; color:#444; padding-bottom: 4px; border-bottom: 1.2pt solid #1d6f6a; margin-bottom: 5px; }
-.p2 { break-before: page; }
-h3 { font-size: 9.6pt; color:#1d4f6a; margin: 6px 0 2px; }
-p { margin: 2.5px 0; }
-ul, ol { margin: 2px 0 2px 12px; padding: 0; }
-li { margin: 1.2px 0; }
-table { border-collapse: collapse; margin: 3px 0 4px; font-size: 7.4pt; width: 100%; }
-th { background:#1f2f45; color:#fff; font-weight:bold; text-align:left; padding: 2.4px 5px; }
-td { padding: 2.2px 5px; border-bottom: 0.5pt solid #ccc; vertical-align: top;}
-tbody tr:nth-child(even) td { background:#f2f4f6; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font: 9.2pt/1.36 "Liberation Sans", Arial, sans-serif; color: #111; margin: 0; }
+h1 { font-size: 17pt; line-height: 1.15; color: #1f2a3a; margin: 0 0 3px; }
+.sub { font-size: 8.6pt; color: #444; padding-bottom: 6px; border-bottom: 1.2pt solid #1d6f6a; margin: 0 0 7px; }
+h3 { font-size: 11.2pt; color: #1d4f6a; margin: 11px 0 3px; break-after: avoid; }
+p { margin: 4px 0; orphans: 3; widows: 3; }
+ul, ol { margin: 3px 0 3px 16px; padding: 0; }
+li { margin: 2.5px 0; orphans: 2; widows: 2; }
+table { border-collapse: collapse; margin: 5px 0 7px; font-size: 8.7pt; width: 100%; break-inside: avoid; }
+th { background: #1f2f45; color: #fff; text-align: left; padding: 3.5px 6px; }
+td { padding: 3.2px 6px; border-bottom: 0.5pt solid #ccc; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #f2f4f6; }
 td:first-child { font-weight: bold; }
-sub { font-size: 6.6pt; color:#333; vertical-align: baseline; line-height:1.25; }
-img { display:block; margin: 3px auto; }
-figcaption { display:none; }
-figure { margin: 3px 0; }
-figure img { width: 46% !important; }
-@page { @bottom-right { width: 20mm; text-align: right; } @bottom-left { width: 170mm; } }
-.rev { string-set: rev content(); height: 0; overflow: hidden; font-size: 0; margin: 0; }
+sub { font-size: 7.6pt; color: #333; vertical-align: baseline; line-height: 1.3; }
+figure { margin: 6px 0; break-inside: avoid; }
+figure img { display: block; margin: 0 auto; }
+figcaption { display: none; }

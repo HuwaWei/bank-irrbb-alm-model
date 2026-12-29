@@ -49,6 +49,18 @@ EXPECTED = {
     "myr_duration_gap_y": 0.46,
     "hedge_carry_12m_sora_float_sgd_m": 27.9,
     "sgd_3m_node_pct": 1.781,
+    "post_nii_reg_parallel_up_pct": 13.5,
+    "post_nii_reg_parallel_down_pct": -18.5,
+    "divergence_sgd_down_myr_up_pct_t1": 16.9,
+    "post_divergence_sgd_down_myr_up_pct_t1": 7.8,
+    "divergence_worst_pair": "SGD parallel_down, MYR steepener",
+    "divergence_worst_pair_pct_t1": 17.8,
+    "post_divergence_worst_pair": "SGD parallel_down, MYR steepener",
+    "post_divergence_worst_pair_pct_t1": 8.7,
+    "post_divergence_grid_cells_above_limit": 2,
+    "nii_m200_sgd_only_pct": -24.1,
+    "post_nii_m200_sgd_only_pct": -15.3,
+    "myr_subsidiary_equity_sgd_m": 1556,
 }
 
 _HL = None
@@ -158,3 +170,19 @@ def test_sizing_increment_changes_feasibility():
     assert small["dNII -200bp % NII"] == pytest.approx(-24.53, abs=.005)
     assert large["Cases > 12%"] == 3
     assert large["dNII -200bp % NII"] == pytest.approx(-19.90, abs=.005)
+
+
+def test_readme_and_memo_quote_the_model():
+    """The headline and cross-border figures appear in both documents as the model produces them."""
+    from irrbb.run import ROOT
+    h = _headline()
+    readme, memo = (ROOT.joinpath(p).read_text(encoding="utf-8") for p in ("README.md", "report/alco_memo.md"))
+    quoted = [f"{h[k]:.1f}%" for k in ("worst_eve_pct_t1", "post_worst_eve_pct_t1")]
+    quoted += [f"{-h[k]:.1f}%" for k in ("post_nii_m200_pct", "post_nii_m200_sgd_only_pct")]
+    for text in (readme, memo):
+        assert all(q in text for q in quoted)
+        assert "S$1.56bn" in text and "S$156m" in text and round(h["myr_subsidiary_equity_sgd_m"], -1) == 1560
+    for k in ("divergence_sgd_down_myr_up", "divergence_worst_pair"):
+        before, after = h[f"{k}_pct_t1"], h[f"post_{k}_pct_t1"]
+        assert f"| −{before} | −{after} |" in readme and f"{before}%" in memo and f"{after}%" in memo
+    assert f"{h['post_nii_reg_parallel_down_pct']}".replace("-", "−") + f" / +{h['post_nii_reg_parallel_up_pct']}" in readme

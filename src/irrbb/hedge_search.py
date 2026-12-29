@@ -21,7 +21,10 @@ STEP = 250.0            # S$m
 MAX_TOTAL = 12_000.0    # S$m
 MAX_LEGS = 3
 
-GRID = [(dc, life) for life in (2.0, 3.0, 4.0, 4.5, 5.0) for dc in (-0.20, -0.10, 0.0, 0.05)]
+# The 20 deposit-behaviour cases used everywhere: retail core-share shift x retail transactional CASA life (years).
+CORE_SHIFTS = (-0.20, -0.10, 0.0, 0.05)
+CASA_LIVES = (2.0, 3.0, 4.0, 4.5, 5.0)
+GRID = [(dc, life) for life in CASA_LIVES for dc in CORE_SHIFTS]
 # Outside the grid: shorter-lived and smaller retail CASA core, and a stickier core (caps still apply).
 EXTENDED = ([(dc, life) for life in (1.5, 2.0, 2.5) for dc in (-0.30, -0.25, -0.20)]
             + [(0.10, 5.0), (0.20, 5.0)])
@@ -30,6 +33,11 @@ EXTENDED = [x for x in EXTENDED if x not in GRID]      # (-20pp, 2y) is already 
 
 def flex(pos, dc: float, life: float):
     return bh.scale_nmds(bh.scale_nmds(pos, core_pct_delta=dc), core_life=life, categories=("retail_tx",))
+
+
+def flexed_books(pos) -> list:
+    """The book under each of the 20 cases, in GRID order."""
+    return [flex(pos, dc, life) for dc, life in GRID]
 
 
 def _eve_vec(positions) -> tuple[np.ndarray, np.ndarray]:
@@ -126,7 +134,7 @@ def aged_legs(mix, years: float) -> list:
 
 def compare(pos, mixes: dict) -> pd.DataFrame:
     """Named mixes side by side: limits, behaviour risk, durability, cost and collateral."""
-    grid = [flex(pos, dc, l) for dc, l in GRID]
+    grid = flexed_books(pos)
     ext = [flex(pos, dc, l) for dc, l in EXTENDED]
     nii0 = e.base_nii(pos)
     rows = []
