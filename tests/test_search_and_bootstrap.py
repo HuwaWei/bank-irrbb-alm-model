@@ -109,3 +109,11 @@ def test_ranking_trade_off(results):
     assert b["worst_of_20_pct_t1"] == pytest.approx(11.76, abs=0.005)
     assert b["after_12m_pct_t1"] == pytest.approx(9.84, abs=0.005)
     assert s["best_worst_of_20_at_ladder_nii_and_12m_headroom"]["worst_of_20_pct_t1"] == pytest.approx(14.04, abs=0.005)
+
+
+def test_annual_coupon_check_overlaps_the_main_convention(results):
+    """Most mixes pass under both conventions; the two that last a year here just miss that target there."""
+    a = results[0]["annual_coupons_full_bootstrap"]
+    assert (a["mixes_passing"], a["mixes_passing_under_both_conventions"]) == (668, 580)
+    assert a["passing_still_within_target_after_12m_mixes"] == ["0.25bn 2Y + 7.25bn 3Y", "0.75bn 2Y + 6.5bn 3Y + 0.25bn 5Y"]
+    assert all(10.0 < x < 10.02 for x in a["those_mixes_after_12m_main_convention_pct_t1"])

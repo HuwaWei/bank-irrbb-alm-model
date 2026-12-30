@@ -256,8 +256,12 @@ def hedge_search_results(pos) -> tuple[dict, pd.DataFrame, pd.DataFrame]:
             "ladder_after_12m_pct_t1": round(float(alad["Base worst dEVE after 12M % T1"]), 2),
             "ladder_worst_of_20_pct_t1": round(float(alad["Worst of 20 cases % T1"]), 2),
             "mixes_passing": int(len(aok)),
+            "mixes_passing_under_both_conventions": int(aok["Mix"].isin(ok["Mix"]).sum()),
             "passing_still_within_target_after_12m_mixes": astrict["Mix"].tolist(),
-            "benchmark_strict_passes_that_also_pass": int(strict["Mix"].isin(astrict["Mix"]).sum()),
+            # the same mixes under the main convention: they pass today and just miss the 10% target after a year
+            "those_mixes_after_12m_main_convention_pct_t1": [
+                round(float(x), 3) for x in ok.set_index("Mix")["Base worst dEVE after 12M % T1"].reindex(astrict["Mix"])],
+            "main_convention_12m_passes_that_also_pass_here": int(strict["Mix"].isin(astrict["Mix"]).sum()),
         }
     return summary, ok, cmp_
 

@@ -47,10 +47,15 @@
     "ladder_after_12m_pct_t1": 7.08,
     "ladder_worst_of_20_pct_t1": 14.29,
     "mixes_passing": 668,
+    "mixes_passing_under_both_conventions": 580,
     "passing_still_within_target_after_12m_mixes": [
       "0.25bn 2Y + 7.25bn 3Y",
       "0.75bn 2Y + 6.5bn 3Y + 0.25bn 5Y"
     ],
-    "benchmark_strict_passes_that_also_pass": 0
+    "those_mixes_after_12m_main_convention_pct_t1": [
+      10.017,
+      10.016
+    ],
+    "main_convention_12m_passes_that_also_pass_here": 0
   }
 }
