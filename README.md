@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/HuwaWei/bank-irrbb-alm-model/actions/workflows/tests.yml/badge.svg)](https://github.com/HuwaWei/bank-irrbb-alm-model/actions/workflows/tests.yml)
 
-[ALCO memo](report/alco_memo.md) · [Hedge comparison](outputs/hedge_compare.csv) · [Mix search](outputs/hedge_search.json) · [Deposit scenarios](outputs/behavioural_eve_grid_hedged.csv)
+[ALCO memo](report/alco_memo.md) · [Hedge comparison](outputs/hedge_compare.csv) · [Mix search](outputs/hedge_search.json) · [Deposit scenarios](outputs/behavioural_eve_grid_hedged.csv) · [Abbreviations](#abbreviations)
 
 **Decision.** How should a Singapore bank with a Malaysian subsidiary manage the risk of falling rates? I tested six interest rate shocks for economic value of equity (EVE) and separate parallel shocks for 12-month net interest income (NII). All balances and limits are illustrative.
 
@@ -202,6 +202,26 @@ Option C additionally requires the worst ΔNII under ±200bp to be at most 20%. 
 | SGD/MYR | 3.214 | Twelve Data spot (3.21433) | 11 Dec 2026 |
 | IRRBB rules (shocks, floor, NMD caps, aggregation) | see Method | [MAS Notice 637](https://www.mas.gov.sg/regulation/notices/notice-637) Annex 10A/10B/10C (governing); cross-checks: [BCBS d578](https://www.bis.org/bcbs/publ/d578.htm), [BNM IRRBB exposure draft](https://www.bnm.gov.my/-/ed-irrbb-25) | amended 9 Oct 2025; the 15 Dec 2026 amendment (effective 1 Jan 2027) does not change Part X or its annexes |
 | Intermediate curve nodes | see `src/irrbb/market.py` | SGD 1M: linear between O/N SORA and 3M OIS; MYR 1M: linear between MYOR and the 3M bill | — |
+
+## Abbreviations
+
+| Term | Meaning |
+|---|---|
+| ALCO | Asset and liability committee, which oversees the bank's interest rate and liquidity risk |
+| BCBS | Basel Committee on Banking Supervision |
+| bp, pp | Basis point (0.01%); percentage point |
+| CASA | Current account and savings account deposits |
+| ED | Exposure draft, a proposed rule issued for comment |
+| EVE, NII | Economic value of equity; net interest income |
+| FD | Fixed deposit |
+| HQLA | High-quality liquid assets, the bank's liquidity buffer |
+| MGS, GII, SGS | Malaysian Government Securities; Government Investment Issues, the Islamic equivalent; Singapore Government Securities |
+| MTM | Mark-to-market, the change in the swaps' value |
+| MYOR, OPR, SBR | Malaysia Overnight Rate; Bank Negara's Overnight Policy Rate; Standardised Base Rate, the reference rate for Malaysian floating-rate mortgages |
+| NMD | Non-maturity deposit, one with no fixed end date, such as CASA |
+| OIS | Overnight index swap, a fixed rate exchanged for a compounded overnight rate (here SORA) |
+| PV01 | Change in value for a 1bp rise in rates |
+| SORA | Singapore Overnight Rate Average |
 
 ## How to run
 
