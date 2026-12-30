@@ -68,7 +68,7 @@ def delta_nii(positions: list[Position], shock_bp: dict[str, float] | float,
     """12M NII change (SGD m) for an instantaneous parallel shock per currency.
 
     Each repricing slice earns the passed-through shock from repricing to
-    horizon. Administered client rates are floored at zero; market-rate
+    horizon. Client rates are floored at zero; market-rate
     instruments (interbank, HQLA, bonds, swap legs) only at the MAS -100bp
     post-shock floor. NMD rates move after an administered-rate lag, by
     beta x shock.

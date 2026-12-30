@@ -18,9 +18,9 @@ ENVIRONMENT = {
     "S$NEER slope": ("~1.25% p.a.", "estimate from the author's S$NEER tracker (HuwaWei/sgd-neer-policy-tracker); MAS does not publish the slope", "2026-10-14"),
     "BNM OPR": ("2.75%", "BNM Monetary Policy Committee (held 5 Nov 2026)", "2026-11-05"),
     "SORA (O/N)": ("1.76%", "MAS SORA, value date 10 Dec 2026 (published 11 Dec, checked against MAS); SGD O/N node", "2026-12-10"),
-    "SGD SORA OIS 3M / 6M / 1Y / 2Y": ("1.781% / 1.800% / 1.832% / 1.885%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
-    "SGD SORA OIS 3Y / 5Y / 7Y": ("1.932% / 2.028% / 2.113%", "Cbonds, OIS SGD (annual money vs SORA) mid; SGD curve and swap fixed rates", "2026-12-10"),
-    "SGD SORA OIS 10Y / 15Y / 20Y / 30Y": ("2.208% / 2.263% / 2.223% / 2.219%", "Cbonds, OIS SGD (annual money vs SORA) mid", "2026-12-10"),
+    "SGD SORA OIS 3M / 6M / 1Y / 2Y": ("1.781% / 1.800% / 1.832% / 1.885%", "Cbonds, OIS SGD (annual money vs SORA), London close", "2026-12-10"),
+    "SGD SORA OIS 3Y / 5Y / 7Y": ("1.932% / 2.028% / 2.113%", "Cbonds, OIS SGD (annual money vs SORA), London close; SGD curve and swap fixed rates", "2026-12-10"),
+    "SGD SORA OIS 10Y / 15Y / 20Y / 30Y": ("2.208% / 2.263% / 2.223% / 2.219%", "Cbonds, OIS SGD (annual money vs SORA), London close", "2026-12-10"),
     "SORA, 1M compounded": ("1.5596%", "MAS compounded SORA, value date 10 Dec; carry sensitivity only", "2026-12-10"),
     "SGS 2Y / 5Y / 10Y": ("2.04% / 2.04% / 2.20%", "MAS SGS benchmark closing yields (context; not a curve input)", "2026-12-10"),
     "MYOR": ("2.75%", "BNM Malaysia Overnight Rate, reference date 10 Dec (BNM FMIP)", "2026-12-10"),
@@ -31,7 +31,7 @@ ENVIRONMENT = {
 }
 
 # --- Hedge pricing: SGD SORA OIS, 10 Dec 2026 ---------------------------------------------------------
-# Fixed rates are SGD OIS (annual money vs SORA) mid quotes from Cbonds, 10 Dec 2026, 3M-30Y; the float leg pays
+# Fixed rates are SGD OIS (annual money vs SORA) rates from Cbonds, London close 10 Dec 2026, 3M-30Y; the float leg pays
 # daily SORA compounded in arrears (see SGD_OIS_FLOAT_RESET_Y below). Traded SORA OIS pay annually; the model pays the
 # quoted rate in quarterly instalments [A]. 12-month accrual (carry, NII) is the same; on this curve (quotes used as
 # continuously compounded zeros) the quarterly convention prices the 3/5/7Y ladder near par. Test annual payments on the full bootstrap separately.
@@ -59,7 +59,7 @@ SGDMYR = 3.21433  # MYR per 1 SGD (Twelve Data, 11 Dec 2026); translates the MYR
 
 # --- Base zero curves (continuously compounded, decimal), 10 Dec 2026 --------
 # SGD: the SORA OIS curve as the risk-free curve (SORA is an unsecured overnight risk-free benchmark). O/N = O/N SORA (1.76%);
-#      1M linearly interpolated between O/N and 3M [A]; 3M-30Y = the Cbonds SORA OIS mid quotes above.
+#      1M linearly interpolated between O/N and 3M [A]; 3M-30Y = the Cbonds SORA OIS rates above.
 #      Until 15 Dec 2026 the SGD curve was the government curve on 3 Nov (MAS bills / T-bills to 1Y, SGS beyond).
 # MYR: government curve as the risk-free proxy (MYOR OIS trade, but the market is nascent and no free public
 #      source of quotes was found). O/N 2.75% (MYOR,
@@ -98,8 +98,8 @@ SHORT_DECAY_X = 4.0  # MAS Annex 10C para 7 / BCBS SRP31.91, x = 4
 # Post-shock floor: MAS Notice 637 Annex 10C para 8 floors all post-shock rates
 # (excluding commercial margins) at -100bp. Applied to EVE discounting and to
 # market-rate instruments in NII (Annex 10A para 5.38(c): no other floor allowed).
-# Administered client rates (deposits, client loans) are floored at 0% in NII,
-# as permitted for Board-approved floors under para 5.38(b) [A].
+# Client rates are floored at 0% in NII. Para 5.38(b)(i) permits a Board-approved floor [A] on rates
+# the bank administers (deposits). On client loans the floor never binds: lowest rate 2.45%, shocks to 200bp.
 EVE_POST_SHOCK_FLOOR = -0.01
 MARKET_RATE_FLOOR = -0.01
 
