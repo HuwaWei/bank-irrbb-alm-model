@@ -73,6 +73,18 @@ def test_readme_duration_and_divergence_tables():
         assert close(cells[1], r["Unhedged % T1"], 1) and close(cells[2], r["Hedged % T1"], 1)
 
 
+def test_readme_opening():
+    """The opening paragraphs quote the headline results."""
+    h = json.loads((OUT / "headline.json").read_text())
+    n = json.loads((OUT / "hedge_search.json").read_text())["mixes_tested"]
+    top = README.split("## Results at a glance")[0]
+    assert f"S${h['hedge_notional_sgd_m'] / 1000:.0f}bn of receive-fixed SORA swaps" in top
+    assert f"from {h['worst_eve_pct_t1']}% to {h['post_worst_eve_pct_t1']}% of Tier 1 capital" in top
+    assert f"{n:,} swap mixes" in top
+    moves = [abs(h[f"{k}_bootstrapped"] - h[f"{k}_unrounded"]) for k in ("worst_eve_pct_t1", "post_worst_eve_pct_t1")]
+    assert round(max(moves), 2) <= 0.02 and "at most 0.02 percentage points" in top
+
+
 def test_search_counts():
     s = json.loads((OUT / "hedge_search.json").read_text())
     annual = s["annual_coupons_full_bootstrap"]
